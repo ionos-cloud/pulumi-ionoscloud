@@ -7,24 +7,15 @@ from . import _utilities
 import typing
 # Export this package's modules as members:
 from .dns_reverse_record import *
-from .dns_zone_dnssec import *
 from .get_contracts import *
 from .get_dns_reverse_record import *
 from .get_dns_reverse_records import *
-from .get_dns_zone_dnssec import *
 from .get_gpu import *
 from .get_gpu_server import *
 from .get_gpus import *
 from .get_kafka_user_credentials import *
 from .get_kafka_users import *
-from .get_mongo_cluster_v2 import *
-from .get_mongo_clusters_v2 import *
-from .get_mongo_snapshot_locations_v2 import *
-from .get_mongo_snapshots_v2 import *
-from .get_mongo_templates_v2 import *
-from .get_mongo_versions_v2 import *
 from .gpu_server import *
-from .mongo_cluster_v2 import *
 from .provider import *
 from ._inputs import *
 from . import outputs
@@ -391,6 +382,14 @@ _utilities.register(
  },
  {
   "pkg": "ionoscloud",
+  "mod": "dbaas/mongoClusterV2",
+  "fqn": "pulumi_ionoscloud.dbaas",
+  "classes": {
+   "ionoscloud:dbaas/mongoClusterV2:MongoClusterV2": "MongoClusterV2"
+  }
+ },
+ {
+  "pkg": "ionoscloud",
   "mod": "dbaas/mongoUser",
   "fqn": "pulumi_ionoscloud.dbaas",
   "classes": {
@@ -447,6 +446,14 @@ _utilities.register(
  },
  {
   "pkg": "ionoscloud",
+  "mod": "dns/zoneDnssec",
+  "fqn": "pulumi_ionoscloud.dns",
+  "classes": {
+   "ionoscloud:dns/zoneDnssec:ZoneDnssec": "ZoneDnssec"
+  }
+ },
+ {
+  "pkg": "ionoscloud",
   "mod": "index/dnsReverseRecord",
   "fqn": "pulumi_ionoscloud",
   "classes": {
@@ -455,26 +462,10 @@ _utilities.register(
  },
  {
   "pkg": "ionoscloud",
-  "mod": "index/dnsZoneDnssec",
-  "fqn": "pulumi_ionoscloud",
-  "classes": {
-   "ionoscloud:index/dnsZoneDnssec:DnsZoneDnssec": "DnsZoneDnssec"
-  }
- },
- {
-  "pkg": "ionoscloud",
   "mod": "index/gpuServer",
   "fqn": "pulumi_ionoscloud",
   "classes": {
    "ionoscloud:index/gpuServer:GpuServer": "GpuServer"
-  }
- },
- {
-  "pkg": "ionoscloud",
-  "mod": "index/mongoClusterV2",
-  "fqn": "pulumi_ionoscloud",
-  "classes": {
-   "ionoscloud:index/mongoClusterV2:MongoClusterV2": "MongoClusterV2"
   }
  },
  {

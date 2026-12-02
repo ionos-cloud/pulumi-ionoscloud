@@ -71,6 +71,22 @@ __all__ = [
     'MongoClusterConnectionsArgsDict',
     'MongoClusterMaintenanceWindowArgs',
     'MongoClusterMaintenanceWindowArgsDict',
+    'MongoClusterV2ConnectionsArgs',
+    'MongoClusterV2ConnectionsArgsDict',
+    'MongoClusterV2CredentialsArgs',
+    'MongoClusterV2CredentialsArgsDict',
+    'MongoClusterV2InstancesArgs',
+    'MongoClusterV2InstancesArgsDict',
+    'MongoClusterV2MaintenanceWindowArgs',
+    'MongoClusterV2MaintenanceWindowArgsDict',
+    'MongoClusterV2RestoreFromSnapshotArgs',
+    'MongoClusterV2RestoreFromSnapshotArgsDict',
+    'MongoClusterV2ShardingArgs',
+    'MongoClusterV2ShardingArgsDict',
+    'MongoClusterV2SnapshotArgs',
+    'MongoClusterV2SnapshotArgsDict',
+    'MongoClusterV2TimeoutsArgs',
+    'MongoClusterV2TimeoutsArgsDict',
     'MongoUserRoleArgs',
     'MongoUserRoleArgsDict',
     'PSQLClusterConnectionPoolerArgs',
@@ -1731,6 +1747,489 @@ class MongoClusterMaintenanceWindowArgs:
     @time.setter
     def time(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "time", value)
+
+
+class MongoClusterV2ConnectionsArgsDict(TypedDict):
+    datacenter_id: pulumi.Input[_builtins.str]
+    """
+    [string] The datacenter to connect your instance to. **Immutable** — changing it forces a new resource.
+    """
+    instance_addresses: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    [list of string] A list of IP addresses (with netmask, in CIDR notation) assigned to the cluster instances. The number of addresses must match the number of instances in the cluster. The range `10.208.0.0/12` is not available.
+    """
+    lan_id: pulumi.Input[_builtins.str]
+    """
+    [string] The numeric LAN ID to connect your instance to. **Immutable** — changing it forces a new resource.
+    """
+
+@pulumi.input_type
+class MongoClusterV2ConnectionsArgs:
+    def __init__(__self__, *,
+                 datacenter_id: pulumi.Input[_builtins.str],
+                 instance_addresses: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 lan_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] datacenter_id: [string] The datacenter to connect your instance to. **Immutable** — changing it forces a new resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_addresses: [list of string] A list of IP addresses (with netmask, in CIDR notation) assigned to the cluster instances. The number of addresses must match the number of instances in the cluster. The range `10.208.0.0/12` is not available.
+        :param pulumi.Input[_builtins.str] lan_id: [string] The numeric LAN ID to connect your instance to. **Immutable** — changing it forces a new resource.
+        """
+        pulumi.set(__self__, "datacenter_id", datacenter_id)
+        pulumi.set(__self__, "instance_addresses", instance_addresses)
+        pulumi.set(__self__, "lan_id", lan_id)
+
+    @_builtins.property
+    @pulumi.getter(name="datacenterId")
+    def datacenter_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        [string] The datacenter to connect your instance to. **Immutable** — changing it forces a new resource.
+        """
+        return pulumi.get(self, "datacenter_id")
+
+    @datacenter_id.setter
+    def datacenter_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "datacenter_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceAddresses")
+    def instance_addresses(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        [list of string] A list of IP addresses (with netmask, in CIDR notation) assigned to the cluster instances. The number of addresses must match the number of instances in the cluster. The range `10.208.0.0/12` is not available.
+        """
+        return pulumi.get(self, "instance_addresses")
+
+    @instance_addresses.setter
+    def instance_addresses(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "instance_addresses", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lanId")
+    def lan_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        [string] The numeric LAN ID to connect your instance to. **Immutable** — changing it forces a new resource.
+        """
+        return pulumi.get(self, "lan_id")
+
+    @lan_id.setter
+    def lan_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "lan_id", value)
+
+
+class MongoClusterV2CredentialsArgsDict(TypedDict):
+    database: pulumi.Input[_builtins.str]
+    """
+    [string] The name of the initial database to be created. Between 2 and 63 characters, alphanumeric and underscores only.
+    """
+    password: pulumi.Input[_builtins.str]
+    """
+    [string] **Sensitive.** The password for the initial MongoDB user. Between 8 and 256 characters. Not returned by the API — will be null in state after `pulumi import`.
+    """
+    username: pulumi.Input[_builtins.str]
+    """
+    [string] The username of the initial MongoDB user. Between 2 and 16 characters, alphanumeric and underscores only. Some usernames are reserved for platform use.
+    """
+
+@pulumi.input_type
+class MongoClusterV2CredentialsArgs:
+    def __init__(__self__, *,
+                 database: pulumi.Input[_builtins.str],
+                 password: pulumi.Input[_builtins.str],
+                 username: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] database: [string] The name of the initial database to be created. Between 2 and 63 characters, alphanumeric and underscores only.
+        :param pulumi.Input[_builtins.str] password: [string] **Sensitive.** The password for the initial MongoDB user. Between 8 and 256 characters. Not returned by the API — will be null in state after `pulumi import`.
+        :param pulumi.Input[_builtins.str] username: [string] The username of the initial MongoDB user. Between 2 and 16 characters, alphanumeric and underscores only. Some usernames are reserved for platform use.
+        """
+        pulumi.set(__self__, "database", database)
+        pulumi.set(__self__, "password", password)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[_builtins.str]:
+        """
+        [string] The name of the initial database to be created. Between 2 and 63 characters, alphanumeric and underscores only.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[_builtins.str]:
+        """
+        [string] **Sensitive.** The password for the initial MongoDB user. Between 8 and 256 characters. Not returned by the API — will be null in state after `pulumi import`.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[_builtins.str]:
+        """
+        [string] The username of the initial MongoDB user. Between 2 and 16 characters, alphanumeric and underscores only. Some usernames are reserved for platform use.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "username", value)
+
+
+class MongoClusterV2InstancesArgsDict(TypedDict):
+    cores: pulumi.Input[_builtins.int]
+    """
+    [int] The number of CPU cores per instance (between 1 and 62).
+    """
+    count: pulumi.Input[_builtins.int]
+    """
+    [int] The total number of instances in the cluster, one primary and n-1 secondary (between 1 and 9).
+    """
+    ram: pulumi.Input[_builtins.int]
+    """
+    [int] The amount of memory per instance in gigabytes (GB) (between 6 and 240).
+    """
+    storage_size: pulumi.Input[_builtins.int]
+    """
+    [int] The amount of storage per instance in gigabytes (GB) (between 10 and 4096).
+    """
+
+@pulumi.input_type
+class MongoClusterV2InstancesArgs:
+    def __init__(__self__, *,
+                 cores: pulumi.Input[_builtins.int],
+                 count: pulumi.Input[_builtins.int],
+                 ram: pulumi.Input[_builtins.int],
+                 storage_size: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] cores: [int] The number of CPU cores per instance (between 1 and 62).
+        :param pulumi.Input[_builtins.int] count: [int] The total number of instances in the cluster, one primary and n-1 secondary (between 1 and 9).
+        :param pulumi.Input[_builtins.int] ram: [int] The amount of memory per instance in gigabytes (GB) (between 6 and 240).
+        :param pulumi.Input[_builtins.int] storage_size: [int] The amount of storage per instance in gigabytes (GB) (between 10 and 4096).
+        """
+        pulumi.set(__self__, "cores", cores)
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "ram", ram)
+        pulumi.set(__self__, "storage_size", storage_size)
+
+    @_builtins.property
+    @pulumi.getter
+    def cores(self) -> pulumi.Input[_builtins.int]:
+        """
+        [int] The number of CPU cores per instance (between 1 and 62).
+        """
+        return pulumi.get(self, "cores")
+
+    @cores.setter
+    def cores(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "cores", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> pulumi.Input[_builtins.int]:
+        """
+        [int] The total number of instances in the cluster, one primary and n-1 secondary (between 1 and 9).
+        """
+        return pulumi.get(self, "count")
+
+    @count.setter
+    def count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "count", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ram(self) -> pulumi.Input[_builtins.int]:
+        """
+        [int] The amount of memory per instance in gigabytes (GB) (between 6 and 240).
+        """
+        return pulumi.get(self, "ram")
+
+    @ram.setter
+    def ram(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "ram", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageSize")
+    def storage_size(self) -> pulumi.Input[_builtins.int]:
+        """
+        [int] The amount of storage per instance in gigabytes (GB) (between 10 and 4096).
+        """
+        return pulumi.get(self, "storage_size")
+
+    @storage_size.setter
+    def storage_size(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "storage_size", value)
+
+
+class MongoClusterV2MaintenanceWindowArgsDict(TypedDict):
+    day_of_the_week: pulumi.Input[_builtins.str]
+    """
+    [string] The name of the week day: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` or `Sunday`.
+    """
+    time: pulumi.Input[_builtins.str]
+    """
+    [string] Start of the maintenance window in UTC time (`HH:MM:SS`).
+    """
+
+@pulumi.input_type
+class MongoClusterV2MaintenanceWindowArgs:
+    def __init__(__self__, *,
+                 day_of_the_week: pulumi.Input[_builtins.str],
+                 time: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] day_of_the_week: [string] The name of the week day: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` or `Sunday`.
+        :param pulumi.Input[_builtins.str] time: [string] Start of the maintenance window in UTC time (`HH:MM:SS`).
+        """
+        pulumi.set(__self__, "day_of_the_week", day_of_the_week)
+        pulumi.set(__self__, "time", time)
+
+    @_builtins.property
+    @pulumi.getter(name="dayOfTheWeek")
+    def day_of_the_week(self) -> pulumi.Input[_builtins.str]:
+        """
+        [string] The name of the week day: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` or `Sunday`.
+        """
+        return pulumi.get(self, "day_of_the_week")
+
+    @day_of_the_week.setter
+    def day_of_the_week(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "day_of_the_week", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def time(self) -> pulumi.Input[_builtins.str]:
+        """
+        [string] Start of the maintenance window in UTC time (`HH:MM:SS`).
+        """
+        return pulumi.get(self, "time")
+
+    @time.setter
+    def time(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "time", value)
+
+
+class MongoClusterV2RestoreFromSnapshotArgsDict(TypedDict):
+    recovery_target_datetime: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    [string] ISO 8601 timestamp causing the system to replay snapshots up to the specified time. Optional for create-time restore; required for in-place restore during an update.
+
+    > **Note:** `restore_from_snapshot` is not returned by the API. The values are stored in state as configured but will be null after `pulumi import`.
+    """
+    source_snapshot_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    [string] UUID of the snapshot to restore from. Required when `restore_from_snapshot` is set during cluster creation; not valid for in-place restore during an update.
+    """
+
+@pulumi.input_type
+class MongoClusterV2RestoreFromSnapshotArgs:
+    def __init__(__self__, *,
+                 recovery_target_datetime: pulumi.Input[Optional[_builtins.str]] = None,
+                 source_snapshot_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] recovery_target_datetime: [string] ISO 8601 timestamp causing the system to replay snapshots up to the specified time. Optional for create-time restore; required for in-place restore during an update.
+               
+               > **Note:** `restore_from_snapshot` is not returned by the API. The values are stored in state as configured but will be null after `pulumi import`.
+        :param pulumi.Input[_builtins.str] source_snapshot_id: [string] UUID of the snapshot to restore from. Required when `restore_from_snapshot` is set during cluster creation; not valid for in-place restore during an update.
+        """
+        if recovery_target_datetime is not None:
+            pulumi.set(__self__, "recovery_target_datetime", recovery_target_datetime)
+        if source_snapshot_id is not None:
+            pulumi.set(__self__, "source_snapshot_id", source_snapshot_id)
+
+    @_builtins.property
+    @pulumi.getter(name="recoveryTargetDatetime")
+    def recovery_target_datetime(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        [string] ISO 8601 timestamp causing the system to replay snapshots up to the specified time. Optional for create-time restore; required for in-place restore during an update.
+
+        > **Note:** `restore_from_snapshot` is not returned by the API. The values are stored in state as configured but will be null after `pulumi import`.
+        """
+        return pulumi.get(self, "recovery_target_datetime")
+
+    @recovery_target_datetime.setter
+    def recovery_target_datetime(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "recovery_target_datetime", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceSnapshotId")
+    def source_snapshot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        [string] UUID of the snapshot to restore from. Required when `restore_from_snapshot` is set during cluster creation; not valid for in-place restore during an update.
+        """
+        return pulumi.get(self, "source_snapshot_id")
+
+    @source_snapshot_id.setter
+    def source_snapshot_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source_snapshot_id", value)
+
+
+class MongoClusterV2ShardingArgsDict(TypedDict):
+    enabled: pulumi.Input[_builtins.bool]
+    """
+    [bool] Activates or deactivates sharding for this cluster.
+    """
+    shards: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    (Computed)[int] The number of shards to create in the cluster (between 2 and 5). When sharding is enabled, the instances count signifies the number of replicas per shard.
+    """
+
+@pulumi.input_type
+class MongoClusterV2ShardingArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[_builtins.bool],
+                 shards: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enabled: [bool] Activates or deactivates sharding for this cluster.
+        :param pulumi.Input[_builtins.int] shards: (Computed)[int] The number of shards to create in the cluster (between 2 and 5). When sharding is enabled, the instances count signifies the number of replicas per shard.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if shards is not None:
+            pulumi.set(__self__, "shards", shards)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        [bool] Activates or deactivates sharding for this cluster.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def shards(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        (Computed)[int] The number of shards to create in the cluster (between 2 and 5). When sharding is enabled, the instances count signifies the number of replicas per shard.
+        """
+        return pulumi.get(self, "shards")
+
+    @shards.setter
+    def shards(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "shards", value)
+
+
+class MongoClusterV2SnapshotArgsDict(TypedDict):
+    location: pulumi.Input[_builtins.str]
+    """
+    [string] The Object Storage location where the snapshots will be created. For added data safety, use a different location than the cluster.
+    """
+    retention_days: pulumi.Input[_builtins.int]
+    """
+    [int] Configures how many days cluster snapshots are retained before being automatically deleted. Accepted values: `3`, `4`, `5`, `6`, `7`, `15`, `30`, `60`, `90`, `120`, `180`, `360`. Reducing this value purges existing snapshots that fall outside the new retention window.
+    """
+
+@pulumi.input_type
+class MongoClusterV2SnapshotArgs:
+    def __init__(__self__, *,
+                 location: pulumi.Input[_builtins.str],
+                 retention_days: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.str] location: [string] The Object Storage location where the snapshots will be created. For added data safety, use a different location than the cluster.
+        :param pulumi.Input[_builtins.int] retention_days: [int] Configures how many days cluster snapshots are retained before being automatically deleted. Accepted values: `3`, `4`, `5`, `6`, `7`, `15`, `30`, `60`, `90`, `120`, `180`, `360`. Reducing this value purges existing snapshots that fall outside the new retention window.
+        """
+        pulumi.set(__self__, "location", location)
+        pulumi.set(__self__, "retention_days", retention_days)
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> pulumi.Input[_builtins.str]:
+        """
+        [string] The Object Storage location where the snapshots will be created. For added data safety, use a different location than the cluster.
+        """
+        return pulumi.get(self, "location")
+
+    @location.setter
+    def location(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "location", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> pulumi.Input[_builtins.int]:
+        """
+        [int] Configures how many days cluster snapshots are retained before being automatically deleted. Accepted values: `3`, `4`, `5`, `6`, `7`, `15`, `30`, `60`, `90`, `120`, `180`, `360`. Reducing this value purges existing snapshots that fall outside the new retention window.
+        """
+        return pulumi.get(self, "retention_days")
+
+    @retention_days.setter
+    def retention_days(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "retention_days", value)
+
+
+class MongoClusterV2TimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class MongoClusterV2TimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
 
 
 class MongoUserRoleArgsDict(TypedDict):

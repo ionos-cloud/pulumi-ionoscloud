@@ -23,12 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "ionoscloud:index/dnsReverseRecord:DnsReverseRecord":
 		r = &DnsReverseRecord{}
-	case "ionoscloud:index/dnsZoneDnssec:DnsZoneDnssec":
-		r = &DnsZoneDnssec{}
 	case "ionoscloud:index/gpuServer:GpuServer":
 		r = &GpuServer{}
-	case "ionoscloud:index/mongoClusterV2:MongoClusterV2":
-		r = &MongoClusterV2{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -67,17 +63,7 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"ionoscloud",
-		"index/dnsZoneDnssec",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"ionoscloud",
 		"index/gpuServer",
-		&module{version},
-	)
-	pulumi.RegisterResourceModule(
-		"ionoscloud",
-		"index/mongoClusterV2",
 		&module{version},
 	)
 	pulumi.RegisterResourcePackage(

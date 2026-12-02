@@ -15,6 +15,11 @@ export const getZone: typeof import("./getZone").getZone = null as any;
 export const getZoneOutput: typeof import("./getZone").getZoneOutput = null as any;
 utilities.lazyLoad(exports, ["getZone","getZoneOutput"], () => require("./getZone"));
 
+export { GetZoneDnssecArgs, GetZoneDnssecResult, GetZoneDnssecOutputArgs } from "./getZoneDnssec";
+export const getZoneDnssec: typeof import("./getZoneDnssec").getZoneDnssec = null as any;
+export const getZoneDnssecOutput: typeof import("./getZoneDnssec").getZoneDnssecOutput = null as any;
+utilities.lazyLoad(exports, ["getZoneDnssec","getZoneDnssecOutput"], () => require("./getZoneDnssec"));
+
 export { RecordArgs, RecordState } from "./record";
 export type Record = import("./record").Record;
 export const Record: typeof import("./record").Record = null as any;
@@ -25,6 +30,11 @@ export type Zone = import("./zone").Zone;
 export const Zone: typeof import("./zone").Zone = null as any;
 utilities.lazyLoad(exports, ["Zone"], () => require("./zone"));
 
+export { ZoneDnssecArgs, ZoneDnssecState } from "./zoneDnssec";
+export type ZoneDnssec = import("./zoneDnssec").ZoneDnssec;
+export const ZoneDnssec: typeof import("./zoneDnssec").ZoneDnssec = null as any;
+utilities.lazyLoad(exports, ["ZoneDnssec"], () => require("./zoneDnssec"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -34,6 +44,8 @@ const _module = {
                 return new Record(name, <any>undefined, { urn })
             case "ionoscloud:dns/zone:Zone":
                 return new Zone(name, <any>undefined, { urn })
+            case "ionoscloud:dns/zoneDnssec:ZoneDnssec":
+                return new ZoneDnssec(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -41,3 +53,4 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("ionoscloud", "dns/record", _module)
 pulumi.runtime.registerResourceModule("ionoscloud", "dns/zone", _module)
+pulumi.runtime.registerResourceModule("ionoscloud", "dns/zoneDnssec", _module)

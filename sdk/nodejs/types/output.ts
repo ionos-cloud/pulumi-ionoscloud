@@ -5,13 +5,6 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
-export interface DnsZoneDnssecTimeouts {
-    /**
-     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
-     */
-    create?: string;
-}
-
 export interface GetContractsContract {
     /**
      * The contract number.
@@ -427,343 +420,6 @@ export interface GetKafkaUsersUser {
     username: string;
 }
 
-export interface GetMongoClusterV2Connections {
-    /**
-     * The ID of the Virtual Data Center the cluster is connected to.
-     */
-    datacenterId: string;
-    /**
-     * The IP addresses (with netmask, in CIDR notation) assigned to the cluster instances.
-     */
-    instanceAddresses: string[];
-    /**
-     * The numeric LAN ID the cluster is connected to.
-     */
-    lanId: string;
-}
-
-export interface GetMongoClusterV2Credentials {
-    /**
-     * The name of the initial database.
-     */
-    database: string;
-    /**
-     * The username of the initial MongoDB user.
-     */
-    username: string;
-}
-
-export interface GetMongoClusterV2Instances {
-    /**
-     * The number of CPU cores per instance.
-     */
-    cores: number;
-    /**
-     * The total number of instances in the cluster (one primary and n-1 secondary).
-     */
-    count: number;
-    /**
-     * The amount of memory per instance in gigabytes (GB).
-     */
-    ram: number;
-    /**
-     * The amount of storage per instance in gigabytes (GB).
-     */
-    storageSize: number;
-}
-
-export interface GetMongoClusterV2MaintenanceWindow {
-    /**
-     * The name of the week day.
-     */
-    dayOfTheWeek: string;
-    /**
-     * Start of the maintenance window in UTC time.
-     */
-    time: string;
-}
-
-export interface GetMongoClusterV2Sharding {
-    /**
-     * Whether sharding is enabled.
-     */
-    enabled: boolean;
-    /**
-     * The number of shards in the cluster.
-     */
-    shards: number;
-}
-
-export interface GetMongoClusterV2Snapshot {
-    /**
-     * [string] The location of the cluster. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
-     *
-     * > **Note:** Exactly one of `id` or `name` must be provided. If none, or both are provided, the datasource will return an error.
-     */
-    location: string;
-    /**
-     * The number of days cluster snapshots are retained.
-     */
-    retentionDays: number;
-}
-
-export interface GetMongoClustersV2Item {
-    /**
-     * The connection string used to access the cluster.
-     */
-    connectionUri: string;
-    /**
-     * Connection information of the MongoDB cluster.
-     */
-    connections: outputs.GetMongoClustersV2ItemConnections;
-    /**
-     * Credentials for the initial database user.
-     */
-    credentials: outputs.GetMongoClustersV2ItemCredentials;
-    /**
-     * Human-readable description for the cluster.
-     */
-    description: string;
-    /**
-     * [string] Filter clusters by edition (`ENTERPRISE` or `BUSINESS`).
-     */
-    edition: string;
-    /**
-     * The ID (UUID) of the cluster.
-     */
-    id: string;
-    /**
-     * The number of instances in the cluster. Only set for the BUSINESS edition.
-     */
-    instanceCount: number;
-    /**
-     * The ID of the instance template. Only set for the BUSINESS edition.
-     */
-    instanceTemplateId: string;
-    /**
-     * Compute and storage configuration for each instance. Only set for the ENTERPRISE edition.
-     */
-    instances: outputs.GetMongoClustersV2ItemInstances;
-    /**
-     * [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
-     */
-    location: string;
-    /**
-     * Whether log collection and reporting is enabled for this cluster's observability.
-     */
-    logsEnabled: boolean;
-    /**
-     * A weekly 4 hour-long window, during which maintenance might occur.
-     */
-    maintenanceWindow: outputs.GetMongoClustersV2ItemMaintenanceWindow;
-    /**
-     * Whether metrics collection and reporting is enabled for this cluster's observability.
-     */
-    metricsEnabled: boolean;
-    /**
-     * [string] Filter clusters by name (partial match).
-     */
-    name: string;
-    /**
-     * Sharding configuration. Only set for the ENTERPRISE edition.
-     */
-    sharding: outputs.GetMongoClustersV2ItemSharding;
-    /**
-     * Snapshot location and retention configuration.
-     */
-    snapshot: outputs.GetMongoClustersV2ItemSnapshot;
-    /**
-     * The MongoDB version for the cluster.
-     */
-    version: string;
-}
-
-export interface GetMongoClustersV2ItemConnections {
-    /**
-     * The ID of the Virtual Data Center the cluster is connected to.
-     */
-    datacenterId: string;
-    /**
-     * The IP addresses (with netmask, in CIDR notation) assigned to the cluster instances.
-     */
-    instanceAddresses: string[];
-    /**
-     * The numeric LAN ID the cluster is connected to.
-     */
-    lanId: string;
-}
-
-export interface GetMongoClustersV2ItemCredentials {
-    /**
-     * The name of the initial database.
-     */
-    database: string;
-    /**
-     * The username of the initial MongoDB user.
-     */
-    username: string;
-}
-
-export interface GetMongoClustersV2ItemInstances {
-    /**
-     * The number of CPU cores per instance.
-     */
-    cores: number;
-    /**
-     * The total number of instances in the cluster (one primary and n-1 secondary).
-     */
-    count: number;
-    /**
-     * The amount of memory per instance in gigabytes (GB).
-     */
-    ram: number;
-    /**
-     * The amount of storage per instance in gigabytes (GB).
-     */
-    storageSize: number;
-}
-
-export interface GetMongoClustersV2ItemMaintenanceWindow {
-    /**
-     * The name of the week day.
-     */
-    dayOfTheWeek: string;
-    /**
-     * Start of the maintenance window in UTC time.
-     */
-    time: string;
-}
-
-export interface GetMongoClustersV2ItemSharding {
-    /**
-     * Whether sharding is enabled.
-     */
-    enabled: boolean;
-    /**
-     * The number of shards in the cluster.
-     */
-    shards: number;
-}
-
-export interface GetMongoClustersV2ItemSnapshot {
-    /**
-     * [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
-     */
-    location: string;
-    /**
-     * The number of days cluster snapshots are retained.
-     */
-    retentionDays: number;
-}
-
-export interface GetMongoSnapshotLocationsV2Item {
-    /**
-     * The UUID of the snapshot location.
-     */
-    id: string;
-    /**
-     * [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
-     */
-    location: string;
-}
-
-export interface GetMongoSnapshotsV2Item {
-    /**
-     * [string] Filter snapshots by the cluster they belong to.
-     */
-    clusterId: string;
-    /**
-     * The name of the cluster this snapshot belongs to.
-     */
-    clusterName: string;
-    /**
-     * The earliest point in time to which the cluster can be restored from this snapshot.
-     */
-    earliestRecoveryTargetTime: string;
-    /**
-     * The UUID of the snapshot.
-     */
-    id: string;
-    /**
-     * The latest point in time to which the cluster can be restored. Null if the snapshot can be restored up to the current time.
-     */
-    latestRecoveryTargetTime: string;
-    /**
-     * [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
-     */
-    location: string;
-    /**
-     * The MongoDB version of the cluster at snapshot time.
-     */
-    mongoVersion: string;
-    /**
-     * The minimum storage size required to restore this snapshot, in Mebibytes (MiB).
-     */
-    requiredStorageSize: number;
-    /**
-     * The total size of the snapshot in Mebibytes (MiB).
-     */
-    totalSize: number;
-}
-
-export interface GetMongoTemplatesV2Item {
-    /**
-     * The number of CPU cores.
-     */
-    cores: number;
-    /**
-     * [string] Filter templates by edition (`ENTERPRISE` or `BUSINESS`).
-     */
-    edition: string;
-    /**
-     * The UUID of the instance template.
-     */
-    id: string;
-    /**
-     * The name of the instance template.
-     */
-    name: string;
-    /**
-     * The amount of memory in gigabytes (GB).
-     */
-    ram: number;
-    /**
-     * The amount of storage in gigabytes (GB).
-     */
-    storageSize: number;
-}
-
-export interface GetMongoVersionsV2Item {
-    /**
-     * List of versions this version can be upgraded to. Only versions listed here are valid upgrade targets when changing the `version` field. Downgrades are not supported.
-     */
-    canUpgradeTos: string[];
-    /**
-     * Additional information about the version status.
-     */
-    comment: string;
-    /**
-     * The date (RFC 3339) after which new clusters can no longer be created with this version. Empty if not set.
-     */
-    creationFreezeDate: string;
-    /**
-     * The date (RFC 3339) on which this version becomes deprecated. Empty if not set.
-     */
-    deprecationDate: string;
-    /**
-     * The UUID of the version.
-     */
-    id: string;
-    /**
-     * The support status of the version (one of `BETA`, `SUPPORTED`, `RECOMMENDED`, `DEPRECATED`).
-     */
-    status: string;
-    /**
-     * The MongoDB version string.
-     */
-    version: string;
-}
-
 export interface GpuServerNic {
     deviceNumber: number;
     dhcp?: boolean;
@@ -881,116 +537,6 @@ export interface GpuServerVolume {
      * The cloud-init configuration for the volume as base64 encoded string. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' that has cloud-init compatibility in conjunction with this property.
      */
     userData: string;
-}
-
-export interface MongoClusterV2Connections {
-    /**
-     * [string] The datacenter to connect your instance to. **Immutable** — changing it forces a new resource.
-     */
-    datacenterId: string;
-    /**
-     * [list of string] A list of IP addresses (with netmask, in CIDR notation) assigned to the cluster instances. The number of addresses must match the number of instances in the cluster. The range `10.208.0.0/12` is not available.
-     */
-    instanceAddresses: string[];
-    /**
-     * [string] The numeric LAN ID to connect your instance to. **Immutable** — changing it forces a new resource.
-     */
-    lanId: string;
-}
-
-export interface MongoClusterV2Credentials {
-    /**
-     * [string] The name of the initial database to be created. Between 2 and 63 characters, alphanumeric and underscores only.
-     */
-    database: string;
-    /**
-     * [string] **Sensitive.** The password for the initial MongoDB user. Between 8 and 256 characters. Not returned by the API — will be null in state after `pulumi import`.
-     */
-    password: string;
-    /**
-     * [string] The username of the initial MongoDB user. Between 2 and 16 characters, alphanumeric and underscores only. Some usernames are reserved for platform use.
-     */
-    username: string;
-}
-
-export interface MongoClusterV2Instances {
-    /**
-     * [int] The number of CPU cores per instance (between 1 and 62).
-     */
-    cores: number;
-    /**
-     * [int] The total number of instances in the cluster, one primary and n-1 secondary (between 1 and 9).
-     */
-    count: number;
-    /**
-     * [int] The amount of memory per instance in gigabytes (GB) (between 6 and 240).
-     */
-    ram: number;
-    /**
-     * [int] The amount of storage per instance in gigabytes (GB) (between 10 and 4096).
-     */
-    storageSize: number;
-}
-
-export interface MongoClusterV2MaintenanceWindow {
-    /**
-     * [string] The name of the week day: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` or `Sunday`.
-     */
-    dayOfTheWeek: string;
-    /**
-     * [string] Start of the maintenance window in UTC time (`HH:MM:SS`).
-     */
-    time: string;
-}
-
-export interface MongoClusterV2RestoreFromSnapshot {
-    /**
-     * [string] ISO 8601 timestamp causing the system to replay snapshots up to the specified time. Optional for create-time restore; required for in-place restore during an update.
-     *
-     * > **Note:** `restoreFromSnapshot` is not returned by the API. The values are stored in state as configured but will be null after `pulumi import`.
-     */
-    recoveryTargetDatetime?: string;
-    /**
-     * [string] UUID of the snapshot to restore from. Required when `restoreFromSnapshot` is set during cluster creation; not valid for in-place restore during an update.
-     */
-    sourceSnapshotId?: string;
-}
-
-export interface MongoClusterV2Sharding {
-    /**
-     * [bool] Activates or deactivates sharding for this cluster.
-     */
-    enabled: boolean;
-    /**
-     * (Computed)[int] The number of shards to create in the cluster (between 2 and 5). When sharding is enabled, the instances count signifies the number of replicas per shard.
-     */
-    shards: number;
-}
-
-export interface MongoClusterV2Snapshot {
-    /**
-     * [string] The Object Storage location where the snapshots will be created. For added data safety, use a different location than the cluster.
-     */
-    location: string;
-    /**
-     * [int] Configures how many days cluster snapshots are retained before being automatically deleted. Accepted values: `3`, `4`, `5`, `6`, `7`, `15`, `30`, `60`, `90`, `120`, `180`, `360`. Reducing this value purges existing snapshots that fall outside the new retention window.
-     */
-    retentionDays: number;
-}
-
-export interface MongoClusterV2Timeouts {
-    /**
-     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
-     */
-    create?: string;
-    /**
-     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
-     */
-    delete?: string;
-    /**
-     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
-     */
-    update?: string;
 }
 
 export namespace alb {
@@ -4880,6 +4426,312 @@ export namespace dbaas {
         time: string;
     }
 
+    export interface GetMongoClusterV2Connections {
+        /**
+         * The ID of the Virtual Data Center the cluster is connected to.
+         */
+        datacenterId: string;
+        /**
+         * The IP addresses (with netmask, in CIDR notation) assigned to the cluster instances.
+         */
+        instanceAddresses: string[];
+        /**
+         * The numeric LAN ID the cluster is connected to.
+         */
+        lanId: string;
+    }
+
+    export interface GetMongoClusterV2Credentials {
+        /**
+         * The name of the initial database.
+         */
+        database: string;
+        /**
+         * The username of the initial MongoDB user.
+         */
+        username: string;
+    }
+
+    export interface GetMongoClusterV2Instances {
+        /**
+         * The number of CPU cores per instance.
+         */
+        cores: number;
+        /**
+         * The total number of instances in the cluster (one primary and n-1 secondary).
+         */
+        count: number;
+        /**
+         * The amount of memory per instance in gigabytes (GB).
+         */
+        ram: number;
+        /**
+         * The amount of storage per instance in gigabytes (GB).
+         */
+        storageSize: number;
+    }
+
+    export interface GetMongoClusterV2MaintenanceWindow {
+        /**
+         * The name of the week day.
+         */
+        dayOfTheWeek: string;
+        /**
+         * Start of the maintenance window in UTC time.
+         */
+        time: string;
+    }
+
+    export interface GetMongoClusterV2Sharding {
+        /**
+         * Whether sharding is enabled.
+         */
+        enabled: boolean;
+        /**
+         * The number of shards in the cluster.
+         */
+        shards: number;
+    }
+
+    export interface GetMongoClusterV2Snapshot {
+        /**
+         * [string] The location of the cluster. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+         *
+         * > **Note:** Exactly one of `id` or `name` must be provided. If none, or both are provided, the datasource will return an error.
+         */
+        location: string;
+        /**
+         * The number of days cluster snapshots are retained.
+         */
+        retentionDays: number;
+    }
+
+    export interface GetMongoClustersV2Item {
+        /**
+         * The connection string used to access the cluster.
+         */
+        connectionUri: string;
+        /**
+         * Connection information of the MongoDB cluster.
+         */
+        connections: outputs.dbaas.GetMongoClustersV2ItemConnections;
+        /**
+         * Credentials for the initial database user.
+         */
+        credentials: outputs.dbaas.GetMongoClustersV2ItemCredentials;
+        /**
+         * Human-readable description for the cluster.
+         */
+        description: string;
+        /**
+         * [string] Filter clusters by edition (`ENTERPRISE` or `BUSINESS`).
+         */
+        edition: string;
+        /**
+         * The ID (UUID) of the cluster.
+         */
+        id: string;
+        /**
+         * The number of instances in the cluster. Only set for the BUSINESS edition.
+         */
+        instanceCount: number;
+        /**
+         * The ID of the instance template. Only set for the BUSINESS edition.
+         */
+        instanceTemplateId: string;
+        /**
+         * Compute and storage configuration for each instance. Only set for the ENTERPRISE edition.
+         */
+        instances: outputs.dbaas.GetMongoClustersV2ItemInstances;
+        /**
+         * [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+         */
+        location: string;
+        /**
+         * Whether log collection and reporting is enabled for this cluster's observability.
+         */
+        logsEnabled: boolean;
+        /**
+         * A weekly 4 hour-long window, during which maintenance might occur.
+         */
+        maintenanceWindow: outputs.dbaas.GetMongoClustersV2ItemMaintenanceWindow;
+        /**
+         * Whether metrics collection and reporting is enabled for this cluster's observability.
+         */
+        metricsEnabled: boolean;
+        /**
+         * [string] Filter clusters by name (partial match).
+         */
+        name: string;
+        /**
+         * Sharding configuration. Only set for the ENTERPRISE edition.
+         */
+        sharding: outputs.dbaas.GetMongoClustersV2ItemSharding;
+        /**
+         * Snapshot location and retention configuration.
+         */
+        snapshot: outputs.dbaas.GetMongoClustersV2ItemSnapshot;
+        /**
+         * The MongoDB version for the cluster.
+         */
+        version: string;
+    }
+
+    export interface GetMongoClustersV2ItemConnections {
+        /**
+         * The ID of the Virtual Data Center the cluster is connected to.
+         */
+        datacenterId: string;
+        /**
+         * The IP addresses (with netmask, in CIDR notation) assigned to the cluster instances.
+         */
+        instanceAddresses: string[];
+        /**
+         * The numeric LAN ID the cluster is connected to.
+         */
+        lanId: string;
+    }
+
+    export interface GetMongoClustersV2ItemCredentials {
+        /**
+         * The name of the initial database.
+         */
+        database: string;
+        /**
+         * The username of the initial MongoDB user.
+         */
+        username: string;
+    }
+
+    export interface GetMongoClustersV2ItemInstances {
+        /**
+         * The number of CPU cores per instance.
+         */
+        cores: number;
+        /**
+         * The total number of instances in the cluster (one primary and n-1 secondary).
+         */
+        count: number;
+        /**
+         * The amount of memory per instance in gigabytes (GB).
+         */
+        ram: number;
+        /**
+         * The amount of storage per instance in gigabytes (GB).
+         */
+        storageSize: number;
+    }
+
+    export interface GetMongoClustersV2ItemMaintenanceWindow {
+        /**
+         * The name of the week day.
+         */
+        dayOfTheWeek: string;
+        /**
+         * Start of the maintenance window in UTC time.
+         */
+        time: string;
+    }
+
+    export interface GetMongoClustersV2ItemSharding {
+        /**
+         * Whether sharding is enabled.
+         */
+        enabled: boolean;
+        /**
+         * The number of shards in the cluster.
+         */
+        shards: number;
+    }
+
+    export interface GetMongoClustersV2ItemSnapshot {
+        /**
+         * [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+         */
+        location: string;
+        /**
+         * The number of days cluster snapshots are retained.
+         */
+        retentionDays: number;
+    }
+
+    export interface GetMongoSnapshotLocationsV2Item {
+        /**
+         * The UUID of the snapshot location.
+         */
+        id: string;
+        /**
+         * [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+         */
+        location: string;
+    }
+
+    export interface GetMongoSnapshotsV2Item {
+        /**
+         * [string] Filter snapshots by the cluster they belong to.
+         */
+        clusterId: string;
+        /**
+         * The name of the cluster this snapshot belongs to.
+         */
+        clusterName: string;
+        /**
+         * The earliest point in time to which the cluster can be restored from this snapshot.
+         */
+        earliestRecoveryTargetTime: string;
+        /**
+         * The UUID of the snapshot.
+         */
+        id: string;
+        /**
+         * The latest point in time to which the cluster can be restored. Null if the snapshot can be restored up to the current time.
+         */
+        latestRecoveryTargetTime: string;
+        /**
+         * [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+         */
+        location: string;
+        /**
+         * The MongoDB version of the cluster at snapshot time.
+         */
+        mongoVersion: string;
+        /**
+         * The minimum storage size required to restore this snapshot, in Mebibytes (MiB).
+         */
+        requiredStorageSize: number;
+        /**
+         * The total size of the snapshot in Mebibytes (MiB).
+         */
+        totalSize: number;
+    }
+
+    export interface GetMongoTemplatesV2Item {
+        /**
+         * The number of CPU cores.
+         */
+        cores: number;
+        /**
+         * [string] Filter templates by edition (`ENTERPRISE` or `BUSINESS`).
+         */
+        edition: string;
+        /**
+         * The UUID of the instance template.
+         */
+        id: string;
+        /**
+         * The name of the instance template.
+         */
+        name: string;
+        /**
+         * The amount of memory in gigabytes (GB).
+         */
+        ram: number;
+        /**
+         * The amount of storage in gigabytes (GB).
+         */
+        storageSize: number;
+    }
+
     export interface GetMongoUserRole {
         /**
          * [true] Database on which to apply the role.
@@ -4891,6 +4743,37 @@ export namespace dbaas {
          * [true] Mongodb user role. Examples: read, readWrite, readAnyDatabase, readWriteAnyDatabase, dbAdmin, dbAdminAnyDatabase, clusterMonitor and enableSharding.
          */
         role: string;
+    }
+
+    export interface GetMongoVersionsV2Item {
+        /**
+         * List of versions this version can be upgraded to. Only versions listed here are valid upgrade targets when changing the `version` field. Downgrades are not supported.
+         */
+        canUpgradeTos: string[];
+        /**
+         * Additional information about the version status.
+         */
+        comment: string;
+        /**
+         * The date (RFC 3339) after which new clusters can no longer be created with this version. Empty if not set.
+         */
+        creationFreezeDate: string;
+        /**
+         * The date (RFC 3339) on which this version becomes deprecated. Empty if not set.
+         */
+        deprecationDate: string;
+        /**
+         * The UUID of the version.
+         */
+        id: string;
+        /**
+         * The support status of the version (one of `BETA`, `SUPPORTED`, `RECOMMENDED`, `DEPRECATED`).
+         */
+        status: string;
+        /**
+         * The MongoDB version string.
+         */
+        version: string;
     }
 
     export interface GetPSQLBackupLocationV2BackupLocation {
@@ -5602,6 +5485,116 @@ export namespace dbaas {
         time: string;
     }
 
+    export interface MongoClusterV2Connections {
+        /**
+         * [string] The datacenter to connect your instance to. **Immutable** — changing it forces a new resource.
+         */
+        datacenterId: string;
+        /**
+         * [list of string] A list of IP addresses (with netmask, in CIDR notation) assigned to the cluster instances. The number of addresses must match the number of instances in the cluster. The range `10.208.0.0/12` is not available.
+         */
+        instanceAddresses: string[];
+        /**
+         * [string] The numeric LAN ID to connect your instance to. **Immutable** — changing it forces a new resource.
+         */
+        lanId: string;
+    }
+
+    export interface MongoClusterV2Credentials {
+        /**
+         * [string] The name of the initial database to be created. Between 2 and 63 characters, alphanumeric and underscores only.
+         */
+        database: string;
+        /**
+         * [string] **Sensitive.** The password for the initial MongoDB user. Between 8 and 256 characters. Not returned by the API — will be null in state after `pulumi import`.
+         */
+        password: string;
+        /**
+         * [string] The username of the initial MongoDB user. Between 2 and 16 characters, alphanumeric and underscores only. Some usernames are reserved for platform use.
+         */
+        username: string;
+    }
+
+    export interface MongoClusterV2Instances {
+        /**
+         * [int] The number of CPU cores per instance (between 1 and 62).
+         */
+        cores: number;
+        /**
+         * [int] The total number of instances in the cluster, one primary and n-1 secondary (between 1 and 9).
+         */
+        count: number;
+        /**
+         * [int] The amount of memory per instance in gigabytes (GB) (between 6 and 240).
+         */
+        ram: number;
+        /**
+         * [int] The amount of storage per instance in gigabytes (GB) (between 10 and 4096).
+         */
+        storageSize: number;
+    }
+
+    export interface MongoClusterV2MaintenanceWindow {
+        /**
+         * [string] The name of the week day: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` or `Sunday`.
+         */
+        dayOfTheWeek: string;
+        /**
+         * [string] Start of the maintenance window in UTC time (`HH:MM:SS`).
+         */
+        time: string;
+    }
+
+    export interface MongoClusterV2RestoreFromSnapshot {
+        /**
+         * [string] ISO 8601 timestamp causing the system to replay snapshots up to the specified time. Optional for create-time restore; required for in-place restore during an update.
+         *
+         * > **Note:** `restoreFromSnapshot` is not returned by the API. The values are stored in state as configured but will be null after `pulumi import`.
+         */
+        recoveryTargetDatetime?: string;
+        /**
+         * [string] UUID of the snapshot to restore from. Required when `restoreFromSnapshot` is set during cluster creation; not valid for in-place restore during an update.
+         */
+        sourceSnapshotId?: string;
+    }
+
+    export interface MongoClusterV2Sharding {
+        /**
+         * [bool] Activates or deactivates sharding for this cluster.
+         */
+        enabled: boolean;
+        /**
+         * (Computed)[int] The number of shards to create in the cluster (between 2 and 5). When sharding is enabled, the instances count signifies the number of replicas per shard.
+         */
+        shards: number;
+    }
+
+    export interface MongoClusterV2Snapshot {
+        /**
+         * [string] The Object Storage location where the snapshots will be created. For added data safety, use a different location than the cluster.
+         */
+        location: string;
+        /**
+         * [int] Configures how many days cluster snapshots are retained before being automatically deleted. Accepted values: `3`, `4`, `5`, `6`, `7`, `15`, `30`, `60`, `90`, `120`, `180`, `360`. Reducing this value purges existing snapshots that fall outside the new retention window.
+         */
+        retentionDays: number;
+    }
+
+    export interface MongoClusterV2Timeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: string;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: string;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: string;
+    }
+
     export interface MongoUserRole {
         /**
          * [true] Database on which to apply the role.
@@ -5779,6 +5772,13 @@ export namespace dbaas {
 }
 
 export namespace dns {
+    export interface ZoneDnssecTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: string;
+    }
+
 }
 
 export namespace k8s {

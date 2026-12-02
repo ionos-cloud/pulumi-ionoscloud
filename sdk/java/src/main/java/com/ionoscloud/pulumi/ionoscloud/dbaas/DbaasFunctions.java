@@ -34,10 +34,22 @@ import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMariaDBVersionsV2Args;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMariaDBVersionsV2PlainArgs;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterArgs;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterPlainArgs;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2PlainArgs;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoClustersV2Args;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoClustersV2PlainArgs;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotLocationsV2Args;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotLocationsV2PlainArgs;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotsV2Args;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotsV2PlainArgs;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoTemplateArgs;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoTemplatePlainArgs;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoTemplatesV2Args;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoTemplatesV2PlainArgs;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoUserArgs;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoUserPlainArgs;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoVersionsV2Args;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetMongoVersionsV2PlainArgs;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetPSQLBackupLocationV2Args;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetPSQLBackupLocationV2PlainArgs;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.inputs.GetPSQLBackupsArgs;
@@ -75,8 +87,14 @@ import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMariaDBClusterV2Result;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMariaDBClustersV2Result;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMariaDBVersionsV2Result;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMongoClusterResult;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMongoClusterV2Result;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMongoClustersV2Result;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMongoSnapshotLocationsV2Result;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMongoSnapshotsV2Result;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMongoTemplateResult;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMongoTemplatesV2Result;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMongoUserResult;
+import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetMongoVersionsV2Result;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetPSQLBackupLocationV2Result;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetPSQLBackupsResult;
 import com.ionoscloud.pulumi.ionoscloud.dbaas.outputs.GetPSQLBackupsV2Result;
@@ -5038,6 +5056,1086 @@ public final class DbaasFunctions {
         return Deployment.getInstance().invokeAsync("ionoscloud:dbaas/getMongoCluster:getMongoCluster", TypeShape.of(GetMongoClusterResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-go=&#34;`dbaas.MongoClusterV2`&#34; pulumi-lang-python=&#34;`dbaas.MongoClusterV2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-hcl=&#34;`ionoscloud_mongo_cluster_v2`&#34;&gt;`ionoscloud.dbaas.MongoClusterV2`&lt;/span&gt; data source can be used to retrieve information about an existing MongoDB V2 cluster.
+     * 
+     * ## Example Usage
+     * 
+     * ### By id
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = DbaasFunctions.getMongoClusterV2(GetMongoClusterV2Args.builder()
+     *             .id("example-id")
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By name
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byName = DbaasFunctions.getMongoClusterV2(GetMongoClusterV2Args.builder()
+     *             .name("my-mongodb-cluster")
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoClusterV2Result> getMongoClusterV2(GetMongoClusterV2Args args) {
+        return getMongoClusterV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-go=&#34;`dbaas.MongoClusterV2`&#34; pulumi-lang-python=&#34;`dbaas.MongoClusterV2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-hcl=&#34;`ionoscloud_mongo_cluster_v2`&#34;&gt;`ionoscloud.dbaas.MongoClusterV2`&lt;/span&gt; data source can be used to retrieve information about an existing MongoDB V2 cluster.
+     * 
+     * ## Example Usage
+     * 
+     * ### By id
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = DbaasFunctions.getMongoClusterV2(GetMongoClusterV2Args.builder()
+     *             .id("example-id")
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By name
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byName = DbaasFunctions.getMongoClusterV2(GetMongoClusterV2Args.builder()
+     *             .name("my-mongodb-cluster")
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoClusterV2Result> getMongoClusterV2Plain(GetMongoClusterV2PlainArgs args) {
+        return getMongoClusterV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-go=&#34;`dbaas.MongoClusterV2`&#34; pulumi-lang-python=&#34;`dbaas.MongoClusterV2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-hcl=&#34;`ionoscloud_mongo_cluster_v2`&#34;&gt;`ionoscloud.dbaas.MongoClusterV2`&lt;/span&gt; data source can be used to retrieve information about an existing MongoDB V2 cluster.
+     * 
+     * ## Example Usage
+     * 
+     * ### By id
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = DbaasFunctions.getMongoClusterV2(GetMongoClusterV2Args.builder()
+     *             .id("example-id")
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By name
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byName = DbaasFunctions.getMongoClusterV2(GetMongoClusterV2Args.builder()
+     *             .name("my-mongodb-cluster")
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoClusterV2Result> getMongoClusterV2(GetMongoClusterV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoClusterV2:getMongoClusterV2", TypeShape.of(GetMongoClusterV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-go=&#34;`dbaas.MongoClusterV2`&#34; pulumi-lang-python=&#34;`dbaas.MongoClusterV2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-hcl=&#34;`ionoscloud_mongo_cluster_v2`&#34;&gt;`ionoscloud.dbaas.MongoClusterV2`&lt;/span&gt; data source can be used to retrieve information about an existing MongoDB V2 cluster.
+     * 
+     * ## Example Usage
+     * 
+     * ### By id
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = DbaasFunctions.getMongoClusterV2(GetMongoClusterV2Args.builder()
+     *             .id("example-id")
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By name
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byName = DbaasFunctions.getMongoClusterV2(GetMongoClusterV2Args.builder()
+     *             .name("my-mongodb-cluster")
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoClusterV2Result> getMongoClusterV2(GetMongoClusterV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoClusterV2:getMongoClusterV2", TypeShape.of(GetMongoClusterV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-go=&#34;`dbaas.MongoClusterV2`&#34; pulumi-lang-python=&#34;`dbaas.MongoClusterV2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.MongoClusterV2`&#34; pulumi-lang-hcl=&#34;`ionoscloud_mongo_cluster_v2`&#34;&gt;`ionoscloud.dbaas.MongoClusterV2`&lt;/span&gt; data source can be used to retrieve information about an existing MongoDB V2 cluster.
+     * 
+     * ## Example Usage
+     * 
+     * ### By id
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byId = DbaasFunctions.getMongoClusterV2(GetMongoClusterV2Args.builder()
+     *             .id("example-id")
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By name
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClusterV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var byName = DbaasFunctions.getMongoClusterV2(GetMongoClusterV2Args.builder()
+     *             .name("my-mongodb-cluster")
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoClusterV2Result> getMongoClusterV2Plain(GetMongoClusterV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("ionoscloud:dbaas/getMongoClusterV2:getMongoClusterV2", TypeShape.of(GetMongoClusterV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoClustersV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_clusters_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_clusters_v2`&#34;&gt;`ionoscloud.dbaas.getMongoClustersV2`&lt;/span&gt; data source can be used to retrieve information about existing MongoDB V2 clusters in a given location, with an optional name and edition filter.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClustersV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoClustersV2(GetMongoClustersV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var filtered = DbaasFunctions.getMongoClustersV2(GetMongoClustersV2Args.builder()
+     *             .location("gb/bhx")
+     *             .name("my-cluster")
+     *             .edition("ENTERPRISE")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoClustersV2Result> getMongoClustersV2(GetMongoClustersV2Args args) {
+        return getMongoClustersV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoClustersV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_clusters_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_clusters_v2`&#34;&gt;`ionoscloud.dbaas.getMongoClustersV2`&lt;/span&gt; data source can be used to retrieve information about existing MongoDB V2 clusters in a given location, with an optional name and edition filter.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClustersV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoClustersV2(GetMongoClustersV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var filtered = DbaasFunctions.getMongoClustersV2(GetMongoClustersV2Args.builder()
+     *             .location("gb/bhx")
+     *             .name("my-cluster")
+     *             .edition("ENTERPRISE")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoClustersV2Result> getMongoClustersV2Plain(GetMongoClustersV2PlainArgs args) {
+        return getMongoClustersV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoClustersV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_clusters_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_clusters_v2`&#34;&gt;`ionoscloud.dbaas.getMongoClustersV2`&lt;/span&gt; data source can be used to retrieve information about existing MongoDB V2 clusters in a given location, with an optional name and edition filter.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClustersV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoClustersV2(GetMongoClustersV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var filtered = DbaasFunctions.getMongoClustersV2(GetMongoClustersV2Args.builder()
+     *             .location("gb/bhx")
+     *             .name("my-cluster")
+     *             .edition("ENTERPRISE")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoClustersV2Result> getMongoClustersV2(GetMongoClustersV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoClustersV2:getMongoClustersV2", TypeShape.of(GetMongoClustersV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoClustersV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_clusters_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_clusters_v2`&#34;&gt;`ionoscloud.dbaas.getMongoClustersV2`&lt;/span&gt; data source can be used to retrieve information about existing MongoDB V2 clusters in a given location, with an optional name and edition filter.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClustersV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoClustersV2(GetMongoClustersV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var filtered = DbaasFunctions.getMongoClustersV2(GetMongoClustersV2Args.builder()
+     *             .location("gb/bhx")
+     *             .name("my-cluster")
+     *             .edition("ENTERPRISE")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoClustersV2Result> getMongoClustersV2(GetMongoClustersV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoClustersV2:getMongoClustersV2", TypeShape.of(GetMongoClustersV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoClustersV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_clusters_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoClustersV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_clusters_v2`&#34;&gt;`ionoscloud.dbaas.getMongoClustersV2`&lt;/span&gt; data source can be used to retrieve information about existing MongoDB V2 clusters in a given location, with an optional name and edition filter.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoClustersV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoClustersV2(GetMongoClustersV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var filtered = DbaasFunctions.getMongoClustersV2(GetMongoClustersV2Args.builder()
+     *             .location("gb/bhx")
+     *             .name("my-cluster")
+     *             .edition("ENTERPRISE")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoClustersV2Result> getMongoClustersV2Plain(GetMongoClustersV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("ionoscloud:dbaas/getMongoClustersV2:getMongoClustersV2", TypeShape.of(GetMongoClustersV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_snapshot_locations_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_snapshot_locations_v2`&#34;&gt;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&lt;/span&gt; data source can be used to retrieve the supported MongoDB V2 snapshot locations in a given region. These are the Object Storage locations that can be used for the `snapshot.location` attribute of a cluster.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotLocationsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DbaasFunctions.getMongoSnapshotLocationsV2(GetMongoSnapshotLocationsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoSnapshotLocationsV2Result> getMongoSnapshotLocationsV2(GetMongoSnapshotLocationsV2Args args) {
+        return getMongoSnapshotLocationsV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_snapshot_locations_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_snapshot_locations_v2`&#34;&gt;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&lt;/span&gt; data source can be used to retrieve the supported MongoDB V2 snapshot locations in a given region. These are the Object Storage locations that can be used for the `snapshot.location` attribute of a cluster.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotLocationsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DbaasFunctions.getMongoSnapshotLocationsV2(GetMongoSnapshotLocationsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoSnapshotLocationsV2Result> getMongoSnapshotLocationsV2Plain(GetMongoSnapshotLocationsV2PlainArgs args) {
+        return getMongoSnapshotLocationsV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_snapshot_locations_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_snapshot_locations_v2`&#34;&gt;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&lt;/span&gt; data source can be used to retrieve the supported MongoDB V2 snapshot locations in a given region. These are the Object Storage locations that can be used for the `snapshot.location` attribute of a cluster.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotLocationsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DbaasFunctions.getMongoSnapshotLocationsV2(GetMongoSnapshotLocationsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoSnapshotLocationsV2Result> getMongoSnapshotLocationsV2(GetMongoSnapshotLocationsV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoSnapshotLocationsV2:getMongoSnapshotLocationsV2", TypeShape.of(GetMongoSnapshotLocationsV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_snapshot_locations_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_snapshot_locations_v2`&#34;&gt;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&lt;/span&gt; data source can be used to retrieve the supported MongoDB V2 snapshot locations in a given region. These are the Object Storage locations that can be used for the `snapshot.location` attribute of a cluster.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotLocationsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DbaasFunctions.getMongoSnapshotLocationsV2(GetMongoSnapshotLocationsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoSnapshotLocationsV2Result> getMongoSnapshotLocationsV2(GetMongoSnapshotLocationsV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoSnapshotLocationsV2:getMongoSnapshotLocationsV2", TypeShape.of(GetMongoSnapshotLocationsV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_snapshot_locations_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_snapshot_locations_v2`&#34;&gt;`ionoscloud.dbaas.getMongoSnapshotLocationsV2`&lt;/span&gt; data source can be used to retrieve the supported MongoDB V2 snapshot locations in a given region. These are the Object Storage locations that can be used for the `snapshot.location` attribute of a cluster.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotLocationsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DbaasFunctions.getMongoSnapshotLocationsV2(GetMongoSnapshotLocationsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoSnapshotLocationsV2Result> getMongoSnapshotLocationsV2Plain(GetMongoSnapshotLocationsV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("ionoscloud:dbaas/getMongoSnapshotLocationsV2:getMongoSnapshotLocationsV2", TypeShape.of(GetMongoSnapshotLocationsV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_snapshots_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_snapshots_v2`&#34;&gt;`ionoscloud.dbaas.getMongoSnapshotsV2`&lt;/span&gt; data source can be used to retrieve information about MongoDB V2 snapshots in a given location, with an optional filter by cluster ID.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoSnapshotsV2(GetMongoSnapshotsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var byCluster = DbaasFunctions.getMongoSnapshotsV2(GetMongoSnapshotsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .clusterId("example-cluster-id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoSnapshotsV2Result> getMongoSnapshotsV2(GetMongoSnapshotsV2Args args) {
+        return getMongoSnapshotsV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_snapshots_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_snapshots_v2`&#34;&gt;`ionoscloud.dbaas.getMongoSnapshotsV2`&lt;/span&gt; data source can be used to retrieve information about MongoDB V2 snapshots in a given location, with an optional filter by cluster ID.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoSnapshotsV2(GetMongoSnapshotsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var byCluster = DbaasFunctions.getMongoSnapshotsV2(GetMongoSnapshotsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .clusterId("example-cluster-id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoSnapshotsV2Result> getMongoSnapshotsV2Plain(GetMongoSnapshotsV2PlainArgs args) {
+        return getMongoSnapshotsV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_snapshots_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_snapshots_v2`&#34;&gt;`ionoscloud.dbaas.getMongoSnapshotsV2`&lt;/span&gt; data source can be used to retrieve information about MongoDB V2 snapshots in a given location, with an optional filter by cluster ID.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoSnapshotsV2(GetMongoSnapshotsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var byCluster = DbaasFunctions.getMongoSnapshotsV2(GetMongoSnapshotsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .clusterId("example-cluster-id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoSnapshotsV2Result> getMongoSnapshotsV2(GetMongoSnapshotsV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoSnapshotsV2:getMongoSnapshotsV2", TypeShape.of(GetMongoSnapshotsV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_snapshots_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_snapshots_v2`&#34;&gt;`ionoscloud.dbaas.getMongoSnapshotsV2`&lt;/span&gt; data source can be used to retrieve information about MongoDB V2 snapshots in a given location, with an optional filter by cluster ID.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoSnapshotsV2(GetMongoSnapshotsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var byCluster = DbaasFunctions.getMongoSnapshotsV2(GetMongoSnapshotsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .clusterId("example-cluster-id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoSnapshotsV2Result> getMongoSnapshotsV2(GetMongoSnapshotsV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoSnapshotsV2:getMongoSnapshotsV2", TypeShape.of(GetMongoSnapshotsV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_snapshots_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoSnapshotsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_snapshots_v2`&#34;&gt;`ionoscloud.dbaas.getMongoSnapshotsV2`&lt;/span&gt; data source can be used to retrieve information about MongoDB V2 snapshots in a given location, with an optional filter by cluster ID.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoSnapshotsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoSnapshotsV2(GetMongoSnapshotsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var byCluster = DbaasFunctions.getMongoSnapshotsV2(GetMongoSnapshotsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .clusterId("example-cluster-id")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoSnapshotsV2Result> getMongoSnapshotsV2Plain(GetMongoSnapshotsV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("ionoscloud:dbaas/getMongoSnapshotsV2:getMongoSnapshotsV2", TypeShape.of(GetMongoSnapshotsV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
      * The **DbaaS Mongo Template data source** can be used to search for and return an existing DbaaS MongoDB Template.
      * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
      * When this happens, please refine your search string so that it is specific enough to return only one result.
@@ -5934,6 +7032,241 @@ public final class DbaasFunctions {
         return Deployment.getInstance().invokeAsync("ionoscloud:dbaas/getMongoTemplate:getMongoTemplate", TypeShape.of(GetMongoTemplateResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoTemplatesV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_templates_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_templates_v2`&#34;&gt;`ionoscloud.dbaas.getMongoTemplatesV2`&lt;/span&gt; data source can be used to retrieve the available MongoDB V2 instance templates in a given location, with an optional filter by edition. A template ID is used for the &lt;span pulumi-lang-nodejs=&#34;`instanceTemplateId`&#34; pulumi-lang-dotnet=&#34;`InstanceTemplateId`&#34; pulumi-lang-go=&#34;`instanceTemplateId`&#34; pulumi-lang-python=&#34;`instance_template_id`&#34; pulumi-lang-yaml=&#34;`instanceTemplateId`&#34; pulumi-lang-java=&#34;`instanceTemplateId`&#34; pulumi-lang-hcl=&#34;`instance_template_id`&#34;&gt;`instanceTemplateId`&lt;/span&gt; attribute of a `BUSINESS` edition cluster.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoTemplatesV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoTemplatesV2(GetMongoTemplatesV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var business = DbaasFunctions.getMongoTemplatesV2(GetMongoTemplatesV2Args.builder()
+     *             .location("gb/bhx")
+     *             .edition("BUSINESS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoTemplatesV2Result> getMongoTemplatesV2(GetMongoTemplatesV2Args args) {
+        return getMongoTemplatesV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoTemplatesV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_templates_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_templates_v2`&#34;&gt;`ionoscloud.dbaas.getMongoTemplatesV2`&lt;/span&gt; data source can be used to retrieve the available MongoDB V2 instance templates in a given location, with an optional filter by edition. A template ID is used for the &lt;span pulumi-lang-nodejs=&#34;`instanceTemplateId`&#34; pulumi-lang-dotnet=&#34;`InstanceTemplateId`&#34; pulumi-lang-go=&#34;`instanceTemplateId`&#34; pulumi-lang-python=&#34;`instance_template_id`&#34; pulumi-lang-yaml=&#34;`instanceTemplateId`&#34; pulumi-lang-java=&#34;`instanceTemplateId`&#34; pulumi-lang-hcl=&#34;`instance_template_id`&#34;&gt;`instanceTemplateId`&lt;/span&gt; attribute of a `BUSINESS` edition cluster.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoTemplatesV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoTemplatesV2(GetMongoTemplatesV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var business = DbaasFunctions.getMongoTemplatesV2(GetMongoTemplatesV2Args.builder()
+     *             .location("gb/bhx")
+     *             .edition("BUSINESS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoTemplatesV2Result> getMongoTemplatesV2Plain(GetMongoTemplatesV2PlainArgs args) {
+        return getMongoTemplatesV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoTemplatesV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_templates_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_templates_v2`&#34;&gt;`ionoscloud.dbaas.getMongoTemplatesV2`&lt;/span&gt; data source can be used to retrieve the available MongoDB V2 instance templates in a given location, with an optional filter by edition. A template ID is used for the &lt;span pulumi-lang-nodejs=&#34;`instanceTemplateId`&#34; pulumi-lang-dotnet=&#34;`InstanceTemplateId`&#34; pulumi-lang-go=&#34;`instanceTemplateId`&#34; pulumi-lang-python=&#34;`instance_template_id`&#34; pulumi-lang-yaml=&#34;`instanceTemplateId`&#34; pulumi-lang-java=&#34;`instanceTemplateId`&#34; pulumi-lang-hcl=&#34;`instance_template_id`&#34;&gt;`instanceTemplateId`&lt;/span&gt; attribute of a `BUSINESS` edition cluster.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoTemplatesV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoTemplatesV2(GetMongoTemplatesV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var business = DbaasFunctions.getMongoTemplatesV2(GetMongoTemplatesV2Args.builder()
+     *             .location("gb/bhx")
+     *             .edition("BUSINESS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoTemplatesV2Result> getMongoTemplatesV2(GetMongoTemplatesV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoTemplatesV2:getMongoTemplatesV2", TypeShape.of(GetMongoTemplatesV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoTemplatesV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_templates_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_templates_v2`&#34;&gt;`ionoscloud.dbaas.getMongoTemplatesV2`&lt;/span&gt; data source can be used to retrieve the available MongoDB V2 instance templates in a given location, with an optional filter by edition. A template ID is used for the &lt;span pulumi-lang-nodejs=&#34;`instanceTemplateId`&#34; pulumi-lang-dotnet=&#34;`InstanceTemplateId`&#34; pulumi-lang-go=&#34;`instanceTemplateId`&#34; pulumi-lang-python=&#34;`instance_template_id`&#34; pulumi-lang-yaml=&#34;`instanceTemplateId`&#34; pulumi-lang-java=&#34;`instanceTemplateId`&#34; pulumi-lang-hcl=&#34;`instance_template_id`&#34;&gt;`instanceTemplateId`&lt;/span&gt; attribute of a `BUSINESS` edition cluster.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoTemplatesV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoTemplatesV2(GetMongoTemplatesV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var business = DbaasFunctions.getMongoTemplatesV2(GetMongoTemplatesV2Args.builder()
+     *             .location("gb/bhx")
+     *             .edition("BUSINESS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoTemplatesV2Result> getMongoTemplatesV2(GetMongoTemplatesV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoTemplatesV2:getMongoTemplatesV2", TypeShape.of(GetMongoTemplatesV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoTemplatesV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_templates_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoTemplatesV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_templates_v2`&#34;&gt;`ionoscloud.dbaas.getMongoTemplatesV2`&lt;/span&gt; data source can be used to retrieve the available MongoDB V2 instance templates in a given location, with an optional filter by edition. A template ID is used for the &lt;span pulumi-lang-nodejs=&#34;`instanceTemplateId`&#34; pulumi-lang-dotnet=&#34;`InstanceTemplateId`&#34; pulumi-lang-go=&#34;`instanceTemplateId`&#34; pulumi-lang-python=&#34;`instance_template_id`&#34; pulumi-lang-yaml=&#34;`instanceTemplateId`&#34; pulumi-lang-java=&#34;`instanceTemplateId`&#34; pulumi-lang-hcl=&#34;`instance_template_id`&#34;&gt;`instanceTemplateId`&lt;/span&gt; attribute of a `BUSINESS` edition cluster.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoTemplatesV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var all = DbaasFunctions.getMongoTemplatesV2(GetMongoTemplatesV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *         final var business = DbaasFunctions.getMongoTemplatesV2(GetMongoTemplatesV2Args.builder()
+     *             .location("gb/bhx")
+     *             .edition("BUSINESS")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoTemplatesV2Result> getMongoTemplatesV2Plain(GetMongoTemplatesV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("ionoscloud:dbaas/getMongoTemplatesV2:getMongoTemplatesV2", TypeShape.of(GetMongoTemplatesV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
      * The **DbaaS Mongo User data source** can be used to search for and return an existing DbaaS MongoDB User.
      * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
      * When this happens, please refine your search string so that it is specific enough to return only one result.
@@ -6162,6 +7495,216 @@ public final class DbaasFunctions {
      */
     public static CompletableFuture<GetMongoUserResult> getMongoUserPlain(GetMongoUserPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("ionoscloud:dbaas/getMongoUser:getMongoUser", TypeShape.of(GetMongoUserResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoVersionsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_versions_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_versions_v2`&#34;&gt;`ionoscloud.dbaas.getMongoVersionsV2`&lt;/span&gt; data source can be used to retrieve the supported MongoDB V2 versions in a given location, along with their support status and valid upgrade targets.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoVersionsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DbaasFunctions.getMongoVersionsV2(GetMongoVersionsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoVersionsV2Result> getMongoVersionsV2(GetMongoVersionsV2Args args) {
+        return getMongoVersionsV2(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoVersionsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_versions_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_versions_v2`&#34;&gt;`ionoscloud.dbaas.getMongoVersionsV2`&lt;/span&gt; data source can be used to retrieve the supported MongoDB V2 versions in a given location, along with their support status and valid upgrade targets.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoVersionsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DbaasFunctions.getMongoVersionsV2(GetMongoVersionsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoVersionsV2Result> getMongoVersionsV2Plain(GetMongoVersionsV2PlainArgs args) {
+        return getMongoVersionsV2Plain(args, InvokeOptions.Empty);
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoVersionsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_versions_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_versions_v2`&#34;&gt;`ionoscloud.dbaas.getMongoVersionsV2`&lt;/span&gt; data source can be used to retrieve the supported MongoDB V2 versions in a given location, along with their support status and valid upgrade targets.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoVersionsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DbaasFunctions.getMongoVersionsV2(GetMongoVersionsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoVersionsV2Result> getMongoVersionsV2(GetMongoVersionsV2Args args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoVersionsV2:getMongoVersionsV2", TypeShape.of(GetMongoVersionsV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoVersionsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_versions_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_versions_v2`&#34;&gt;`ionoscloud.dbaas.getMongoVersionsV2`&lt;/span&gt; data source can be used to retrieve the supported MongoDB V2 versions in a given location, along with their support status and valid upgrade targets.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoVersionsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DbaasFunctions.getMongoVersionsV2(GetMongoVersionsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static Output<GetMongoVersionsV2Result> getMongoVersionsV2(GetMongoVersionsV2Args args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("ionoscloud:dbaas/getMongoVersionsV2:getMongoVersionsV2", TypeShape.of(GetMongoVersionsV2Result.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * The &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-go=&#34;`dbaas.getMongoVersionsV2`&#34; pulumi-lang-python=&#34;`dbaas_get_mongo_versions_v2`&#34; pulumi-lang-yaml=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-java=&#34;`ionoscloud.dbaas.getMongoVersionsV2`&#34; pulumi-lang-hcl=&#34;`data.ionoscloud_mongo_versions_v2`&#34;&gt;`ionoscloud.dbaas.getMongoVersionsV2`&lt;/span&gt; data source can be used to retrieve the supported MongoDB V2 versions in a given location, along with their support status and valid upgrade targets.
+     * 
+     * ## Example Usage
+     * 
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.dbaas.DbaasFunctions;
+     * import com.pulumi.ionoscloud.dbaas.inputs.GetMongoVersionsV2Args;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = DbaasFunctions.getMongoVersionsV2(GetMongoVersionsV2Args.builder()
+     *             .location("gb/bhx")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     */
+    public static CompletableFuture<GetMongoVersionsV2Result> getMongoVersionsV2Plain(GetMongoVersionsV2PlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("ionoscloud:dbaas/getMongoVersionsV2:getMongoVersionsV2", TypeShape.of(GetMongoVersionsV2Result.class), args, Utilities.withVersion(options));
     }
     /**
      * The **DBaaS PostgreSQL v2 Backup Locations data source** can be used to retrieve the list of available backup locations.

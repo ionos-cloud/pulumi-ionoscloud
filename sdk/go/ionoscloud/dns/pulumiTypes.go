@@ -13,6 +13,143 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ZoneDnssecTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+}
+
+// ZoneDnssecTimeoutsInput is an input type that accepts ZoneDnssecTimeoutsArgs and ZoneDnssecTimeoutsOutput values.
+// You can construct a concrete instance of `ZoneDnssecTimeoutsInput` via:
+//
+//	ZoneDnssecTimeoutsArgs{...}
+type ZoneDnssecTimeoutsInput interface {
+	pulumi.Input
+
+	ToZoneDnssecTimeoutsOutput() ZoneDnssecTimeoutsOutput
+	ToZoneDnssecTimeoutsOutputWithContext(context.Context) ZoneDnssecTimeoutsOutput
+}
+
+type ZoneDnssecTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+}
+
+func (ZoneDnssecTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZoneDnssecTimeouts)(nil)).Elem()
+}
+
+func (i ZoneDnssecTimeoutsArgs) ToZoneDnssecTimeoutsOutput() ZoneDnssecTimeoutsOutput {
+	return i.ToZoneDnssecTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ZoneDnssecTimeoutsArgs) ToZoneDnssecTimeoutsOutputWithContext(ctx context.Context) ZoneDnssecTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZoneDnssecTimeoutsOutput)
+}
+
+func (i ZoneDnssecTimeoutsArgs) ToZoneDnssecTimeoutsPtrOutput() ZoneDnssecTimeoutsPtrOutput {
+	return i.ToZoneDnssecTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ZoneDnssecTimeoutsArgs) ToZoneDnssecTimeoutsPtrOutputWithContext(ctx context.Context) ZoneDnssecTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZoneDnssecTimeoutsOutput).ToZoneDnssecTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ZoneDnssecTimeoutsPtrInput is an input type that accepts ZoneDnssecTimeoutsArgs, ZoneDnssecTimeoutsPtr and ZoneDnssecTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ZoneDnssecTimeoutsPtrInput` via:
+//
+//	        ZoneDnssecTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ZoneDnssecTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToZoneDnssecTimeoutsPtrOutput() ZoneDnssecTimeoutsPtrOutput
+	ToZoneDnssecTimeoutsPtrOutputWithContext(context.Context) ZoneDnssecTimeoutsPtrOutput
+}
+
+type zoneDnssecTimeoutsPtrType ZoneDnssecTimeoutsArgs
+
+func ZoneDnssecTimeoutsPtr(v *ZoneDnssecTimeoutsArgs) ZoneDnssecTimeoutsPtrInput {
+	return (*zoneDnssecTimeoutsPtrType)(v)
+}
+
+func (*zoneDnssecTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZoneDnssecTimeouts)(nil)).Elem()
+}
+
+func (i *zoneDnssecTimeoutsPtrType) ToZoneDnssecTimeoutsPtrOutput() ZoneDnssecTimeoutsPtrOutput {
+	return i.ToZoneDnssecTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *zoneDnssecTimeoutsPtrType) ToZoneDnssecTimeoutsPtrOutputWithContext(ctx context.Context) ZoneDnssecTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ZoneDnssecTimeoutsPtrOutput)
+}
+
+type ZoneDnssecTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ZoneDnssecTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ZoneDnssecTimeouts)(nil)).Elem()
+}
+
+func (o ZoneDnssecTimeoutsOutput) ToZoneDnssecTimeoutsOutput() ZoneDnssecTimeoutsOutput {
+	return o
+}
+
+func (o ZoneDnssecTimeoutsOutput) ToZoneDnssecTimeoutsOutputWithContext(ctx context.Context) ZoneDnssecTimeoutsOutput {
+	return o
+}
+
+func (o ZoneDnssecTimeoutsOutput) ToZoneDnssecTimeoutsPtrOutput() ZoneDnssecTimeoutsPtrOutput {
+	return o.ToZoneDnssecTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ZoneDnssecTimeoutsOutput) ToZoneDnssecTimeoutsPtrOutputWithContext(ctx context.Context) ZoneDnssecTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ZoneDnssecTimeouts) *ZoneDnssecTimeouts {
+		return &v
+	}).(ZoneDnssecTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ZoneDnssecTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ZoneDnssecTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+type ZoneDnssecTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ZoneDnssecTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ZoneDnssecTimeouts)(nil)).Elem()
+}
+
+func (o ZoneDnssecTimeoutsPtrOutput) ToZoneDnssecTimeoutsPtrOutput() ZoneDnssecTimeoutsPtrOutput {
+	return o
+}
+
+func (o ZoneDnssecTimeoutsPtrOutput) ToZoneDnssecTimeoutsPtrOutputWithContext(ctx context.Context) ZoneDnssecTimeoutsPtrOutput {
+	return o
+}
+
+func (o ZoneDnssecTimeoutsPtrOutput) Elem() ZoneDnssecTimeoutsOutput {
+	return o.ApplyT(func(v *ZoneDnssecTimeouts) ZoneDnssecTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ZoneDnssecTimeouts
+		return ret
+	}).(ZoneDnssecTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ZoneDnssecTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ZoneDnssecTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
 type ZoneFilter struct {
 	// The name of the field to filter on.
 	FieldName string `pulumi:"fieldName"`
@@ -120,8 +257,12 @@ func (o ZoneFilterArrayOutput) Index(i pulumi.IntInput) ZoneFilterOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ZoneDnssecTimeoutsInput)(nil)).Elem(), ZoneDnssecTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ZoneDnssecTimeoutsPtrInput)(nil)).Elem(), ZoneDnssecTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZoneFilterInput)(nil)).Elem(), ZoneFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ZoneFilterArrayInput)(nil)).Elem(), ZoneFilterArray{})
+	pulumi.RegisterOutputType(ZoneDnssecTimeoutsOutput{})
+	pulumi.RegisterOutputType(ZoneDnssecTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(ZoneFilterOutput{})
 	pulumi.RegisterOutputType(ZoneFilterArrayOutput{})
 }

@@ -31,6 +31,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &MariaDBClusterV2{}
 	case "ionoscloud:dbaas/mongoCluster:MongoCluster":
 		r = &MongoCluster{}
+	case "ionoscloud:dbaas/mongoClusterV2:MongoClusterV2":
+		r = &MongoClusterV2{}
 	case "ionoscloud:dbaas/mongoUser:MongoUser":
 		r = &MongoUser{}
 	case "ionoscloud:dbaas/pSQLCluster:PSQLCluster":
@@ -77,6 +79,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"ionoscloud",
 		"dbaas/mongoCluster",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"ionoscloud",
+		"dbaas/mongoClusterV2",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -44,6 +44,14 @@ __all__ = [
     'MongoClusterBiConnector',
     'MongoClusterConnections',
     'MongoClusterMaintenanceWindow',
+    'MongoClusterV2Connections',
+    'MongoClusterV2Credentials',
+    'MongoClusterV2Instances',
+    'MongoClusterV2MaintenanceWindow',
+    'MongoClusterV2RestoreFromSnapshot',
+    'MongoClusterV2Sharding',
+    'MongoClusterV2Snapshot',
+    'MongoClusterV2Timeouts',
     'MongoUserRole',
     'PSQLClusterConnectionPooler',
     'PSQLClusterConnections',
@@ -99,7 +107,24 @@ __all__ = [
     'GetMongoClusterBiConnectorResult',
     'GetMongoClusterConnectionResult',
     'GetMongoClusterMaintenanceWindowResult',
+    'GetMongoClusterV2ConnectionsResult',
+    'GetMongoClusterV2CredentialsResult',
+    'GetMongoClusterV2InstancesResult',
+    'GetMongoClusterV2MaintenanceWindowResult',
+    'GetMongoClusterV2ShardingResult',
+    'GetMongoClusterV2SnapshotResult',
+    'GetMongoClustersV2ItemResult',
+    'GetMongoClustersV2ItemConnectionsResult',
+    'GetMongoClustersV2ItemCredentialsResult',
+    'GetMongoClustersV2ItemInstancesResult',
+    'GetMongoClustersV2ItemMaintenanceWindowResult',
+    'GetMongoClustersV2ItemShardingResult',
+    'GetMongoClustersV2ItemSnapshotResult',
+    'GetMongoSnapshotLocationsV2ItemResult',
+    'GetMongoSnapshotsV2ItemResult',
+    'GetMongoTemplatesV2ItemResult',
     'GetMongoUserRoleResult',
+    'GetMongoVersionsV2ItemResult',
     'GetPSQLBackupLocationV2BackupLocationResult',
     'GetPSQLBackupsClusterBackupResult',
     'GetPSQLBackupsClusterBackupMetadataResult',
@@ -1438,6 +1463,394 @@ class MongoClusterMaintenanceWindow(dict):
         [string]
         """
         return pulumi.get(self, "time")
+
+
+@pulumi.output_type
+class MongoClusterV2Connections(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "datacenterId":
+            suggest = "datacenter_id"
+        elif key == "instanceAddresses":
+            suggest = "instance_addresses"
+        elif key == "lanId":
+            suggest = "lan_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MongoClusterV2Connections. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MongoClusterV2Connections.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MongoClusterV2Connections.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 datacenter_id: _builtins.str,
+                 instance_addresses: Sequence[_builtins.str],
+                 lan_id: _builtins.str):
+        """
+        :param _builtins.str datacenter_id: [string] The datacenter to connect your instance to. **Immutable** — changing it forces a new resource.
+        :param Sequence[_builtins.str] instance_addresses: [list of string] A list of IP addresses (with netmask, in CIDR notation) assigned to the cluster instances. The number of addresses must match the number of instances in the cluster. The range `10.208.0.0/12` is not available.
+        :param _builtins.str lan_id: [string] The numeric LAN ID to connect your instance to. **Immutable** — changing it forces a new resource.
+        """
+        pulumi.set(__self__, "datacenter_id", datacenter_id)
+        pulumi.set(__self__, "instance_addresses", instance_addresses)
+        pulumi.set(__self__, "lan_id", lan_id)
+
+    @_builtins.property
+    @pulumi.getter(name="datacenterId")
+    def datacenter_id(self) -> _builtins.str:
+        """
+        [string] The datacenter to connect your instance to. **Immutable** — changing it forces a new resource.
+        """
+        return pulumi.get(self, "datacenter_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceAddresses")
+    def instance_addresses(self) -> Sequence[_builtins.str]:
+        """
+        [list of string] A list of IP addresses (with netmask, in CIDR notation) assigned to the cluster instances. The number of addresses must match the number of instances in the cluster. The range `10.208.0.0/12` is not available.
+        """
+        return pulumi.get(self, "instance_addresses")
+
+    @_builtins.property
+    @pulumi.getter(name="lanId")
+    def lan_id(self) -> _builtins.str:
+        """
+        [string] The numeric LAN ID to connect your instance to. **Immutable** — changing it forces a new resource.
+        """
+        return pulumi.get(self, "lan_id")
+
+
+@pulumi.output_type
+class MongoClusterV2Credentials(dict):
+    def __init__(__self__, *,
+                 database: _builtins.str,
+                 password: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str database: [string] The name of the initial database to be created. Between 2 and 63 characters, alphanumeric and underscores only.
+        :param _builtins.str password: [string] **Sensitive.** The password for the initial MongoDB user. Between 8 and 256 characters. Not returned by the API — will be null in state after `pulumi import`.
+        :param _builtins.str username: [string] The username of the initial MongoDB user. Between 2 and 16 characters, alphanumeric and underscores only. Some usernames are reserved for platform use.
+        """
+        pulumi.set(__self__, "database", database)
+        pulumi.set(__self__, "password", password)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> _builtins.str:
+        """
+        [string] The name of the initial database to be created. Between 2 and 63 characters, alphanumeric and underscores only.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> _builtins.str:
+        """
+        [string] **Sensitive.** The password for the initial MongoDB user. Between 8 and 256 characters. Not returned by the API — will be null in state after `pulumi import`.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        [string] The username of the initial MongoDB user. Between 2 and 16 characters, alphanumeric and underscores only. Some usernames are reserved for platform use.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class MongoClusterV2Instances(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "storageSize":
+            suggest = "storage_size"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MongoClusterV2Instances. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MongoClusterV2Instances.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MongoClusterV2Instances.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cores: _builtins.int,
+                 count: _builtins.int,
+                 ram: _builtins.int,
+                 storage_size: _builtins.int):
+        """
+        :param _builtins.int cores: [int] The number of CPU cores per instance (between 1 and 62).
+        :param _builtins.int count: [int] The total number of instances in the cluster, one primary and n-1 secondary (between 1 and 9).
+        :param _builtins.int ram: [int] The amount of memory per instance in gigabytes (GB) (between 6 and 240).
+        :param _builtins.int storage_size: [int] The amount of storage per instance in gigabytes (GB) (between 10 and 4096).
+        """
+        pulumi.set(__self__, "cores", cores)
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "ram", ram)
+        pulumi.set(__self__, "storage_size", storage_size)
+
+    @_builtins.property
+    @pulumi.getter
+    def cores(self) -> _builtins.int:
+        """
+        [int] The number of CPU cores per instance (between 1 and 62).
+        """
+        return pulumi.get(self, "cores")
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> _builtins.int:
+        """
+        [int] The total number of instances in the cluster, one primary and n-1 secondary (between 1 and 9).
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter
+    def ram(self) -> _builtins.int:
+        """
+        [int] The amount of memory per instance in gigabytes (GB) (between 6 and 240).
+        """
+        return pulumi.get(self, "ram")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSize")
+    def storage_size(self) -> _builtins.int:
+        """
+        [int] The amount of storage per instance in gigabytes (GB) (between 10 and 4096).
+        """
+        return pulumi.get(self, "storage_size")
+
+
+@pulumi.output_type
+class MongoClusterV2MaintenanceWindow(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dayOfTheWeek":
+            suggest = "day_of_the_week"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MongoClusterV2MaintenanceWindow. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MongoClusterV2MaintenanceWindow.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MongoClusterV2MaintenanceWindow.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 day_of_the_week: _builtins.str,
+                 time: _builtins.str):
+        """
+        :param _builtins.str day_of_the_week: [string] The name of the week day: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` or `Sunday`.
+        :param _builtins.str time: [string] Start of the maintenance window in UTC time (`HH:MM:SS`).
+        """
+        pulumi.set(__self__, "day_of_the_week", day_of_the_week)
+        pulumi.set(__self__, "time", time)
+
+    @_builtins.property
+    @pulumi.getter(name="dayOfTheWeek")
+    def day_of_the_week(self) -> _builtins.str:
+        """
+        [string] The name of the week day: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` or `Sunday`.
+        """
+        return pulumi.get(self, "day_of_the_week")
+
+    @_builtins.property
+    @pulumi.getter
+    def time(self) -> _builtins.str:
+        """
+        [string] Start of the maintenance window in UTC time (`HH:MM:SS`).
+        """
+        return pulumi.get(self, "time")
+
+
+@pulumi.output_type
+class MongoClusterV2RestoreFromSnapshot(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "recoveryTargetDatetime":
+            suggest = "recovery_target_datetime"
+        elif key == "sourceSnapshotId":
+            suggest = "source_snapshot_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MongoClusterV2RestoreFromSnapshot. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MongoClusterV2RestoreFromSnapshot.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MongoClusterV2RestoreFromSnapshot.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 recovery_target_datetime: Optional[_builtins.str] = None,
+                 source_snapshot_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str recovery_target_datetime: [string] ISO 8601 timestamp causing the system to replay snapshots up to the specified time. Optional for create-time restore; required for in-place restore during an update.
+               
+               > **Note:** `restore_from_snapshot` is not returned by the API. The values are stored in state as configured but will be null after `pulumi import`.
+        :param _builtins.str source_snapshot_id: [string] UUID of the snapshot to restore from. Required when `restore_from_snapshot` is set during cluster creation; not valid for in-place restore during an update.
+        """
+        if recovery_target_datetime is not None:
+            pulumi.set(__self__, "recovery_target_datetime", recovery_target_datetime)
+        if source_snapshot_id is not None:
+            pulumi.set(__self__, "source_snapshot_id", source_snapshot_id)
+
+    @_builtins.property
+    @pulumi.getter(name="recoveryTargetDatetime")
+    def recovery_target_datetime(self) -> Optional[_builtins.str]:
+        """
+        [string] ISO 8601 timestamp causing the system to replay snapshots up to the specified time. Optional for create-time restore; required for in-place restore during an update.
+
+        > **Note:** `restore_from_snapshot` is not returned by the API. The values are stored in state as configured but will be null after `pulumi import`.
+        """
+        return pulumi.get(self, "recovery_target_datetime")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceSnapshotId")
+    def source_snapshot_id(self) -> Optional[_builtins.str]:
+        """
+        [string] UUID of the snapshot to restore from. Required when `restore_from_snapshot` is set during cluster creation; not valid for in-place restore during an update.
+        """
+        return pulumi.get(self, "source_snapshot_id")
+
+
+@pulumi.output_type
+class MongoClusterV2Sharding(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 shards: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool enabled: [bool] Activates or deactivates sharding for this cluster.
+        :param _builtins.int shards: (Computed)[int] The number of shards to create in the cluster (between 2 and 5). When sharding is enabled, the instances count signifies the number of replicas per shard.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if shards is not None:
+            pulumi.set(__self__, "shards", shards)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        [bool] Activates or deactivates sharding for this cluster.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def shards(self) -> Optional[_builtins.int]:
+        """
+        (Computed)[int] The number of shards to create in the cluster (between 2 and 5). When sharding is enabled, the instances count signifies the number of replicas per shard.
+        """
+        return pulumi.get(self, "shards")
+
+
+@pulumi.output_type
+class MongoClusterV2Snapshot(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "retentionDays":
+            suggest = "retention_days"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MongoClusterV2Snapshot. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MongoClusterV2Snapshot.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MongoClusterV2Snapshot.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 location: _builtins.str,
+                 retention_days: _builtins.int):
+        """
+        :param _builtins.str location: [string] The Object Storage location where the snapshots will be created. For added data safety, use a different location than the cluster.
+        :param _builtins.int retention_days: [int] Configures how many days cluster snapshots are retained before being automatically deleted. Accepted values: `3`, `4`, `5`, `6`, `7`, `15`, `30`, `60`, `90`, `120`, `180`, `360`. Reducing this value purges existing snapshots that fall outside the new retention window.
+        """
+        pulumi.set(__self__, "location", location)
+        pulumi.set(__self__, "retention_days", retention_days)
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> _builtins.str:
+        """
+        [string] The Object Storage location where the snapshots will be created. For added data safety, use a different location than the cluster.
+        """
+        return pulumi.get(self, "location")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> _builtins.int:
+        """
+        [int] Configures how many days cluster snapshots are retained before being automatically deleted. Accepted values: `3`, `4`, `5`, `6`, `7`, `15`, `30`, `60`, `90`, `120`, `180`, `360`. Reducing this value purges existing snapshots that fall outside the new retention window.
+        """
+        return pulumi.get(self, "retention_days")
+
+
+@pulumi.output_type
+class MongoClusterV2Timeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
 
 
 @pulumi.output_type
@@ -3993,6 +4406,826 @@ class GetMongoClusterMaintenanceWindowResult(dict):
 
 
 @pulumi.output_type
+class GetMongoClusterV2ConnectionsResult(dict):
+    def __init__(__self__, *,
+                 datacenter_id: _builtins.str,
+                 instance_addresses: Sequence[_builtins.str],
+                 lan_id: _builtins.str):
+        """
+        :param _builtins.str datacenter_id: The ID of the Virtual Data Center the cluster is connected to.
+        :param Sequence[_builtins.str] instance_addresses: The IP addresses (with netmask, in CIDR notation) assigned to the cluster instances.
+        :param _builtins.str lan_id: The numeric LAN ID the cluster is connected to.
+        """
+        pulumi.set(__self__, "datacenter_id", datacenter_id)
+        pulumi.set(__self__, "instance_addresses", instance_addresses)
+        pulumi.set(__self__, "lan_id", lan_id)
+
+    @_builtins.property
+    @pulumi.getter(name="datacenterId")
+    def datacenter_id(self) -> _builtins.str:
+        """
+        The ID of the Virtual Data Center the cluster is connected to.
+        """
+        return pulumi.get(self, "datacenter_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceAddresses")
+    def instance_addresses(self) -> Sequence[_builtins.str]:
+        """
+        The IP addresses (with netmask, in CIDR notation) assigned to the cluster instances.
+        """
+        return pulumi.get(self, "instance_addresses")
+
+    @_builtins.property
+    @pulumi.getter(name="lanId")
+    def lan_id(self) -> _builtins.str:
+        """
+        The numeric LAN ID the cluster is connected to.
+        """
+        return pulumi.get(self, "lan_id")
+
+
+@pulumi.output_type
+class GetMongoClusterV2CredentialsResult(dict):
+    def __init__(__self__, *,
+                 database: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str database: The name of the initial database.
+        :param _builtins.str username: The username of the initial MongoDB user.
+        """
+        pulumi.set(__self__, "database", database)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> _builtins.str:
+        """
+        The name of the initial database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        The username of the initial MongoDB user.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class GetMongoClusterV2InstancesResult(dict):
+    def __init__(__self__, *,
+                 cores: _builtins.int,
+                 count: _builtins.int,
+                 ram: _builtins.int,
+                 storage_size: _builtins.int):
+        """
+        :param _builtins.int cores: The number of CPU cores per instance.
+        :param _builtins.int count: The total number of instances in the cluster (one primary and n-1 secondary).
+        :param _builtins.int ram: The amount of memory per instance in gigabytes (GB).
+        :param _builtins.int storage_size: The amount of storage per instance in gigabytes (GB).
+        """
+        pulumi.set(__self__, "cores", cores)
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "ram", ram)
+        pulumi.set(__self__, "storage_size", storage_size)
+
+    @_builtins.property
+    @pulumi.getter
+    def cores(self) -> _builtins.int:
+        """
+        The number of CPU cores per instance.
+        """
+        return pulumi.get(self, "cores")
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> _builtins.int:
+        """
+        The total number of instances in the cluster (one primary and n-1 secondary).
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter
+    def ram(self) -> _builtins.int:
+        """
+        The amount of memory per instance in gigabytes (GB).
+        """
+        return pulumi.get(self, "ram")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSize")
+    def storage_size(self) -> _builtins.int:
+        """
+        The amount of storage per instance in gigabytes (GB).
+        """
+        return pulumi.get(self, "storage_size")
+
+
+@pulumi.output_type
+class GetMongoClusterV2MaintenanceWindowResult(dict):
+    def __init__(__self__, *,
+                 day_of_the_week: _builtins.str,
+                 time: _builtins.str):
+        """
+        :param _builtins.str day_of_the_week: The name of the week day.
+        :param _builtins.str time: Start of the maintenance window in UTC time.
+        """
+        pulumi.set(__self__, "day_of_the_week", day_of_the_week)
+        pulumi.set(__self__, "time", time)
+
+    @_builtins.property
+    @pulumi.getter(name="dayOfTheWeek")
+    def day_of_the_week(self) -> _builtins.str:
+        """
+        The name of the week day.
+        """
+        return pulumi.get(self, "day_of_the_week")
+
+    @_builtins.property
+    @pulumi.getter
+    def time(self) -> _builtins.str:
+        """
+        Start of the maintenance window in UTC time.
+        """
+        return pulumi.get(self, "time")
+
+
+@pulumi.output_type
+class GetMongoClusterV2ShardingResult(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 shards: _builtins.int):
+        """
+        :param _builtins.bool enabled: Whether sharding is enabled.
+        :param _builtins.int shards: The number of shards in the cluster.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "shards", shards)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether sharding is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def shards(self) -> _builtins.int:
+        """
+        The number of shards in the cluster.
+        """
+        return pulumi.get(self, "shards")
+
+
+@pulumi.output_type
+class GetMongoClusterV2SnapshotResult(dict):
+    def __init__(__self__, *,
+                 location: _builtins.str,
+                 retention_days: _builtins.int):
+        """
+        :param _builtins.str location: [string] The location of the cluster. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+               
+               > **Note:** Exactly one of `id` or `name` must be provided. If none, or both are provided, the datasource will return an error.
+        :param _builtins.int retention_days: The number of days cluster snapshots are retained.
+        """
+        pulumi.set(__self__, "location", location)
+        pulumi.set(__self__, "retention_days", retention_days)
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> _builtins.str:
+        """
+        [string] The location of the cluster. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+
+        > **Note:** Exactly one of `id` or `name` must be provided. If none, or both are provided, the datasource will return an error.
+        """
+        return pulumi.get(self, "location")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> _builtins.int:
+        """
+        The number of days cluster snapshots are retained.
+        """
+        return pulumi.get(self, "retention_days")
+
+
+@pulumi.output_type
+class GetMongoClustersV2ItemResult(dict):
+    def __init__(__self__, *,
+                 connection_uri: _builtins.str,
+                 connections: 'outputs.GetMongoClustersV2ItemConnectionsResult',
+                 credentials: 'outputs.GetMongoClustersV2ItemCredentialsResult',
+                 description: _builtins.str,
+                 edition: _builtins.str,
+                 id: _builtins.str,
+                 instance_count: _builtins.int,
+                 instance_template_id: _builtins.str,
+                 instances: 'outputs.GetMongoClustersV2ItemInstancesResult',
+                 location: _builtins.str,
+                 logs_enabled: _builtins.bool,
+                 maintenance_window: 'outputs.GetMongoClustersV2ItemMaintenanceWindowResult',
+                 metrics_enabled: _builtins.bool,
+                 name: _builtins.str,
+                 sharding: 'outputs.GetMongoClustersV2ItemShardingResult',
+                 snapshot: 'outputs.GetMongoClustersV2ItemSnapshotResult',
+                 version: _builtins.str):
+        """
+        :param _builtins.str connection_uri: The connection string used to access the cluster.
+        :param 'GetMongoClustersV2ItemConnectionsArgs' connections: Connection information of the MongoDB cluster.
+        :param 'GetMongoClustersV2ItemCredentialsArgs' credentials: Credentials for the initial database user.
+        :param _builtins.str description: Human-readable description for the cluster.
+        :param _builtins.str edition: [string] Filter clusters by edition (`ENTERPRISE` or `BUSINESS`).
+        :param _builtins.str id: The ID (UUID) of the cluster.
+        :param _builtins.int instance_count: The number of instances in the cluster. Only set for the BUSINESS edition.
+        :param _builtins.str instance_template_id: The ID of the instance template. Only set for the BUSINESS edition.
+        :param 'GetMongoClustersV2ItemInstancesArgs' instances: Compute and storage configuration for each instance. Only set for the ENTERPRISE edition.
+        :param _builtins.str location: [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+        :param _builtins.bool logs_enabled: Whether log collection and reporting is enabled for this cluster's observability.
+        :param 'GetMongoClustersV2ItemMaintenanceWindowArgs' maintenance_window: A weekly 4 hour-long window, during which maintenance might occur.
+        :param _builtins.bool metrics_enabled: Whether metrics collection and reporting is enabled for this cluster's observability.
+        :param _builtins.str name: [string] Filter clusters by name (partial match).
+        :param 'GetMongoClustersV2ItemShardingArgs' sharding: Sharding configuration. Only set for the ENTERPRISE edition.
+        :param 'GetMongoClustersV2ItemSnapshotArgs' snapshot: Snapshot location and retention configuration.
+        :param _builtins.str version: The MongoDB version for the cluster.
+        """
+        pulumi.set(__self__, "connection_uri", connection_uri)
+        pulumi.set(__self__, "connections", connections)
+        pulumi.set(__self__, "credentials", credentials)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "edition", edition)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "instance_count", instance_count)
+        pulumi.set(__self__, "instance_template_id", instance_template_id)
+        pulumi.set(__self__, "instances", instances)
+        pulumi.set(__self__, "location", location)
+        pulumi.set(__self__, "logs_enabled", logs_enabled)
+        pulumi.set(__self__, "maintenance_window", maintenance_window)
+        pulumi.set(__self__, "metrics_enabled", metrics_enabled)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "sharding", sharding)
+        pulumi.set(__self__, "snapshot", snapshot)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionUri")
+    def connection_uri(self) -> _builtins.str:
+        """
+        The connection string used to access the cluster.
+        """
+        return pulumi.get(self, "connection_uri")
+
+    @_builtins.property
+    @pulumi.getter
+    def connections(self) -> 'outputs.GetMongoClustersV2ItemConnectionsResult':
+        """
+        Connection information of the MongoDB cluster.
+        """
+        return pulumi.get(self, "connections")
+
+    @_builtins.property
+    @pulumi.getter
+    def credentials(self) -> 'outputs.GetMongoClustersV2ItemCredentialsResult':
+        """
+        Credentials for the initial database user.
+        """
+        return pulumi.get(self, "credentials")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Human-readable description for the cluster.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def edition(self) -> _builtins.str:
+        """
+        [string] Filter clusters by edition (`ENTERPRISE` or `BUSINESS`).
+        """
+        return pulumi.get(self, "edition")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The ID (UUID) of the cluster.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceCount")
+    def instance_count(self) -> _builtins.int:
+        """
+        The number of instances in the cluster. Only set for the BUSINESS edition.
+        """
+        return pulumi.get(self, "instance_count")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceTemplateId")
+    def instance_template_id(self) -> _builtins.str:
+        """
+        The ID of the instance template. Only set for the BUSINESS edition.
+        """
+        return pulumi.get(self, "instance_template_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def instances(self) -> 'outputs.GetMongoClustersV2ItemInstancesResult':
+        """
+        Compute and storage configuration for each instance. Only set for the ENTERPRISE edition.
+        """
+        return pulumi.get(self, "instances")
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> _builtins.str:
+        """
+        [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+        """
+        return pulumi.get(self, "location")
+
+    @_builtins.property
+    @pulumi.getter(name="logsEnabled")
+    def logs_enabled(self) -> _builtins.bool:
+        """
+        Whether log collection and reporting is enabled for this cluster's observability.
+        """
+        return pulumi.get(self, "logs_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="maintenanceWindow")
+    def maintenance_window(self) -> 'outputs.GetMongoClustersV2ItemMaintenanceWindowResult':
+        """
+        A weekly 4 hour-long window, during which maintenance might occur.
+        """
+        return pulumi.get(self, "maintenance_window")
+
+    @_builtins.property
+    @pulumi.getter(name="metricsEnabled")
+    def metrics_enabled(self) -> _builtins.bool:
+        """
+        Whether metrics collection and reporting is enabled for this cluster's observability.
+        """
+        return pulumi.get(self, "metrics_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        [string] Filter clusters by name (partial match).
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def sharding(self) -> 'outputs.GetMongoClustersV2ItemShardingResult':
+        """
+        Sharding configuration. Only set for the ENTERPRISE edition.
+        """
+        return pulumi.get(self, "sharding")
+
+    @_builtins.property
+    @pulumi.getter
+    def snapshot(self) -> 'outputs.GetMongoClustersV2ItemSnapshotResult':
+        """
+        Snapshot location and retention configuration.
+        """
+        return pulumi.get(self, "snapshot")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        The MongoDB version for the cluster.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GetMongoClustersV2ItemConnectionsResult(dict):
+    def __init__(__self__, *,
+                 datacenter_id: _builtins.str,
+                 instance_addresses: Sequence[_builtins.str],
+                 lan_id: _builtins.str):
+        """
+        :param _builtins.str datacenter_id: The ID of the Virtual Data Center the cluster is connected to.
+        :param Sequence[_builtins.str] instance_addresses: The IP addresses (with netmask, in CIDR notation) assigned to the cluster instances.
+        :param _builtins.str lan_id: The numeric LAN ID the cluster is connected to.
+        """
+        pulumi.set(__self__, "datacenter_id", datacenter_id)
+        pulumi.set(__self__, "instance_addresses", instance_addresses)
+        pulumi.set(__self__, "lan_id", lan_id)
+
+    @_builtins.property
+    @pulumi.getter(name="datacenterId")
+    def datacenter_id(self) -> _builtins.str:
+        """
+        The ID of the Virtual Data Center the cluster is connected to.
+        """
+        return pulumi.get(self, "datacenter_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceAddresses")
+    def instance_addresses(self) -> Sequence[_builtins.str]:
+        """
+        The IP addresses (with netmask, in CIDR notation) assigned to the cluster instances.
+        """
+        return pulumi.get(self, "instance_addresses")
+
+    @_builtins.property
+    @pulumi.getter(name="lanId")
+    def lan_id(self) -> _builtins.str:
+        """
+        The numeric LAN ID the cluster is connected to.
+        """
+        return pulumi.get(self, "lan_id")
+
+
+@pulumi.output_type
+class GetMongoClustersV2ItemCredentialsResult(dict):
+    def __init__(__self__, *,
+                 database: _builtins.str,
+                 username: _builtins.str):
+        """
+        :param _builtins.str database: The name of the initial database.
+        :param _builtins.str username: The username of the initial MongoDB user.
+        """
+        pulumi.set(__self__, "database", database)
+        pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> _builtins.str:
+        """
+        The name of the initial database.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> _builtins.str:
+        """
+        The username of the initial MongoDB user.
+        """
+        return pulumi.get(self, "username")
+
+
+@pulumi.output_type
+class GetMongoClustersV2ItemInstancesResult(dict):
+    def __init__(__self__, *,
+                 cores: _builtins.int,
+                 count: _builtins.int,
+                 ram: _builtins.int,
+                 storage_size: _builtins.int):
+        """
+        :param _builtins.int cores: The number of CPU cores per instance.
+        :param _builtins.int count: The total number of instances in the cluster (one primary and n-1 secondary).
+        :param _builtins.int ram: The amount of memory per instance in gigabytes (GB).
+        :param _builtins.int storage_size: The amount of storage per instance in gigabytes (GB).
+        """
+        pulumi.set(__self__, "cores", cores)
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "ram", ram)
+        pulumi.set(__self__, "storage_size", storage_size)
+
+    @_builtins.property
+    @pulumi.getter
+    def cores(self) -> _builtins.int:
+        """
+        The number of CPU cores per instance.
+        """
+        return pulumi.get(self, "cores")
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> _builtins.int:
+        """
+        The total number of instances in the cluster (one primary and n-1 secondary).
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter
+    def ram(self) -> _builtins.int:
+        """
+        The amount of memory per instance in gigabytes (GB).
+        """
+        return pulumi.get(self, "ram")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSize")
+    def storage_size(self) -> _builtins.int:
+        """
+        The amount of storage per instance in gigabytes (GB).
+        """
+        return pulumi.get(self, "storage_size")
+
+
+@pulumi.output_type
+class GetMongoClustersV2ItemMaintenanceWindowResult(dict):
+    def __init__(__self__, *,
+                 day_of_the_week: _builtins.str,
+                 time: _builtins.str):
+        """
+        :param _builtins.str day_of_the_week: The name of the week day.
+        :param _builtins.str time: Start of the maintenance window in UTC time.
+        """
+        pulumi.set(__self__, "day_of_the_week", day_of_the_week)
+        pulumi.set(__self__, "time", time)
+
+    @_builtins.property
+    @pulumi.getter(name="dayOfTheWeek")
+    def day_of_the_week(self) -> _builtins.str:
+        """
+        The name of the week day.
+        """
+        return pulumi.get(self, "day_of_the_week")
+
+    @_builtins.property
+    @pulumi.getter
+    def time(self) -> _builtins.str:
+        """
+        Start of the maintenance window in UTC time.
+        """
+        return pulumi.get(self, "time")
+
+
+@pulumi.output_type
+class GetMongoClustersV2ItemShardingResult(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 shards: _builtins.int):
+        """
+        :param _builtins.bool enabled: Whether sharding is enabled.
+        :param _builtins.int shards: The number of shards in the cluster.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "shards", shards)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether sharding is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def shards(self) -> _builtins.int:
+        """
+        The number of shards in the cluster.
+        """
+        return pulumi.get(self, "shards")
+
+
+@pulumi.output_type
+class GetMongoClustersV2ItemSnapshotResult(dict):
+    def __init__(__self__, *,
+                 location: _builtins.str,
+                 retention_days: _builtins.int):
+        """
+        :param _builtins.str location: [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+        :param _builtins.int retention_days: The number of days cluster snapshots are retained.
+        """
+        pulumi.set(__self__, "location", location)
+        pulumi.set(__self__, "retention_days", retention_days)
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> _builtins.str:
+        """
+        [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+        """
+        return pulumi.get(self, "location")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> _builtins.int:
+        """
+        The number of days cluster snapshots are retained.
+        """
+        return pulumi.get(self, "retention_days")
+
+
+@pulumi.output_type
+class GetMongoSnapshotLocationsV2ItemResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 location: _builtins.str):
+        """
+        :param _builtins.str id: The UUID of the snapshot location.
+        :param _builtins.str location: [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "location", location)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The UUID of the snapshot location.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> _builtins.str:
+        """
+        [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+        """
+        return pulumi.get(self, "location")
+
+
+@pulumi.output_type
+class GetMongoSnapshotsV2ItemResult(dict):
+    def __init__(__self__, *,
+                 cluster_id: _builtins.str,
+                 cluster_name: _builtins.str,
+                 earliest_recovery_target_time: _builtins.str,
+                 id: _builtins.str,
+                 latest_recovery_target_time: _builtins.str,
+                 location: _builtins.str,
+                 mongo_version: _builtins.str,
+                 required_storage_size: _builtins.int,
+                 total_size: _builtins.int):
+        """
+        :param _builtins.str cluster_id: [string] Filter snapshots by the cluster they belong to.
+        :param _builtins.str cluster_name: The name of the cluster this snapshot belongs to.
+        :param _builtins.str earliest_recovery_target_time: The earliest point in time to which the cluster can be restored from this snapshot.
+        :param _builtins.str id: The UUID of the snapshot.
+        :param _builtins.str latest_recovery_target_time: The latest point in time to which the cluster can be restored. Null if the snapshot can be restored up to the current time.
+        :param _builtins.str location: [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+        :param _builtins.str mongo_version: The MongoDB version of the cluster at snapshot time.
+        :param _builtins.int required_storage_size: The minimum storage size required to restore this snapshot, in Mebibytes (MiB).
+        :param _builtins.int total_size: The total size of the snapshot in Mebibytes (MiB).
+        """
+        pulumi.set(__self__, "cluster_id", cluster_id)
+        pulumi.set(__self__, "cluster_name", cluster_name)
+        pulumi.set(__self__, "earliest_recovery_target_time", earliest_recovery_target_time)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "latest_recovery_target_time", latest_recovery_target_time)
+        pulumi.set(__self__, "location", location)
+        pulumi.set(__self__, "mongo_version", mongo_version)
+        pulumi.set(__self__, "required_storage_size", required_storage_size)
+        pulumi.set(__self__, "total_size", total_size)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterId")
+    def cluster_id(self) -> _builtins.str:
+        """
+        [string] Filter snapshots by the cluster they belong to.
+        """
+        return pulumi.get(self, "cluster_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterName")
+    def cluster_name(self) -> _builtins.str:
+        """
+        The name of the cluster this snapshot belongs to.
+        """
+        return pulumi.get(self, "cluster_name")
+
+    @_builtins.property
+    @pulumi.getter(name="earliestRecoveryTargetTime")
+    def earliest_recovery_target_time(self) -> _builtins.str:
+        """
+        The earliest point in time to which the cluster can be restored from this snapshot.
+        """
+        return pulumi.get(self, "earliest_recovery_target_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The UUID of the snapshot.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="latestRecoveryTargetTime")
+    def latest_recovery_target_time(self) -> _builtins.str:
+        """
+        The latest point in time to which the cluster can be restored. Null if the snapshot can be restored up to the current time.
+        """
+        return pulumi.get(self, "latest_recovery_target_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def location(self) -> _builtins.str:
+        """
+        [string] The location to query. Available locations: `de/fra`, `de/txl`, `es/vit`, `fr/par`, `gb/bhx`, `gb/lhr`, `us/ewr`, `us/mci`.
+        """
+        return pulumi.get(self, "location")
+
+    @_builtins.property
+    @pulumi.getter(name="mongoVersion")
+    def mongo_version(self) -> _builtins.str:
+        """
+        The MongoDB version of the cluster at snapshot time.
+        """
+        return pulumi.get(self, "mongo_version")
+
+    @_builtins.property
+    @pulumi.getter(name="requiredStorageSize")
+    def required_storage_size(self) -> _builtins.int:
+        """
+        The minimum storage size required to restore this snapshot, in Mebibytes (MiB).
+        """
+        return pulumi.get(self, "required_storage_size")
+
+    @_builtins.property
+    @pulumi.getter(name="totalSize")
+    def total_size(self) -> _builtins.int:
+        """
+        The total size of the snapshot in Mebibytes (MiB).
+        """
+        return pulumi.get(self, "total_size")
+
+
+@pulumi.output_type
+class GetMongoTemplatesV2ItemResult(dict):
+    def __init__(__self__, *,
+                 cores: _builtins.int,
+                 edition: _builtins.str,
+                 id: _builtins.str,
+                 name: _builtins.str,
+                 ram: _builtins.int,
+                 storage_size: _builtins.int):
+        """
+        :param _builtins.int cores: The number of CPU cores.
+        :param _builtins.str edition: [string] Filter templates by edition (`ENTERPRISE` or `BUSINESS`).
+        :param _builtins.str id: The UUID of the instance template.
+        :param _builtins.str name: The name of the instance template.
+        :param _builtins.int ram: The amount of memory in gigabytes (GB).
+        :param _builtins.int storage_size: The amount of storage in gigabytes (GB).
+        """
+        pulumi.set(__self__, "cores", cores)
+        pulumi.set(__self__, "edition", edition)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "ram", ram)
+        pulumi.set(__self__, "storage_size", storage_size)
+
+    @_builtins.property
+    @pulumi.getter
+    def cores(self) -> _builtins.int:
+        """
+        The number of CPU cores.
+        """
+        return pulumi.get(self, "cores")
+
+    @_builtins.property
+    @pulumi.getter
+    def edition(self) -> _builtins.str:
+        """
+        [string] Filter templates by edition (`ENTERPRISE` or `BUSINESS`).
+        """
+        return pulumi.get(self, "edition")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The UUID of the instance template.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the instance template.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def ram(self) -> _builtins.int:
+        """
+        The amount of memory in gigabytes (GB).
+        """
+        return pulumi.get(self, "ram")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSize")
+    def storage_size(self) -> _builtins.int:
+        """
+        The amount of storage in gigabytes (GB).
+        """
+        return pulumi.get(self, "storage_size")
+
+
+@pulumi.output_type
 class GetMongoUserRoleResult(dict):
     def __init__(__self__, *,
                  database: _builtins.str,
@@ -4023,6 +5256,90 @@ class GetMongoUserRoleResult(dict):
         [true] Mongodb user role. Examples: read, readWrite, readAnyDatabase, readWriteAnyDatabase, dbAdmin, dbAdminAnyDatabase, clusterMonitor and enableSharding.
         """
         return pulumi.get(self, "role")
+
+
+@pulumi.output_type
+class GetMongoVersionsV2ItemResult(dict):
+    def __init__(__self__, *,
+                 can_upgrade_tos: Sequence[_builtins.str],
+                 comment: _builtins.str,
+                 creation_freeze_date: _builtins.str,
+                 deprecation_date: _builtins.str,
+                 id: _builtins.str,
+                 status: _builtins.str,
+                 version: _builtins.str):
+        """
+        :param Sequence[_builtins.str] can_upgrade_tos: List of versions this version can be upgraded to. Only versions listed here are valid upgrade targets when changing the `version` field. Downgrades are not supported.
+        :param _builtins.str comment: Additional information about the version status.
+        :param _builtins.str creation_freeze_date: The date (RFC 3339) after which new clusters can no longer be created with this version. Empty if not set.
+        :param _builtins.str deprecation_date: The date (RFC 3339) on which this version becomes deprecated. Empty if not set.
+        :param _builtins.str id: The UUID of the version.
+        :param _builtins.str status: The support status of the version (one of `BETA`, `SUPPORTED`, `RECOMMENDED`, `DEPRECATED`).
+        :param _builtins.str version: The MongoDB version string.
+        """
+        pulumi.set(__self__, "can_upgrade_tos", can_upgrade_tos)
+        pulumi.set(__self__, "comment", comment)
+        pulumi.set(__self__, "creation_freeze_date", creation_freeze_date)
+        pulumi.set(__self__, "deprecation_date", deprecation_date)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="canUpgradeTos")
+    def can_upgrade_tos(self) -> Sequence[_builtins.str]:
+        """
+        List of versions this version can be upgraded to. Only versions listed here are valid upgrade targets when changing the `version` field. Downgrades are not supported.
+        """
+        return pulumi.get(self, "can_upgrade_tos")
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> _builtins.str:
+        """
+        Additional information about the version status.
+        """
+        return pulumi.get(self, "comment")
+
+    @_builtins.property
+    @pulumi.getter(name="creationFreezeDate")
+    def creation_freeze_date(self) -> _builtins.str:
+        """
+        The date (RFC 3339) after which new clusters can no longer be created with this version. Empty if not set.
+        """
+        return pulumi.get(self, "creation_freeze_date")
+
+    @_builtins.property
+    @pulumi.getter(name="deprecationDate")
+    def deprecation_date(self) -> _builtins.str:
+        """
+        The date (RFC 3339) on which this version becomes deprecated. Empty if not set.
+        """
+        return pulumi.get(self, "deprecation_date")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The UUID of the version.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The support status of the version (one of `BETA`, `SUPPORTED`, `RECOMMENDED`, `DEPRECATED`).
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        The MongoDB version string.
+        """
+        return pulumi.get(self, "version")
 
 
 @pulumi.output_type

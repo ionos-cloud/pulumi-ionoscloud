@@ -80,15 +80,45 @@ export const getMongoCluster: typeof import("./getMongoCluster").getMongoCluster
 export const getMongoClusterOutput: typeof import("./getMongoCluster").getMongoClusterOutput = null as any;
 utilities.lazyLoad(exports, ["getMongoCluster","getMongoClusterOutput"], () => require("./getMongoCluster"));
 
+export { GetMongoClusterV2Args, GetMongoClusterV2Result, GetMongoClusterV2OutputArgs } from "./getMongoClusterV2";
+export const getMongoClusterV2: typeof import("./getMongoClusterV2").getMongoClusterV2 = null as any;
+export const getMongoClusterV2Output: typeof import("./getMongoClusterV2").getMongoClusterV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoClusterV2","getMongoClusterV2Output"], () => require("./getMongoClusterV2"));
+
+export { GetMongoClustersV2Args, GetMongoClustersV2Result, GetMongoClustersV2OutputArgs } from "./getMongoClustersV2";
+export const getMongoClustersV2: typeof import("./getMongoClustersV2").getMongoClustersV2 = null as any;
+export const getMongoClustersV2Output: typeof import("./getMongoClustersV2").getMongoClustersV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoClustersV2","getMongoClustersV2Output"], () => require("./getMongoClustersV2"));
+
+export { GetMongoSnapshotLocationsV2Args, GetMongoSnapshotLocationsV2Result, GetMongoSnapshotLocationsV2OutputArgs } from "./getMongoSnapshotLocationsV2";
+export const getMongoSnapshotLocationsV2: typeof import("./getMongoSnapshotLocationsV2").getMongoSnapshotLocationsV2 = null as any;
+export const getMongoSnapshotLocationsV2Output: typeof import("./getMongoSnapshotLocationsV2").getMongoSnapshotLocationsV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoSnapshotLocationsV2","getMongoSnapshotLocationsV2Output"], () => require("./getMongoSnapshotLocationsV2"));
+
+export { GetMongoSnapshotsV2Args, GetMongoSnapshotsV2Result, GetMongoSnapshotsV2OutputArgs } from "./getMongoSnapshotsV2";
+export const getMongoSnapshotsV2: typeof import("./getMongoSnapshotsV2").getMongoSnapshotsV2 = null as any;
+export const getMongoSnapshotsV2Output: typeof import("./getMongoSnapshotsV2").getMongoSnapshotsV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoSnapshotsV2","getMongoSnapshotsV2Output"], () => require("./getMongoSnapshotsV2"));
+
 export { GetMongoTemplateArgs, GetMongoTemplateResult, GetMongoTemplateOutputArgs } from "./getMongoTemplate";
 export const getMongoTemplate: typeof import("./getMongoTemplate").getMongoTemplate = null as any;
 export const getMongoTemplateOutput: typeof import("./getMongoTemplate").getMongoTemplateOutput = null as any;
 utilities.lazyLoad(exports, ["getMongoTemplate","getMongoTemplateOutput"], () => require("./getMongoTemplate"));
 
+export { GetMongoTemplatesV2Args, GetMongoTemplatesV2Result, GetMongoTemplatesV2OutputArgs } from "./getMongoTemplatesV2";
+export const getMongoTemplatesV2: typeof import("./getMongoTemplatesV2").getMongoTemplatesV2 = null as any;
+export const getMongoTemplatesV2Output: typeof import("./getMongoTemplatesV2").getMongoTemplatesV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoTemplatesV2","getMongoTemplatesV2Output"], () => require("./getMongoTemplatesV2"));
+
 export { GetMongoUserArgs, GetMongoUserResult, GetMongoUserOutputArgs } from "./getMongoUser";
 export const getMongoUser: typeof import("./getMongoUser").getMongoUser = null as any;
 export const getMongoUserOutput: typeof import("./getMongoUser").getMongoUserOutput = null as any;
 utilities.lazyLoad(exports, ["getMongoUser","getMongoUserOutput"], () => require("./getMongoUser"));
+
+export { GetMongoVersionsV2Args, GetMongoVersionsV2Result, GetMongoVersionsV2OutputArgs } from "./getMongoVersionsV2";
+export const getMongoVersionsV2: typeof import("./getMongoVersionsV2").getMongoVersionsV2 = null as any;
+export const getMongoVersionsV2Output: typeof import("./getMongoVersionsV2").getMongoVersionsV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoVersionsV2","getMongoVersionsV2Output"], () => require("./getMongoVersionsV2"));
 
 export { GetPSQLBackupLocationV2Args, GetPSQLBackupLocationV2Result, GetPSQLBackupLocationV2OutputArgs } from "./getPSQLBackupLocationV2";
 export const getPSQLBackupLocationV2: typeof import("./getPSQLBackupLocationV2").getPSQLBackupLocationV2 = null as any;
@@ -170,6 +200,11 @@ export type MongoCluster = import("./mongoCluster").MongoCluster;
 export const MongoCluster: typeof import("./mongoCluster").MongoCluster = null as any;
 utilities.lazyLoad(exports, ["MongoCluster"], () => require("./mongoCluster"));
 
+export { MongoClusterV2Args, MongoClusterV2State } from "./mongoClusterV2";
+export type MongoClusterV2 = import("./mongoClusterV2").MongoClusterV2;
+export const MongoClusterV2: typeof import("./mongoClusterV2").MongoClusterV2 = null as any;
+utilities.lazyLoad(exports, ["MongoClusterV2"], () => require("./mongoClusterV2"));
+
 export { MongoUserArgs, MongoUserState } from "./mongoUser";
 export type MongoUser = import("./mongoUser").MongoUser;
 export const MongoUser: typeof import("./mongoUser").MongoUser = null as any;
@@ -210,6 +245,8 @@ const _module = {
                 return new MariaDBClusterV2(name, <any>undefined, { urn })
             case "ionoscloud:dbaas/mongoCluster:MongoCluster":
                 return new MongoCluster(name, <any>undefined, { urn })
+            case "ionoscloud:dbaas/mongoClusterV2:MongoClusterV2":
+                return new MongoClusterV2(name, <any>undefined, { urn })
             case "ionoscloud:dbaas/mongoUser:MongoUser":
                 return new MongoUser(name, <any>undefined, { urn })
             case "ionoscloud:dbaas/pSQLCluster:PSQLCluster":
@@ -230,6 +267,7 @@ pulumi.runtime.registerResourceModule("ionoscloud", "dbaas/inMemoryDBReplicaSet"
 pulumi.runtime.registerResourceModule("ionoscloud", "dbaas/mariaDBCluster", _module)
 pulumi.runtime.registerResourceModule("ionoscloud", "dbaas/mariaDBClusterV2", _module)
 pulumi.runtime.registerResourceModule("ionoscloud", "dbaas/mongoCluster", _module)
+pulumi.runtime.registerResourceModule("ionoscloud", "dbaas/mongoClusterV2", _module)
 pulumi.runtime.registerResourceModule("ionoscloud", "dbaas/mongoUser", _module)
 pulumi.runtime.registerResourceModule("ionoscloud", "dbaas/pSQLCluster", _module)
 pulumi.runtime.registerResourceModule("ionoscloud", "dbaas/pSQLClusterV2", _module)
