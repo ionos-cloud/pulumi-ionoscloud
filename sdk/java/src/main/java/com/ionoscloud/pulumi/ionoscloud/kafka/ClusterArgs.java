@@ -78,14 +78,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+     * [string] Version of the Kafka Cluster. Possible values: `4.0.0`
      * 
      */
     @Import(name="version", required=true)
     private Output<String> version;
 
     /**
-     * @return [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+     * @return [string] Version of the Kafka Cluster. Possible values: `4.0.0`
      * 
      */
     public Output<String> version() {
@@ -205,7 +205,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+         * @param version [string] Version of the Kafka Cluster. Possible values: `4.0.0`
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+         * @param version [string] Version of the Kafka Cluster. Possible values: `4.0.0`
          * 
          * @return builder
          * 

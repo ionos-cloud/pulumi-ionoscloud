@@ -41,6 +41,11 @@ public final class GetPipelineResult {
      */
     private String name;
     /**
+     * @return Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+     * 
+     */
+    private String statusMessage;
+    /**
      * @return The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
      * 
      */
@@ -86,6 +91,13 @@ public final class GetPipelineResult {
         return this.name;
     }
     /**
+     * @return Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+     * 
+     */
+    public String statusMessage() {
+        return this.statusMessage;
+    }
+    /**
      * @return The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
      * 
      */
@@ -108,6 +120,7 @@ public final class GetPipelineResult {
         private @Nullable String location;
         private List<GetPipelineLog> logs;
         private String name;
+        private String statusMessage;
         private String tcpAddress;
         public Builder() {}
         public Builder(GetPipelineResult defaults) {
@@ -118,6 +131,7 @@ public final class GetPipelineResult {
     	      this.location = defaults.location;
     	      this.logs = defaults.logs;
     	      this.name = defaults.name;
+    	      this.statusMessage = defaults.statusMessage;
     	      this.tcpAddress = defaults.tcpAddress;
         }
 
@@ -171,6 +185,14 @@ public final class GetPipelineResult {
             return this;
         }
         @CustomType.Setter
+        public Builder statusMessage(String statusMessage) {
+            if (statusMessage == null) {
+              throw new MissingRequiredPropertyException("GetPipelineResult", "statusMessage");
+            }
+            this.statusMessage = statusMessage;
+            return this;
+        }
+        @CustomType.Setter
         public Builder tcpAddress(String tcpAddress) {
             if (tcpAddress == null) {
               throw new MissingRequiredPropertyException("GetPipelineResult", "tcpAddress");
@@ -186,6 +208,7 @@ public final class GetPipelineResult {
             _resultValue.location = location;
             _resultValue.logs = logs;
             _resultValue.name = name;
+            _resultValue.statusMessage = statusMessage;
             _resultValue.tcpAddress = tcpAddress;
             return _resultValue;
         }

@@ -15,6 +15,9 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute.Outputs
     public sealed class LanIpFailover
     {
         public readonly string? Ip;
+        /// <summary>
+        /// &gt; **Note:** `pulumi preview -generate-config-out` writes one empty `IpFailover {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+        /// </summary>
         public readonly string? NicUuid;
 
         [OutputConstructor]

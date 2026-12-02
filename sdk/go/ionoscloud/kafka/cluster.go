@@ -50,7 +50,7 @@ import (
 //			_, err = kafka.NewCluster(ctx, "example", &kafka.ClusterArgs{
 //				Name:     pulumi.String("example-kafka-cluster"),
 //				Location: pulumi.String("de/fra"),
-//				Version:  pulumi.String("3.9.0"),
+//				Version:  pulumi.String("4.0.0"),
 //				Size:     pulumi.String("S"),
 //				Connections: &kafka.ClusterConnectionsArgs{
 //					DatacenterId: example.ID(),
@@ -93,7 +93,7 @@ type Cluster struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// [string] Size of the Kafka Cluster. Possible values: `XS`, `S`
 	Size pulumi.StringOutput `pulumi:"size"`
-	// [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+	// [string] Version of the Kafka Cluster. Possible values: `4.0.0`
 	Version pulumi.StringOutput `pulumi:"version"`
 }
 
@@ -148,7 +148,7 @@ type clusterState struct {
 	Name *string `pulumi:"name"`
 	// [string] Size of the Kafka Cluster. Possible values: `XS`, `S`
 	Size *string `pulumi:"size"`
-	// [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+	// [string] Version of the Kafka Cluster. Possible values: `4.0.0`
 	Version *string `pulumi:"version"`
 }
 
@@ -165,7 +165,7 @@ type ClusterState struct {
 	Name pulumi.StringPtrInput
 	// [string] Size of the Kafka Cluster. Possible values: `XS`, `S`
 	Size pulumi.StringPtrInput
-	// [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+	// [string] Version of the Kafka Cluster. Possible values: `4.0.0`
 	Version pulumi.StringPtrInput
 }
 
@@ -182,7 +182,7 @@ type clusterArgs struct {
 	Name *string `pulumi:"name"`
 	// [string] Size of the Kafka Cluster. Possible values: `XS`, `S`
 	Size string `pulumi:"size"`
-	// [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+	// [string] Version of the Kafka Cluster. Possible values: `4.0.0`
 	Version string `pulumi:"version"`
 }
 
@@ -196,7 +196,7 @@ type ClusterArgs struct {
 	Name pulumi.StringPtrInput
 	// [string] Size of the Kafka Cluster. Possible values: `XS`, `S`
 	Size pulumi.StringInput
-	// [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+	// [string] Version of the Kafka Cluster. Possible values: `4.0.0`
 	Version pulumi.StringInput
 }
 
@@ -314,7 +314,7 @@ func (o ClusterOutput) Size() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Size }).(pulumi.StringOutput)
 }
 
-// [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+// [string] Version of the Kafka Cluster. Possible values: `4.0.0`
 func (o ClusterOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Version }).(pulumi.StringOutput)
 }

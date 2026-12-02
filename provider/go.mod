@@ -3,7 +3,7 @@ module github.com/ionos-cloud/pulumi-ionoscloud/provider
 go 1.26.10
 
 require (
-	github.com/ionos-cloud/terraform-provider-ionoscloud/v6 v6.7.37
+	github.com/ionos-cloud/terraform-provider-ionoscloud/v6 v6.7.44
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.142.0
 	github.com/pulumi/pulumi/sdk/v3 v3.272.0
 )
@@ -139,17 +139,19 @@ require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/cdn/v2 v2.1.0 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/cert/v2 v2.2.0 // indirect
+	github.com/ionos-cloud/sdk-go-bundle/products/compute/v2 v2.0.9 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/containerregistry/v2 v2.1.0 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/dbaas/inmemorydb/v2 v2.0.1 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/dbaas/inmemorydb/v3 v3.0.0 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/dbaas/mariadb/v2 v2.1.0 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/dbaas/mariadb/v3 v3.0.0 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/dbaas/mongo/v2 v2.1.1 // indirect
+	github.com/ionos-cloud/sdk-go-bundle/products/dbaas/mongo/v3 v3.0.4 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/dbaas/psql/v2 v2.1.0 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/dbaas/psql/v3 v3.1.0 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/dns/v2 v2.2.2 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/kafka/v2 v2.1.0 // indirect
-	github.com/ionos-cloud/sdk-go-bundle/products/logging/v2 v2.2.0 // indirect
+	github.com/ionos-cloud/sdk-go-bundle/products/logging/v2 v2.2.2 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/monitoring/v2 v2.0.0 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/nfs/v2 v2.0.2 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/objectstorage/v2 v2.0.3 // indirect
@@ -157,8 +159,7 @@ require (
 	github.com/ionos-cloud/sdk-go-bundle/products/userobjectstorage/v2 v2.0.5 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/vmautoscaling/v2 v2.0.1 // indirect
 	github.com/ionos-cloud/sdk-go-bundle/products/vpn/v2 v2.0.2 // indirect
-	github.com/ionos-cloud/sdk-go-bundle/shared v0.1.12 // indirect
-	github.com/ionos-cloud/sdk-go/v6 v6.3.11 // indirect
+	github.com/ionos-cloud/sdk-go-bundle/shared v0.1.15 // indirect
 	github.com/jmespath/go-jmespath v0.4.0 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/kevinburke/ssh_config v1.6.0 // indirect

@@ -925,13 +925,16 @@ type CubeServerVolume struct {
 	// The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
 	BackupUnitId *string `pulumi:"backupUnitId"`
 	// The UUID of the attached server.
-	BootServer          *string `pulumi:"bootServer"`
-	Bus                 *string `pulumi:"bus"`
-	CpuHotPlug          *bool   `pulumi:"cpuHotPlug"`
-	DeviceNumber        *int    `pulumi:"deviceNumber"`
-	DiscVirtioHotPlug   *bool   `pulumi:"discVirtioHotPlug"`
-	DiscVirtioHotUnplug *bool   `pulumi:"discVirtioHotUnplug"`
-	DiskType            string  `pulumi:"diskType"`
+	BootServer *string `pulumi:"bootServer"`
+	Bus        *string `pulumi:"bus"`
+	// Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug   *bool `pulumi:"cpuHotPlug"`
+	DeviceNumber *int  `pulumi:"deviceNumber"`
+	// Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug *bool `pulumi:"discVirtioHotPlug"`
+	// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	DiscVirtioHotUnplug *bool  `pulumi:"discVirtioHotUnplug"`
+	DiskType            string `pulumi:"diskType"`
 	// If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
 	ExposeSerial *bool `pulumi:"exposeSerial"`
 	// [string] Required if `sshKeyPath` is not provided.
@@ -941,11 +944,14 @@ type CubeServerVolume struct {
 	// [string] Sets the OS type of the server.
 	LicenceType *string `pulumi:"licenceType"`
 	// [string] The name of the server.
-	Name         *string `pulumi:"name"`
-	NicHotPlug   *bool   `pulumi:"nicHotPlug"`
-	NicHotUnplug *bool   `pulumi:"nicHotUnplug"`
-	PciSlot      *int    `pulumi:"pciSlot"`
-	RamHotPlug   *bool   `pulumi:"ramHotPlug"`
+	Name *string `pulumi:"name"`
+	// Is capable of nic hot plug (no reboot required)
+	NicHotPlug *bool `pulumi:"nicHotPlug"`
+	// Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug *bool `pulumi:"nicHotUnplug"`
+	PciSlot      *int  `pulumi:"pciSlot"`
+	// Is capable of memory hot plug (no reboot required)
+	RamHotPlug *bool `pulumi:"ramHotPlug"`
 	// Indicates if the image requires the legacy BIOS for compatibility or specific needs.
 	RequireLegacyBios *bool `pulumi:"requireLegacyBios"`
 	// [list] List of paths to files containing a public SSH key that will be injected into IONOS CLOUD provided Linux images. Required for IONOS CLOUD Linux images. Required if `imagePassword` is not provided.
@@ -973,13 +979,16 @@ type CubeServerVolumeArgs struct {
 	// The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
 	BackupUnitId pulumi.StringPtrInput `pulumi:"backupUnitId"`
 	// The UUID of the attached server.
-	BootServer          pulumi.StringPtrInput `pulumi:"bootServer"`
-	Bus                 pulumi.StringPtrInput `pulumi:"bus"`
-	CpuHotPlug          pulumi.BoolPtrInput   `pulumi:"cpuHotPlug"`
-	DeviceNumber        pulumi.IntPtrInput    `pulumi:"deviceNumber"`
-	DiscVirtioHotPlug   pulumi.BoolPtrInput   `pulumi:"discVirtioHotPlug"`
-	DiscVirtioHotUnplug pulumi.BoolPtrInput   `pulumi:"discVirtioHotUnplug"`
-	DiskType            pulumi.StringInput    `pulumi:"diskType"`
+	BootServer pulumi.StringPtrInput `pulumi:"bootServer"`
+	Bus        pulumi.StringPtrInput `pulumi:"bus"`
+	// Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug   pulumi.BoolPtrInput `pulumi:"cpuHotPlug"`
+	DeviceNumber pulumi.IntPtrInput  `pulumi:"deviceNumber"`
+	// Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug pulumi.BoolPtrInput `pulumi:"discVirtioHotPlug"`
+	// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	DiscVirtioHotUnplug pulumi.BoolPtrInput `pulumi:"discVirtioHotUnplug"`
+	DiskType            pulumi.StringInput  `pulumi:"diskType"`
 	// If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
 	ExposeSerial pulumi.BoolPtrInput `pulumi:"exposeSerial"`
 	// [string] Required if `sshKeyPath` is not provided.
@@ -989,11 +998,14 @@ type CubeServerVolumeArgs struct {
 	// [string] Sets the OS type of the server.
 	LicenceType pulumi.StringPtrInput `pulumi:"licenceType"`
 	// [string] The name of the server.
-	Name         pulumi.StringPtrInput `pulumi:"name"`
-	NicHotPlug   pulumi.BoolPtrInput   `pulumi:"nicHotPlug"`
-	NicHotUnplug pulumi.BoolPtrInput   `pulumi:"nicHotUnplug"`
-	PciSlot      pulumi.IntPtrInput    `pulumi:"pciSlot"`
-	RamHotPlug   pulumi.BoolPtrInput   `pulumi:"ramHotPlug"`
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Is capable of nic hot plug (no reboot required)
+	NicHotPlug pulumi.BoolPtrInput `pulumi:"nicHotPlug"`
+	// Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug pulumi.BoolPtrInput `pulumi:"nicHotUnplug"`
+	PciSlot      pulumi.IntPtrInput  `pulumi:"pciSlot"`
+	// Is capable of memory hot plug (no reboot required)
+	RamHotPlug pulumi.BoolPtrInput `pulumi:"ramHotPlug"`
 	// Indicates if the image requires the legacy BIOS for compatibility or specific needs.
 	RequireLegacyBios pulumi.BoolPtrInput `pulumi:"requireLegacyBios"`
 	// [list] List of paths to files containing a public SSH key that will be injected into IONOS CLOUD provided Linux images. Required for IONOS CLOUD Linux images. Required if `imagePassword` is not provided.
@@ -1100,6 +1112,7 @@ func (o CubeServerVolumeOutput) Bus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CubeServerVolume) *string { return v.Bus }).(pulumi.StringPtrOutput)
 }
 
+// Is capable of CPU hot plug (no reboot required)
 func (o CubeServerVolumeOutput) CpuHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CubeServerVolume) *bool { return v.CpuHotPlug }).(pulumi.BoolPtrOutput)
 }
@@ -1108,10 +1121,12 @@ func (o CubeServerVolumeOutput) DeviceNumber() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CubeServerVolume) *int { return v.DeviceNumber }).(pulumi.IntPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot plug (no reboot required)
 func (o CubeServerVolumeOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CubeServerVolume) *bool { return v.DiscVirtioHotPlug }).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o CubeServerVolumeOutput) DiscVirtioHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CubeServerVolume) *bool { return v.DiscVirtioHotUnplug }).(pulumi.BoolPtrOutput)
 }
@@ -1142,10 +1157,12 @@ func (o CubeServerVolumeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CubeServerVolume) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// Is capable of nic hot plug (no reboot required)
 func (o CubeServerVolumeOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CubeServerVolume) *bool { return v.NicHotPlug }).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of nic hot unplug (no reboot required)
 func (o CubeServerVolumeOutput) NicHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CubeServerVolume) *bool { return v.NicHotUnplug }).(pulumi.BoolPtrOutput)
 }
@@ -1154,6 +1171,7 @@ func (o CubeServerVolumeOutput) PciSlot() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v CubeServerVolume) *int { return v.PciSlot }).(pulumi.IntPtrOutput)
 }
 
+// Is capable of memory hot plug (no reboot required)
 func (o CubeServerVolumeOutput) RamHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v CubeServerVolume) *bool { return v.RamHotPlug }).(pulumi.BoolPtrOutput)
 }
@@ -1238,6 +1256,7 @@ func (o CubeServerVolumePtrOutput) Bus() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Is capable of CPU hot plug (no reboot required)
 func (o CubeServerVolumePtrOutput) CpuHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CubeServerVolume) *bool {
 		if v == nil {
@@ -1256,6 +1275,7 @@ func (o CubeServerVolumePtrOutput) DeviceNumber() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot plug (no reboot required)
 func (o CubeServerVolumePtrOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CubeServerVolume) *bool {
 		if v == nil {
@@ -1265,6 +1285,7 @@ func (o CubeServerVolumePtrOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o CubeServerVolumePtrOutput) DiscVirtioHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CubeServerVolume) *bool {
 		if v == nil {
@@ -1325,6 +1346,7 @@ func (o CubeServerVolumePtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Is capable of nic hot plug (no reboot required)
 func (o CubeServerVolumePtrOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CubeServerVolume) *bool {
 		if v == nil {
@@ -1334,6 +1356,7 @@ func (o CubeServerVolumePtrOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of nic hot unplug (no reboot required)
 func (o CubeServerVolumePtrOutput) NicHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CubeServerVolume) *bool {
 		if v == nil {
@@ -1352,6 +1375,7 @@ func (o CubeServerVolumePtrOutput) PciSlot() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Is capable of memory hot plug (no reboot required)
 func (o CubeServerVolumePtrOutput) RamHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CubeServerVolume) *bool {
 		if v == nil {
@@ -2296,11 +2320,14 @@ type GPUServerVolume struct {
 	// The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
 	BackupUnitId *string `pulumi:"backupUnitId"`
 	// The UUID of the attached server.
-	BootServer          *string `pulumi:"bootServer"`
-	Bus                 *string `pulumi:"bus"`
-	CpuHotPlug          *bool   `pulumi:"cpuHotPlug"`
-	DeviceNumber        *int    `pulumi:"deviceNumber"`
-	DiscVirtioHotPlug   *bool   `pulumi:"discVirtioHotPlug"`
+	BootServer *string `pulumi:"bootServer"`
+	Bus        *string `pulumi:"bus"`
+	// Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug   *bool `pulumi:"cpuHotPlug"`
+	DeviceNumber *int  `pulumi:"deviceNumber"`
+	// Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug *bool `pulumi:"discVirtioHotPlug"`
+	// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 	DiscVirtioHotUnplug *bool   `pulumi:"discVirtioHotUnplug"`
 	DiskType            *string `pulumi:"diskType"`
 	// If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
@@ -2308,11 +2335,14 @@ type GPUServerVolume struct {
 	// [string] Sets the OS type of the server.
 	LicenceType *string `pulumi:"licenceType"`
 	// [string] The name of the server.
-	Name         *string `pulumi:"name"`
-	NicHotPlug   *bool   `pulumi:"nicHotPlug"`
-	NicHotUnplug *bool   `pulumi:"nicHotUnplug"`
-	PciSlot      *int    `pulumi:"pciSlot"`
-	RamHotPlug   *bool   `pulumi:"ramHotPlug"`
+	Name *string `pulumi:"name"`
+	// Is capable of nic hot plug (no reboot required)
+	NicHotPlug *bool `pulumi:"nicHotPlug"`
+	// Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug *bool `pulumi:"nicHotUnplug"`
+	PciSlot      *int  `pulumi:"pciSlot"`
+	// Is capable of memory hot plug (no reboot required)
+	RamHotPlug *bool `pulumi:"ramHotPlug"`
 	// Indicates if the image requires the legacy BIOS for compatibility or specific needs.
 	RequireLegacyBios *bool `pulumi:"requireLegacyBios"`
 	// The cloud-init configuration for the volume as base64 encoded string. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' that has cloud-init compatibility in conjunction with this property.
@@ -2336,11 +2366,14 @@ type GPUServerVolumeArgs struct {
 	// The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
 	BackupUnitId pulumi.StringPtrInput `pulumi:"backupUnitId"`
 	// The UUID of the attached server.
-	BootServer          pulumi.StringPtrInput `pulumi:"bootServer"`
-	Bus                 pulumi.StringPtrInput `pulumi:"bus"`
-	CpuHotPlug          pulumi.BoolPtrInput   `pulumi:"cpuHotPlug"`
-	DeviceNumber        pulumi.IntPtrInput    `pulumi:"deviceNumber"`
-	DiscVirtioHotPlug   pulumi.BoolPtrInput   `pulumi:"discVirtioHotPlug"`
+	BootServer pulumi.StringPtrInput `pulumi:"bootServer"`
+	Bus        pulumi.StringPtrInput `pulumi:"bus"`
+	// Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug   pulumi.BoolPtrInput `pulumi:"cpuHotPlug"`
+	DeviceNumber pulumi.IntPtrInput  `pulumi:"deviceNumber"`
+	// Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug pulumi.BoolPtrInput `pulumi:"discVirtioHotPlug"`
+	// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 	DiscVirtioHotUnplug pulumi.BoolPtrInput   `pulumi:"discVirtioHotUnplug"`
 	DiskType            pulumi.StringPtrInput `pulumi:"diskType"`
 	// If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
@@ -2348,11 +2381,14 @@ type GPUServerVolumeArgs struct {
 	// [string] Sets the OS type of the server.
 	LicenceType pulumi.StringPtrInput `pulumi:"licenceType"`
 	// [string] The name of the server.
-	Name         pulumi.StringPtrInput `pulumi:"name"`
-	NicHotPlug   pulumi.BoolPtrInput   `pulumi:"nicHotPlug"`
-	NicHotUnplug pulumi.BoolPtrInput   `pulumi:"nicHotUnplug"`
-	PciSlot      pulumi.IntPtrInput    `pulumi:"pciSlot"`
-	RamHotPlug   pulumi.BoolPtrInput   `pulumi:"ramHotPlug"`
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Is capable of nic hot plug (no reboot required)
+	NicHotPlug pulumi.BoolPtrInput `pulumi:"nicHotPlug"`
+	// Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug pulumi.BoolPtrInput `pulumi:"nicHotUnplug"`
+	PciSlot      pulumi.IntPtrInput  `pulumi:"pciSlot"`
+	// Is capable of memory hot plug (no reboot required)
+	RamHotPlug pulumi.BoolPtrInput `pulumi:"ramHotPlug"`
 	// Indicates if the image requires the legacy BIOS for compatibility or specific needs.
 	RequireLegacyBios pulumi.BoolPtrInput `pulumi:"requireLegacyBios"`
 	// The cloud-init configuration for the volume as base64 encoded string. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' that has cloud-init compatibility in conjunction with this property.
@@ -2455,6 +2491,7 @@ func (o GPUServerVolumeOutput) Bus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GPUServerVolume) *string { return v.Bus }).(pulumi.StringPtrOutput)
 }
 
+// Is capable of CPU hot plug (no reboot required)
 func (o GPUServerVolumeOutput) CpuHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GPUServerVolume) *bool { return v.CpuHotPlug }).(pulumi.BoolPtrOutput)
 }
@@ -2463,10 +2500,12 @@ func (o GPUServerVolumeOutput) DeviceNumber() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GPUServerVolume) *int { return v.DeviceNumber }).(pulumi.IntPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot plug (no reboot required)
 func (o GPUServerVolumeOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GPUServerVolume) *bool { return v.DiscVirtioHotPlug }).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o GPUServerVolumeOutput) DiscVirtioHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GPUServerVolume) *bool { return v.DiscVirtioHotUnplug }).(pulumi.BoolPtrOutput)
 }
@@ -2490,10 +2529,12 @@ func (o GPUServerVolumeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GPUServerVolume) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// Is capable of nic hot plug (no reboot required)
 func (o GPUServerVolumeOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GPUServerVolume) *bool { return v.NicHotPlug }).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of nic hot unplug (no reboot required)
 func (o GPUServerVolumeOutput) NicHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GPUServerVolume) *bool { return v.NicHotUnplug }).(pulumi.BoolPtrOutput)
 }
@@ -2502,6 +2543,7 @@ func (o GPUServerVolumeOutput) PciSlot() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GPUServerVolume) *int { return v.PciSlot }).(pulumi.IntPtrOutput)
 }
 
+// Is capable of memory hot plug (no reboot required)
 func (o GPUServerVolumeOutput) RamHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GPUServerVolume) *bool { return v.RamHotPlug }).(pulumi.BoolPtrOutput)
 }
@@ -2579,6 +2621,7 @@ func (o GPUServerVolumePtrOutput) Bus() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Is capable of CPU hot plug (no reboot required)
 func (o GPUServerVolumePtrOutput) CpuHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GPUServerVolume) *bool {
 		if v == nil {
@@ -2597,6 +2640,7 @@ func (o GPUServerVolumePtrOutput) DeviceNumber() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot plug (no reboot required)
 func (o GPUServerVolumePtrOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GPUServerVolume) *bool {
 		if v == nil {
@@ -2606,6 +2650,7 @@ func (o GPUServerVolumePtrOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o GPUServerVolumePtrOutput) DiscVirtioHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GPUServerVolume) *bool {
 		if v == nil {
@@ -2654,6 +2699,7 @@ func (o GPUServerVolumePtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Is capable of nic hot plug (no reboot required)
 func (o GPUServerVolumePtrOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GPUServerVolume) *bool {
 		if v == nil {
@@ -2663,6 +2709,7 @@ func (o GPUServerVolumePtrOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of nic hot unplug (no reboot required)
 func (o GPUServerVolumePtrOutput) NicHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GPUServerVolume) *bool {
 		if v == nil {
@@ -2681,6 +2728,7 @@ func (o GPUServerVolumePtrOutput) PciSlot() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Is capable of memory hot plug (no reboot required)
 func (o GPUServerVolumePtrOutput) RamHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GPUServerVolume) *bool {
 		if v == nil {
@@ -2834,10 +2882,117 @@ func (o GroupUserArrayOutput) Index(i pulumi.IntInput) GroupUserOutput {
 	}).(GroupUserOutput)
 }
 
+type IPBlockFilter struct {
+	// The name of the field to filter on.
+	FieldName string `pulumi:"fieldName"`
+	// The value to match against.
+	FieldValue string `pulumi:"fieldValue"`
+}
+
+// IPBlockFilterInput is an input type that accepts IPBlockFilterArgs and IPBlockFilterOutput values.
+// You can construct a concrete instance of `IPBlockFilterInput` via:
+//
+//	IPBlockFilterArgs{...}
+type IPBlockFilterInput interface {
+	pulumi.Input
+
+	ToIPBlockFilterOutput() IPBlockFilterOutput
+	ToIPBlockFilterOutputWithContext(context.Context) IPBlockFilterOutput
+}
+
+type IPBlockFilterArgs struct {
+	// The name of the field to filter on.
+	FieldName pulumi.StringInput `pulumi:"fieldName"`
+	// The value to match against.
+	FieldValue pulumi.StringInput `pulumi:"fieldValue"`
+}
+
+func (IPBlockFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IPBlockFilter)(nil)).Elem()
+}
+
+func (i IPBlockFilterArgs) ToIPBlockFilterOutput() IPBlockFilterOutput {
+	return i.ToIPBlockFilterOutputWithContext(context.Background())
+}
+
+func (i IPBlockFilterArgs) ToIPBlockFilterOutputWithContext(ctx context.Context) IPBlockFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IPBlockFilterOutput)
+}
+
+// IPBlockFilterArrayInput is an input type that accepts IPBlockFilterArray and IPBlockFilterArrayOutput values.
+// You can construct a concrete instance of `IPBlockFilterArrayInput` via:
+//
+//	IPBlockFilterArray{ IPBlockFilterArgs{...} }
+type IPBlockFilterArrayInput interface {
+	pulumi.Input
+
+	ToIPBlockFilterArrayOutput() IPBlockFilterArrayOutput
+	ToIPBlockFilterArrayOutputWithContext(context.Context) IPBlockFilterArrayOutput
+}
+
+type IPBlockFilterArray []IPBlockFilterInput
+
+func (IPBlockFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IPBlockFilter)(nil)).Elem()
+}
+
+func (i IPBlockFilterArray) ToIPBlockFilterArrayOutput() IPBlockFilterArrayOutput {
+	return i.ToIPBlockFilterArrayOutputWithContext(context.Background())
+}
+
+func (i IPBlockFilterArray) ToIPBlockFilterArrayOutputWithContext(ctx context.Context) IPBlockFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IPBlockFilterArrayOutput)
+}
+
+type IPBlockFilterOutput struct{ *pulumi.OutputState }
+
+func (IPBlockFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IPBlockFilter)(nil)).Elem()
+}
+
+func (o IPBlockFilterOutput) ToIPBlockFilterOutput() IPBlockFilterOutput {
+	return o
+}
+
+func (o IPBlockFilterOutput) ToIPBlockFilterOutputWithContext(ctx context.Context) IPBlockFilterOutput {
+	return o
+}
+
+// The name of the field to filter on.
+func (o IPBlockFilterOutput) FieldName() pulumi.StringOutput {
+	return o.ApplyT(func(v IPBlockFilter) string { return v.FieldName }).(pulumi.StringOutput)
+}
+
+// The value to match against.
+func (o IPBlockFilterOutput) FieldValue() pulumi.StringOutput {
+	return o.ApplyT(func(v IPBlockFilter) string { return v.FieldValue }).(pulumi.StringOutput)
+}
+
+type IPBlockFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (IPBlockFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IPBlockFilter)(nil)).Elem()
+}
+
+func (o IPBlockFilterArrayOutput) ToIPBlockFilterArrayOutput() IPBlockFilterArrayOutput {
+	return o
+}
+
+func (o IPBlockFilterArrayOutput) ToIPBlockFilterArrayOutputWithContext(ctx context.Context) IPBlockFilterArrayOutput {
+	return o
+}
+
+func (o IPBlockFilterArrayOutput) Index(i pulumi.IntInput) IPBlockFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IPBlockFilter {
+		return vs[0].([]IPBlockFilter)[vs[1].(int)]
+	}).(IPBlockFilterOutput)
+}
+
 type IPBlockIpConsumer struct {
-	DatacenterId    *string `pulumi:"datacenterId"`
-	DatacenterName  *string `pulumi:"datacenterName"`
-	Ip              *string `pulumi:"ip"`
+	DatacenterId   *string `pulumi:"datacenterId"`
+	DatacenterName *string `pulumi:"datacenterName"`
+	Ip             *string `pulumi:"ip"`
+	// > **Note:** `pulumi preview -generate-config-out` writes one empty `ipConsumers {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
 	K8sClusterUuid  *string `pulumi:"k8sClusterUuid"`
 	K8sNodepoolUuid *string `pulumi:"k8sNodepoolUuid"`
 	Mac             *string `pulumi:"mac"`
@@ -2858,9 +3013,10 @@ type IPBlockIpConsumerInput interface {
 }
 
 type IPBlockIpConsumerArgs struct {
-	DatacenterId    pulumi.StringPtrInput `pulumi:"datacenterId"`
-	DatacenterName  pulumi.StringPtrInput `pulumi:"datacenterName"`
-	Ip              pulumi.StringPtrInput `pulumi:"ip"`
+	DatacenterId   pulumi.StringPtrInput `pulumi:"datacenterId"`
+	DatacenterName pulumi.StringPtrInput `pulumi:"datacenterName"`
+	Ip             pulumi.StringPtrInput `pulumi:"ip"`
+	// > **Note:** `pulumi preview -generate-config-out` writes one empty `ipConsumers {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
 	K8sClusterUuid  pulumi.StringPtrInput `pulumi:"k8sClusterUuid"`
 	K8sNodepoolUuid pulumi.StringPtrInput `pulumi:"k8sNodepoolUuid"`
 	Mac             pulumi.StringPtrInput `pulumi:"mac"`
@@ -2932,6 +3088,7 @@ func (o IPBlockIpConsumerOutput) Ip() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IPBlockIpConsumer) *string { return v.Ip }).(pulumi.StringPtrOutput)
 }
 
+// > **Note:** `pulumi preview -generate-config-out` writes one empty `ipConsumers {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
 func (o IPBlockIpConsumerOutput) K8sClusterUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IPBlockIpConsumer) *string { return v.K8sClusterUuid }).(pulumi.StringPtrOutput)
 }
@@ -2977,7 +3134,8 @@ func (o IPBlockIpConsumerArrayOutput) Index(i pulumi.IntInput) IPBlockIpConsumer
 }
 
 type LanIpFailover struct {
-	Ip      *string `pulumi:"ip"`
+	Ip *string `pulumi:"ip"`
+	// > **Note:** `pulumi preview -generate-config-out` writes one empty `ipFailover {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
 	NicUuid *string `pulumi:"nicUuid"`
 }
 
@@ -2993,7 +3151,8 @@ type LanIpFailoverInput interface {
 }
 
 type LanIpFailoverArgs struct {
-	Ip      pulumi.StringPtrInput `pulumi:"ip"`
+	Ip pulumi.StringPtrInput `pulumi:"ip"`
+	// > **Note:** `pulumi preview -generate-config-out` writes one empty `ipFailover {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
 	NicUuid pulumi.StringPtrInput `pulumi:"nicUuid"`
 }
 
@@ -3052,6 +3211,7 @@ func (o LanIpFailoverOutput) Ip() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LanIpFailover) *string { return v.Ip }).(pulumi.StringPtrOutput)
 }
 
+// > **Note:** `pulumi preview -generate-config-out` writes one empty `ipFailover {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
 func (o LanIpFailoverOutput) NicUuid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LanIpFailover) *string { return v.NicUuid }).(pulumi.StringPtrOutput)
 }
@@ -4194,13 +4354,16 @@ type ServerVolume struct {
 	// The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
 	BackupUnitId *string `pulumi:"backupUnitId"`
 	// The UUID of the attached server.
-	BootServer          *string `pulumi:"bootServer"`
-	Bus                 *string `pulumi:"bus"`
-	CpuHotPlug          *bool   `pulumi:"cpuHotPlug"`
-	DeviceNumber        *int    `pulumi:"deviceNumber"`
-	DiscVirtioHotPlug   *bool   `pulumi:"discVirtioHotPlug"`
-	DiscVirtioHotUnplug *bool   `pulumi:"discVirtioHotUnplug"`
-	DiskType            string  `pulumi:"diskType"`
+	BootServer *string `pulumi:"bootServer"`
+	Bus        *string `pulumi:"bus"`
+	// Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug   *bool `pulumi:"cpuHotPlug"`
+	DeviceNumber *int  `pulumi:"deviceNumber"`
+	// Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug *bool `pulumi:"discVirtioHotPlug"`
+	// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	DiscVirtioHotUnplug *bool  `pulumi:"discVirtioHotUnplug"`
+	DiskType            string `pulumi:"diskType"`
 	// If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
 	ExposeSerial *bool `pulumi:"exposeSerial"`
 	// [string] Required if `sshKeyPath` is not provided.
@@ -4210,11 +4373,14 @@ type ServerVolume struct {
 	// [string] Sets the OS type of the server.
 	LicenceType *string `pulumi:"licenceType"`
 	// [string] The name of the server.
-	Name         *string `pulumi:"name"`
-	NicHotPlug   *bool   `pulumi:"nicHotPlug"`
-	NicHotUnplug *bool   `pulumi:"nicHotUnplug"`
-	PciSlot      *int    `pulumi:"pciSlot"`
-	RamHotPlug   *bool   `pulumi:"ramHotPlug"`
+	Name *string `pulumi:"name"`
+	// Is capable of nic hot plug (no reboot required)
+	NicHotPlug *bool `pulumi:"nicHotPlug"`
+	// Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug *bool `pulumi:"nicHotUnplug"`
+	PciSlot      *int  `pulumi:"pciSlot"`
+	// Is capable of memory hot plug (no reboot required)
+	RamHotPlug *bool `pulumi:"ramHotPlug"`
 	// Indicates if the image requires the legacy BIOS for compatibility or specific needs.
 	RequireLegacyBios *bool `pulumi:"requireLegacyBios"`
 	// The size of the volume in GB.
@@ -4248,13 +4414,16 @@ type ServerVolumeArgs struct {
 	// The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
 	BackupUnitId pulumi.StringPtrInput `pulumi:"backupUnitId"`
 	// The UUID of the attached server.
-	BootServer          pulumi.StringPtrInput `pulumi:"bootServer"`
-	Bus                 pulumi.StringPtrInput `pulumi:"bus"`
-	CpuHotPlug          pulumi.BoolPtrInput   `pulumi:"cpuHotPlug"`
-	DeviceNumber        pulumi.IntPtrInput    `pulumi:"deviceNumber"`
-	DiscVirtioHotPlug   pulumi.BoolPtrInput   `pulumi:"discVirtioHotPlug"`
-	DiscVirtioHotUnplug pulumi.BoolPtrInput   `pulumi:"discVirtioHotUnplug"`
-	DiskType            pulumi.StringInput    `pulumi:"diskType"`
+	BootServer pulumi.StringPtrInput `pulumi:"bootServer"`
+	Bus        pulumi.StringPtrInput `pulumi:"bus"`
+	// Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug   pulumi.BoolPtrInput `pulumi:"cpuHotPlug"`
+	DeviceNumber pulumi.IntPtrInput  `pulumi:"deviceNumber"`
+	// Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug pulumi.BoolPtrInput `pulumi:"discVirtioHotPlug"`
+	// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	DiscVirtioHotUnplug pulumi.BoolPtrInput `pulumi:"discVirtioHotUnplug"`
+	DiskType            pulumi.StringInput  `pulumi:"diskType"`
 	// If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
 	ExposeSerial pulumi.BoolPtrInput `pulumi:"exposeSerial"`
 	// [string] Required if `sshKeyPath` is not provided.
@@ -4264,11 +4433,14 @@ type ServerVolumeArgs struct {
 	// [string] Sets the OS type of the server.
 	LicenceType pulumi.StringPtrInput `pulumi:"licenceType"`
 	// [string] The name of the server.
-	Name         pulumi.StringPtrInput `pulumi:"name"`
-	NicHotPlug   pulumi.BoolPtrInput   `pulumi:"nicHotPlug"`
-	NicHotUnplug pulumi.BoolPtrInput   `pulumi:"nicHotUnplug"`
-	PciSlot      pulumi.IntPtrInput    `pulumi:"pciSlot"`
-	RamHotPlug   pulumi.BoolPtrInput   `pulumi:"ramHotPlug"`
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Is capable of nic hot plug (no reboot required)
+	NicHotPlug pulumi.BoolPtrInput `pulumi:"nicHotPlug"`
+	// Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug pulumi.BoolPtrInput `pulumi:"nicHotUnplug"`
+	PciSlot      pulumi.IntPtrInput  `pulumi:"pciSlot"`
+	// Is capable of memory hot plug (no reboot required)
+	RamHotPlug pulumi.BoolPtrInput `pulumi:"ramHotPlug"`
 	// Indicates if the image requires the legacy BIOS for compatibility or specific needs.
 	RequireLegacyBios pulumi.BoolPtrInput `pulumi:"requireLegacyBios"`
 	// The size of the volume in GB.
@@ -4381,6 +4553,7 @@ func (o ServerVolumeOutput) Bus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerVolume) *string { return v.Bus }).(pulumi.StringPtrOutput)
 }
 
+// Is capable of CPU hot plug (no reboot required)
 func (o ServerVolumeOutput) CpuHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServerVolume) *bool { return v.CpuHotPlug }).(pulumi.BoolPtrOutput)
 }
@@ -4389,10 +4562,12 @@ func (o ServerVolumeOutput) DeviceNumber() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerVolume) *int { return v.DeviceNumber }).(pulumi.IntPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot plug (no reboot required)
 func (o ServerVolumeOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServerVolume) *bool { return v.DiscVirtioHotPlug }).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o ServerVolumeOutput) DiscVirtioHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServerVolume) *bool { return v.DiscVirtioHotUnplug }).(pulumi.BoolPtrOutput)
 }
@@ -4423,10 +4598,12 @@ func (o ServerVolumeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerVolume) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// Is capable of nic hot plug (no reboot required)
 func (o ServerVolumeOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServerVolume) *bool { return v.NicHotPlug }).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of nic hot unplug (no reboot required)
 func (o ServerVolumeOutput) NicHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServerVolume) *bool { return v.NicHotUnplug }).(pulumi.BoolPtrOutput)
 }
@@ -4435,6 +4612,7 @@ func (o ServerVolumeOutput) PciSlot() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerVolume) *int { return v.PciSlot }).(pulumi.IntPtrOutput)
 }
 
+// Is capable of memory hot plug (no reboot required)
 func (o ServerVolumeOutput) RamHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServerVolume) *bool { return v.RamHotPlug }).(pulumi.BoolPtrOutput)
 }
@@ -4531,6 +4709,7 @@ func (o ServerVolumePtrOutput) Bus() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Is capable of CPU hot plug (no reboot required)
 func (o ServerVolumePtrOutput) CpuHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServerVolume) *bool {
 		if v == nil {
@@ -4549,6 +4728,7 @@ func (o ServerVolumePtrOutput) DeviceNumber() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot plug (no reboot required)
 func (o ServerVolumePtrOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServerVolume) *bool {
 		if v == nil {
@@ -4558,6 +4738,7 @@ func (o ServerVolumePtrOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o ServerVolumePtrOutput) DiscVirtioHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServerVolume) *bool {
 		if v == nil {
@@ -4618,6 +4799,7 @@ func (o ServerVolumePtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Is capable of nic hot plug (no reboot required)
 func (o ServerVolumePtrOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServerVolume) *bool {
 		if v == nil {
@@ -4627,6 +4809,7 @@ func (o ServerVolumePtrOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of nic hot unplug (no reboot required)
 func (o ServerVolumePtrOutput) NicHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServerVolume) *bool {
 		if v == nil {
@@ -4645,6 +4828,7 @@ func (o ServerVolumePtrOutput) PciSlot() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Is capable of memory hot plug (no reboot required)
 func (o ServerVolumePtrOutput) RamHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServerVolume) *bool {
 		if v == nil {
@@ -5891,23 +6075,29 @@ type VCPUServerVolume struct {
 	// The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
 	BackupUnitId *string `pulumi:"backupUnitId"`
 	// The UUID of the attached server.
-	BootServer          *string `pulumi:"bootServer"`
-	Bus                 *string `pulumi:"bus"`
-	CpuHotPlug          *bool   `pulumi:"cpuHotPlug"`
-	DeviceNumber        *int    `pulumi:"deviceNumber"`
-	DiscVirtioHotPlug   *bool   `pulumi:"discVirtioHotPlug"`
-	DiscVirtioHotUnplug *bool   `pulumi:"discVirtioHotUnplug"`
-	DiskType            string  `pulumi:"diskType"`
+	BootServer *string `pulumi:"bootServer"`
+	Bus        *string `pulumi:"bus"`
+	// Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug   *bool `pulumi:"cpuHotPlug"`
+	DeviceNumber *int  `pulumi:"deviceNumber"`
+	// Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug *bool `pulumi:"discVirtioHotPlug"`
+	// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	DiscVirtioHotUnplug *bool  `pulumi:"discVirtioHotUnplug"`
+	DiskType            string `pulumi:"diskType"`
 	// If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
 	ExposeSerial *bool `pulumi:"exposeSerial"`
 	// [string] Sets the OS type of the server.
 	LicenceType *string `pulumi:"licenceType"`
 	// [string] The name of the server.
-	Name         *string `pulumi:"name"`
-	NicHotPlug   *bool   `pulumi:"nicHotPlug"`
-	NicHotUnplug *bool   `pulumi:"nicHotUnplug"`
-	PciSlot      *int    `pulumi:"pciSlot"`
-	RamHotPlug   *bool   `pulumi:"ramHotPlug"`
+	Name *string `pulumi:"name"`
+	// Is capable of nic hot plug (no reboot required)
+	NicHotPlug *bool `pulumi:"nicHotPlug"`
+	// Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug *bool `pulumi:"nicHotUnplug"`
+	PciSlot      *int  `pulumi:"pciSlot"`
+	// Is capable of memory hot plug (no reboot required)
+	RamHotPlug *bool `pulumi:"ramHotPlug"`
 	// Indicates if the image requires the legacy BIOS for compatibility or specific needs.
 	RequireLegacyBios *bool `pulumi:"requireLegacyBios"`
 	// The size of the volume in GB.
@@ -5933,23 +6123,29 @@ type VCPUServerVolumeArgs struct {
 	// The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
 	BackupUnitId pulumi.StringPtrInput `pulumi:"backupUnitId"`
 	// The UUID of the attached server.
-	BootServer          pulumi.StringPtrInput `pulumi:"bootServer"`
-	Bus                 pulumi.StringPtrInput `pulumi:"bus"`
-	CpuHotPlug          pulumi.BoolPtrInput   `pulumi:"cpuHotPlug"`
-	DeviceNumber        pulumi.IntPtrInput    `pulumi:"deviceNumber"`
-	DiscVirtioHotPlug   pulumi.BoolPtrInput   `pulumi:"discVirtioHotPlug"`
-	DiscVirtioHotUnplug pulumi.BoolPtrInput   `pulumi:"discVirtioHotUnplug"`
-	DiskType            pulumi.StringInput    `pulumi:"diskType"`
+	BootServer pulumi.StringPtrInput `pulumi:"bootServer"`
+	Bus        pulumi.StringPtrInput `pulumi:"bus"`
+	// Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug   pulumi.BoolPtrInput `pulumi:"cpuHotPlug"`
+	DeviceNumber pulumi.IntPtrInput  `pulumi:"deviceNumber"`
+	// Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug pulumi.BoolPtrInput `pulumi:"discVirtioHotPlug"`
+	// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	DiscVirtioHotUnplug pulumi.BoolPtrInput `pulumi:"discVirtioHotUnplug"`
+	DiskType            pulumi.StringInput  `pulumi:"diskType"`
 	// If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
 	ExposeSerial pulumi.BoolPtrInput `pulumi:"exposeSerial"`
 	// [string] Sets the OS type of the server.
 	LicenceType pulumi.StringPtrInput `pulumi:"licenceType"`
 	// [string] The name of the server.
-	Name         pulumi.StringPtrInput `pulumi:"name"`
-	NicHotPlug   pulumi.BoolPtrInput   `pulumi:"nicHotPlug"`
-	NicHotUnplug pulumi.BoolPtrInput   `pulumi:"nicHotUnplug"`
-	PciSlot      pulumi.IntPtrInput    `pulumi:"pciSlot"`
-	RamHotPlug   pulumi.BoolPtrInput   `pulumi:"ramHotPlug"`
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Is capable of nic hot plug (no reboot required)
+	NicHotPlug pulumi.BoolPtrInput `pulumi:"nicHotPlug"`
+	// Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug pulumi.BoolPtrInput `pulumi:"nicHotUnplug"`
+	PciSlot      pulumi.IntPtrInput  `pulumi:"pciSlot"`
+	// Is capable of memory hot plug (no reboot required)
+	RamHotPlug pulumi.BoolPtrInput `pulumi:"ramHotPlug"`
 	// Indicates if the image requires the legacy BIOS for compatibility or specific needs.
 	RequireLegacyBios pulumi.BoolPtrInput `pulumi:"requireLegacyBios"`
 	// The size of the volume in GB.
@@ -6054,6 +6250,7 @@ func (o VCPUServerVolumeOutput) Bus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VCPUServerVolume) *string { return v.Bus }).(pulumi.StringPtrOutput)
 }
 
+// Is capable of CPU hot plug (no reboot required)
 func (o VCPUServerVolumeOutput) CpuHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v VCPUServerVolume) *bool { return v.CpuHotPlug }).(pulumi.BoolPtrOutput)
 }
@@ -6062,10 +6259,12 @@ func (o VCPUServerVolumeOutput) DeviceNumber() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v VCPUServerVolume) *int { return v.DeviceNumber }).(pulumi.IntPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot plug (no reboot required)
 func (o VCPUServerVolumeOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v VCPUServerVolume) *bool { return v.DiscVirtioHotPlug }).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o VCPUServerVolumeOutput) DiscVirtioHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v VCPUServerVolume) *bool { return v.DiscVirtioHotUnplug }).(pulumi.BoolPtrOutput)
 }
@@ -6089,10 +6288,12 @@ func (o VCPUServerVolumeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VCPUServerVolume) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// Is capable of nic hot plug (no reboot required)
 func (o VCPUServerVolumeOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v VCPUServerVolume) *bool { return v.NicHotPlug }).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of nic hot unplug (no reboot required)
 func (o VCPUServerVolumeOutput) NicHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v VCPUServerVolume) *bool { return v.NicHotUnplug }).(pulumi.BoolPtrOutput)
 }
@@ -6101,6 +6302,7 @@ func (o VCPUServerVolumeOutput) PciSlot() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v VCPUServerVolume) *int { return v.PciSlot }).(pulumi.IntPtrOutput)
 }
 
+// Is capable of memory hot plug (no reboot required)
 func (o VCPUServerVolumeOutput) RamHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v VCPUServerVolume) *bool { return v.RamHotPlug }).(pulumi.BoolPtrOutput)
 }
@@ -6183,6 +6385,7 @@ func (o VCPUServerVolumePtrOutput) Bus() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Is capable of CPU hot plug (no reboot required)
 func (o VCPUServerVolumePtrOutput) CpuHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VCPUServerVolume) *bool {
 		if v == nil {
@@ -6201,6 +6404,7 @@ func (o VCPUServerVolumePtrOutput) DeviceNumber() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot plug (no reboot required)
 func (o VCPUServerVolumePtrOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VCPUServerVolume) *bool {
 		if v == nil {
@@ -6210,6 +6414,7 @@ func (o VCPUServerVolumePtrOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o VCPUServerVolumePtrOutput) DiscVirtioHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VCPUServerVolume) *bool {
 		if v == nil {
@@ -6258,6 +6463,7 @@ func (o VCPUServerVolumePtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Is capable of nic hot plug (no reboot required)
 func (o VCPUServerVolumePtrOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VCPUServerVolume) *bool {
 		if v == nil {
@@ -6267,6 +6473,7 @@ func (o VCPUServerVolumePtrOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of nic hot unplug (no reboot required)
 func (o VCPUServerVolumePtrOutput) NicHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VCPUServerVolume) *bool {
 		if v == nil {
@@ -6285,6 +6492,7 @@ func (o VCPUServerVolumePtrOutput) PciSlot() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Is capable of memory hot plug (no reboot required)
 func (o VCPUServerVolumePtrOutput) RamHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VCPUServerVolume) *bool {
 		if v == nil {
@@ -13639,6 +13847,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GPUServerVolumePtrInput)(nil)).Elem(), GPUServerVolumeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupUserInput)(nil)).Elem(), GroupUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupUserArrayInput)(nil)).Elem(), GroupUserArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IPBlockFilterInput)(nil)).Elem(), IPBlockFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IPBlockFilterArrayInput)(nil)).Elem(), IPBlockFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IPBlockIpConsumerInput)(nil)).Elem(), IPBlockIpConsumerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IPBlockIpConsumerArrayInput)(nil)).Elem(), IPBlockIpConsumerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LanIpFailoverInput)(nil)).Elem(), LanIpFailoverArgs{})
@@ -13775,6 +13985,8 @@ func init() {
 	pulumi.RegisterOutputType(GPUServerVolumePtrOutput{})
 	pulumi.RegisterOutputType(GroupUserOutput{})
 	pulumi.RegisterOutputType(GroupUserArrayOutput{})
+	pulumi.RegisterOutputType(IPBlockFilterOutput{})
+	pulumi.RegisterOutputType(IPBlockFilterArrayOutput{})
 	pulumi.RegisterOutputType(IPBlockIpConsumerOutput{})
 	pulumi.RegisterOutputType(IPBlockIpConsumerArrayOutput{})
 	pulumi.RegisterOutputType(LanIpFailoverOutput{})

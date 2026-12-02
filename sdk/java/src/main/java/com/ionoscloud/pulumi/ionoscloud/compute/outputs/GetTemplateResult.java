@@ -48,6 +48,11 @@ public final class GetTemplateResult {
      * 
      */
     private Double storageSize;
+    /**
+     * @return The storage type of the template
+     * 
+     */
+    private String storageType;
 
     private GetTemplateResult() {}
     /**
@@ -99,6 +104,13 @@ public final class GetTemplateResult {
     public Double storageSize() {
         return this.storageSize;
     }
+    /**
+     * @return The storage type of the template
+     * 
+     */
+    public String storageType() {
+        return this.storageType;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -116,6 +128,7 @@ public final class GetTemplateResult {
         private String name;
         private Double ram;
         private Double storageSize;
+        private String storageType;
         public Builder() {}
         public Builder(GetTemplateResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -126,6 +139,7 @@ public final class GetTemplateResult {
     	      this.name = defaults.name;
     	      this.ram = defaults.ram;
     	      this.storageSize = defaults.storageSize;
+    	      this.storageType = defaults.storageType;
         }
 
         @CustomType.Setter
@@ -187,6 +201,14 @@ public final class GetTemplateResult {
             this.storageSize = storageSize;
             return this;
         }
+        @CustomType.Setter
+        public Builder storageType(String storageType) {
+            if (storageType == null) {
+              throw new MissingRequiredPropertyException("GetTemplateResult", "storageType");
+            }
+            this.storageType = storageType;
+            return this;
+        }
         public GetTemplateResult build() {
             final var _resultValue = new GetTemplateResult();
             _resultValue.category = category;
@@ -196,6 +218,7 @@ public final class GetTemplateResult {
             _resultValue.name = name;
             _resultValue.ram = ram;
             _resultValue.storageSize = storageSize;
+            _resultValue.storageType = storageType;
             return _resultValue;
         }
     }

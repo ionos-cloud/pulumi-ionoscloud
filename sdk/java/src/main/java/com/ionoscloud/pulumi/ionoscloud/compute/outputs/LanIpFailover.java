@@ -12,12 +12,20 @@ import javax.annotation.Nullable;
 @CustomType
 public final class LanIpFailover {
     private @Nullable String ip;
+    /**
+     * @return &gt; **Note:** `pulumi preview -generate-config-out` writes one empty &lt;span pulumi-lang-nodejs=&#34;`ipFailover &#34; pulumi-lang-dotnet=&#34;`IpFailover &#34; pulumi-lang-go=&#34;`ipFailover &#34; pulumi-lang-python=&#34;`ip_failover &#34; pulumi-lang-yaml=&#34;`ipFailover &#34; pulumi-lang-java=&#34;`ipFailover &#34; pulumi-lang-hcl=&#34;`ip_failover &#34;&gt;`ipFailover &lt;/span&gt;{}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+     * 
+     */
     private @Nullable String nicUuid;
 
     private LanIpFailover() {}
     public Optional<String> ip() {
         return Optional.ofNullable(this.ip);
     }
+    /**
+     * @return &gt; **Note:** `pulumi preview -generate-config-out` writes one empty &lt;span pulumi-lang-nodejs=&#34;`ipFailover &#34; pulumi-lang-dotnet=&#34;`IpFailover &#34; pulumi-lang-go=&#34;`ipFailover &#34; pulumi-lang-python=&#34;`ip_failover &#34; pulumi-lang-yaml=&#34;`ipFailover &#34; pulumi-lang-java=&#34;`ipFailover &#34; pulumi-lang-hcl=&#34;`ip_failover &#34;&gt;`ipFailover &lt;/span&gt;{}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+     * 
+     */
     public Optional<String> nicUuid() {
         return Optional.ofNullable(this.nicUuid);
     }

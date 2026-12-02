@@ -237,6 +237,10 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Logging
         /// </summary>
         public readonly string Name;
         /// <summary>
+        /// Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+        /// </summary>
+        public readonly string StatusMessage;
+        /// <summary>
         /// The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
         /// </summary>
         public readonly string TcpAddress;
@@ -255,6 +259,8 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Logging
 
             string name,
 
+            string statusMessage,
+
             string tcpAddress)
         {
             GrafanaAddress = grafanaAddress;
@@ -263,6 +269,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Logging
             Location = location;
             Logs = logs;
             Name = name;
+            StatusMessage = statusMessage;
             TcpAddress = tcpAddress;
         }
     }

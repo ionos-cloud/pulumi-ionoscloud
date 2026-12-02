@@ -66,7 +66,7 @@ import javax.annotation.Nullable;
  *         var exampleCluster = new Cluster("exampleCluster", ClusterArgs.builder()
  *             .name("example-kafka-cluster")
  *             .location("de/fra")
- *             .version("3.9.0")
+ *             .version("4.0.0")
  *             .size("S")
  *             .connections(ClusterConnectionsArgs.builder()
  *                 .datacenterId(example.id())
@@ -170,14 +170,14 @@ public class Cluster extends com.pulumi.resources.CustomResource {
         return this.size;
     }
     /**
-     * [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+     * [string] Version of the Kafka Cluster. Possible values: `4.0.0`
      * 
      */
     @Export(name="version", refs={String.class}, tree="[0]")
     private Output<String> version;
 
     /**
-     * @return [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+     * @return [string] Version of the Kafka Cluster. Possible values: `4.0.0`
      * 
      */
     public Output<String> version() {

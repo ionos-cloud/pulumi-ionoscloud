@@ -223,9 +223,17 @@ public class ForwardingRule extends com.pulumi.resources.CustomResource {
     public Output<String> name() {
         return this.name;
     }
+    /**
+     * [string] Network Load Balancer&#39;s UUID.
+     * 
+     */
     @Export(name="networkloadbalancerId", refs={String.class}, tree="[0]")
     private Output<String> networkloadbalancerId;
 
+    /**
+     * @return [string] Network Load Balancer&#39;s UUID.
+     * 
+     */
     public Output<String> networkloadbalancerId() {
         return this.networkloadbalancerId;
     }

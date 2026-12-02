@@ -115,6 +115,12 @@ import * as utilities from "../utilities";
  * ```sh
  * terraform import ionoscloud_volume.myvolume datacenter uuid/server uuid/volume uuid
  * ```
+ *
+ * A volume that is not attached to any server is imported without the server part, and `serverId` stays unset:
+ *
+ * ```sh
+ * terraform import ionoscloud_volume.myvolume datacenter uuid/volume uuid
+ * ```
  */
 export class Volume extends pulumi.CustomResource {
     /**
@@ -161,9 +167,9 @@ export class Volume extends pulumi.CustomResource {
      */
     declare public readonly bus: pulumi.Output<string>;
     /**
-     * [string] Is capable of CPU hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
      */
-    declare public /*out*/ readonly cpuHotPlug: pulumi.Output<boolean>;
+    declare public readonly cpuHotPlug: pulumi.Output<boolean>;
     /**
      * [string] The ID of a Virtual Data Center.
      */
@@ -173,13 +179,13 @@ export class Volume extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly deviceNumber: pulumi.Output<number>;
     /**
-     * [string] Is capable of Virt-IO drive hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
      */
-    declare public /*out*/ readonly discVirtioHotPlug: pulumi.Output<boolean>;
+    declare public readonly discVirtioHotPlug: pulumi.Output<boolean>;
     /**
-     * [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
      */
-    declare public /*out*/ readonly discVirtioHotUnplug: pulumi.Output<boolean>;
+    declare public readonly discVirtioHotUnplug: pulumi.Output<boolean>;
     /**
      * [string] The volume type. Possible values: `HDD`, `SSD`, `SSD Standard`, `SSD Premium`, `DAS`, `ISO`, `ESSENTIAL`, `BALANCED`, `PERFORMANCE`. This property is immutable.
      */
@@ -214,21 +220,21 @@ export class Volume extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * [string] Is capable of nic hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of nic hot plug (no reboot required)
      */
-    declare public /*out*/ readonly nicHotPlug: pulumi.Output<boolean>;
+    declare public readonly nicHotPlug: pulumi.Output<boolean>;
     /**
-     * [string] Is capable of nic hot unplug (no reboot required)
+     * (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
      */
-    declare public /*out*/ readonly nicHotUnplug: pulumi.Output<boolean>;
+    declare public readonly nicHotUnplug: pulumi.Output<boolean>;
     /**
      * The PCI slot number of the storage volume. Null for volumes not mounted to any VM.
      */
     declare public /*out*/ readonly pciSlot: pulumi.Output<number>;
     /**
-     * [string] Is capable of memory hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of memory hot plug (no reboot required)
      */
-    declare public /*out*/ readonly ramHotPlug: pulumi.Output<boolean>;
+    declare public readonly ramHotPlug: pulumi.Output<boolean>;
     /**
      * (Computed)[boolean] Indicates if the image requires the legacy BIOS for compatibility or specific needs. During creation, if an image is used, the value will be inherited from the image, regardless of the value set in the plan. Later on, the value can be updated.
      *
@@ -239,9 +245,9 @@ export class Volume extends pulumi.CustomResource {
      */
     declare public readonly requireLegacyBios: pulumi.Output<boolean>;
     /**
-     * [string] The ID of a server.
+     * [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
      */
-    declare public readonly serverId: pulumi.Output<string>;
+    declare public readonly serverId: pulumi.Output<string | undefined>;
     /**
      * [integer] The size of the volume in GB.
      */
@@ -313,16 +319,16 @@ export class Volume extends pulumi.CustomResource {
             if (args?.diskType === undefined && !opts.urn) {
                 throw new Error("Missing required property 'diskType'");
             }
-            if (args?.serverId === undefined && !opts.urn) {
-                throw new Error("Missing required property 'serverId'");
-            }
             if (args?.size === undefined && !opts.urn) {
                 throw new Error("Missing required property 'size'");
             }
             resourceInputs["availabilityZone"] = args?.availabilityZone;
             resourceInputs["backupUnitId"] = args?.backupUnitId;
             resourceInputs["bus"] = args?.bus;
+            resourceInputs["cpuHotPlug"] = args?.cpuHotPlug;
             resourceInputs["datacenterId"] = args?.datacenterId;
+            resourceInputs["discVirtioHotPlug"] = args?.discVirtioHotPlug;
+            resourceInputs["discVirtioHotUnplug"] = args?.discVirtioHotUnplug;
             resourceInputs["diskType"] = args?.diskType;
             resourceInputs["exposeSerial"] = args?.exposeSerial;
             resourceInputs["imageName"] = args?.imageName;
@@ -330,6 +336,9 @@ export class Volume extends pulumi.CustomResource {
             resourceInputs["licenceType"] = args?.licenceType;
             resourceInputs["location"] = args?.location;
             resourceInputs["name"] = args?.name;
+            resourceInputs["nicHotPlug"] = args?.nicHotPlug;
+            resourceInputs["nicHotUnplug"] = args?.nicHotUnplug;
+            resourceInputs["ramHotPlug"] = args?.ramHotPlug;
             resourceInputs["requireLegacyBios"] = args?.requireLegacyBios;
             resourceInputs["serverId"] = args?.serverId;
             resourceInputs["size"] = args?.size;
@@ -337,16 +346,10 @@ export class Volume extends pulumi.CustomResource {
             resourceInputs["sshKeys"] = args?.sshKeys;
             resourceInputs["userData"] = args?.userData;
             resourceInputs["bootServer"] = undefined /*out*/;
-            resourceInputs["cpuHotPlug"] = undefined /*out*/;
             resourceInputs["deviceNumber"] = undefined /*out*/;
-            resourceInputs["discVirtioHotPlug"] = undefined /*out*/;
-            resourceInputs["discVirtioHotUnplug"] = undefined /*out*/;
             resourceInputs["image"] = undefined /*out*/;
             resourceInputs["imageId"] = undefined /*out*/;
-            resourceInputs["nicHotPlug"] = undefined /*out*/;
-            resourceInputs["nicHotUnplug"] = undefined /*out*/;
             resourceInputs["pciSlot"] = undefined /*out*/;
-            resourceInputs["ramHotPlug"] = undefined /*out*/;
             resourceInputs["sshkey"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -377,7 +380,7 @@ export interface VolumeState {
      */
     bus?: pulumi.Input<string | undefined>;
     /**
-     * [string] Is capable of CPU hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
      */
     cpuHotPlug?: pulumi.Input<boolean | undefined>;
     /**
@@ -389,11 +392,11 @@ export interface VolumeState {
      */
     deviceNumber?: pulumi.Input<number | undefined>;
     /**
-     * [string] Is capable of Virt-IO drive hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
      */
     discVirtioHotPlug?: pulumi.Input<boolean | undefined>;
     /**
-     * [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
      */
     discVirtioHotUnplug?: pulumi.Input<boolean | undefined>;
     /**
@@ -430,11 +433,11 @@ export interface VolumeState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * [string] Is capable of nic hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of nic hot plug (no reboot required)
      */
     nicHotPlug?: pulumi.Input<boolean | undefined>;
     /**
-     * [string] Is capable of nic hot unplug (no reboot required)
+     * (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
      */
     nicHotUnplug?: pulumi.Input<boolean | undefined>;
     /**
@@ -442,7 +445,7 @@ export interface VolumeState {
      */
     pciSlot?: pulumi.Input<number | undefined>;
     /**
-     * [string] Is capable of memory hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of memory hot plug (no reboot required)
      */
     ramHotPlug?: pulumi.Input<boolean | undefined>;
     /**
@@ -455,7 +458,7 @@ export interface VolumeState {
      */
     requireLegacyBios?: pulumi.Input<boolean | undefined>;
     /**
-     * [string] The ID of a server.
+     * [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
      */
     serverId?: pulumi.Input<string | undefined>;
     /**
@@ -497,9 +500,21 @@ export interface VolumeArgs {
      */
     bus?: pulumi.Input<string | undefined>;
     /**
+     * (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
+     */
+    cpuHotPlug?: pulumi.Input<boolean | undefined>;
+    /**
      * [string] The ID of a Virtual Data Center.
      */
     datacenterId: pulumi.Input<string>;
+    /**
+     * (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
+     */
+    discVirtioHotPlug?: pulumi.Input<boolean | undefined>;
+    /**
+     * (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     */
+    discVirtioHotUnplug?: pulumi.Input<boolean | undefined>;
     /**
      * [string] The volume type. Possible values: `HDD`, `SSD`, `SSD Standard`, `SSD Premium`, `DAS`, `ISO`, `ESSENTIAL`, `BALANCED`, `PERFORMANCE`. This property is immutable.
      */
@@ -529,6 +544,18 @@ export interface VolumeArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
+     * (Computed)[boolean] Is capable of nic hot plug (no reboot required)
+     */
+    nicHotPlug?: pulumi.Input<boolean | undefined>;
+    /**
+     * (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
+     */
+    nicHotUnplug?: pulumi.Input<boolean | undefined>;
+    /**
+     * (Computed)[boolean] Is capable of memory hot plug (no reboot required)
+     */
+    ramHotPlug?: pulumi.Input<boolean | undefined>;
+    /**
      * (Computed)[boolean] Indicates if the image requires the legacy BIOS for compatibility or specific needs. During creation, if an image is used, the value will be inherited from the image, regardless of the value set in the plan. Later on, the value can be updated.
      *
      * > **⚠ WARNING**
@@ -538,9 +565,9 @@ export interface VolumeArgs {
      */
     requireLegacyBios?: pulumi.Input<boolean | undefined>;
     /**
-     * [string] The ID of a server.
+     * [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
      */
-    serverId: pulumi.Input<string>;
+    serverId?: pulumi.Input<string | undefined>;
     /**
      * [integer] The size of the volume in GB.
      */

@@ -31,7 +31,7 @@ class ClusterArgs:
 
         :param pulumi.Input['ClusterConnectionsArgs'] connections: Connection information of the Kafka Cluster. Minimum items: 1, maximum items: 1.
         :param pulumi.Input[_builtins.str] size: [string] Size of the Kafka Cluster. Possible values: `XS`, `S`
-        :param pulumi.Input[_builtins.str] version: [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+        :param pulumi.Input[_builtins.str] version: [string] Version of the Kafka Cluster. Possible values: `4.0.0`
         :param pulumi.Input[_builtins.str] location: [string] The location of the Kafka Cluster. Possible values: `de/fra`, `de/fra/1`, `de/fra/2`, `de/txl`, `fr/par`, `es/vit`, `gb/lhr`, `gb/bhx`, `us/las`, `us/mci`, `us/ewr`. If this is not set and if no value is provided for the `IONOS_API_URL` env var, the default `location` will be: `de/fra`.
         :param pulumi.Input[_builtins.str] name: [string] Name of the Kafka Cluster.
         """
@@ -71,7 +71,7 @@ class ClusterArgs:
     @pulumi.getter
     def version(self) -> pulumi.Input[_builtins.str]:
         """
-        [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+        [string] Version of the Kafka Cluster. Possible values: `4.0.0`
         """
         return pulumi.get(self, "version")
 
@@ -123,7 +123,7 @@ class _ClusterState:
         :param pulumi.Input[_builtins.str] location: [string] The location of the Kafka Cluster. Possible values: `de/fra`, `de/fra/1`, `de/fra/2`, `de/txl`, `fr/par`, `es/vit`, `gb/lhr`, `gb/bhx`, `us/las`, `us/mci`, `us/ewr`. If this is not set and if no value is provided for the `IONOS_API_URL` env var, the default `location` will be: `de/fra`.
         :param pulumi.Input[_builtins.str] name: [string] Name of the Kafka Cluster.
         :param pulumi.Input[_builtins.str] size: [string] Size of the Kafka Cluster. Possible values: `XS`, `S`
-        :param pulumi.Input[_builtins.str] version: [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+        :param pulumi.Input[_builtins.str] version: [string] Version of the Kafka Cluster. Possible values: `4.0.0`
         """
         if broker_addresses is not None:
             pulumi.set(__self__, "broker_addresses", broker_addresses)
@@ -204,7 +204,7 @@ class _ClusterState:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+        [string] Version of the Kafka Cluster. Possible values: `4.0.0`
         """
         return pulumi.get(self, "version")
 
@@ -247,7 +247,7 @@ class Cluster(pulumi.CustomResource):
         example_cluster = ionoscloud.kafka.Cluster("example",
             name="example-kafka-cluster",
             location="de/fra",
-            version="3.9.0",
+            version="4.0.0",
             size="S",
             connections={
                 "datacenter_id": example.id,
@@ -275,7 +275,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] location: [string] The location of the Kafka Cluster. Possible values: `de/fra`, `de/fra/1`, `de/fra/2`, `de/txl`, `fr/par`, `es/vit`, `gb/lhr`, `gb/bhx`, `us/las`, `us/mci`, `us/ewr`. If this is not set and if no value is provided for the `IONOS_API_URL` env var, the default `location` will be: `de/fra`.
         :param pulumi.Input[_builtins.str] name: [string] Name of the Kafka Cluster.
         :param pulumi.Input[_builtins.str] size: [string] Size of the Kafka Cluster. Possible values: `XS`, `S`
-        :param pulumi.Input[_builtins.str] version: [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+        :param pulumi.Input[_builtins.str] version: [string] Version of the Kafka Cluster. Possible values: `4.0.0`
         """
         ...
     @overload
@@ -305,7 +305,7 @@ class Cluster(pulumi.CustomResource):
         example_cluster = ionoscloud.kafka.Cluster("example",
             name="example-kafka-cluster",
             location="de/fra",
-            version="3.9.0",
+            version="4.0.0",
             size="S",
             connections={
                 "datacenter_id": example.id,
@@ -398,7 +398,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] location: [string] The location of the Kafka Cluster. Possible values: `de/fra`, `de/fra/1`, `de/fra/2`, `de/txl`, `fr/par`, `es/vit`, `gb/lhr`, `gb/bhx`, `us/las`, `us/mci`, `us/ewr`. If this is not set and if no value is provided for the `IONOS_API_URL` env var, the default `location` will be: `de/fra`.
         :param pulumi.Input[_builtins.str] name: [string] Name of the Kafka Cluster.
         :param pulumi.Input[_builtins.str] size: [string] Size of the Kafka Cluster. Possible values: `XS`, `S`
-        :param pulumi.Input[_builtins.str] version: [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+        :param pulumi.Input[_builtins.str] version: [string] Version of the Kafka Cluster. Possible values: `4.0.0`
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -458,7 +458,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter
     def version(self) -> pulumi.Output[_builtins.str]:
         """
-        [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+        [string] Version of the Kafka Cluster. Possible values: `4.0.0`
         """
         return pulumi.get(self, "version")
 

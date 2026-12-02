@@ -5,6 +5,13 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface DnsZoneDnssecTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+}
+
 export interface GetKafkaUserCredentialsTimeouts {
     /**
      * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
@@ -103,9 +110,18 @@ export interface GpuServerVolume {
      */
     bootServer?: pulumi.Input<string | undefined>;
     bus?: pulumi.Input<string | undefined>;
+    /**
+     * Is capable of CPU hot plug (no reboot required)
+     */
     cpuHotPlug?: pulumi.Input<boolean | undefined>;
     deviceNumber?: pulumi.Input<number | undefined>;
+    /**
+     * Is capable of Virt-IO drive hot plug (no reboot required)
+     */
     discVirtioHotPlug?: pulumi.Input<boolean | undefined>;
+    /**
+     * Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     */
     discVirtioHotUnplug?: pulumi.Input<boolean | undefined>;
     diskType?: pulumi.Input<string | undefined>;
     /**
@@ -120,9 +136,18 @@ export interface GpuServerVolume {
      * [string] The name of the server.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Is capable of nic hot plug (no reboot required)
+     */
     nicHotPlug?: pulumi.Input<boolean | undefined>;
+    /**
+     * Is capable of nic hot unplug (no reboot required)
+     */
     nicHotUnplug?: pulumi.Input<boolean | undefined>;
     pciSlot?: pulumi.Input<number | undefined>;
+    /**
+     * Is capable of memory hot plug (no reboot required)
+     */
     ramHotPlug?: pulumi.Input<boolean | undefined>;
     /**
      * Indicates if the image requires the legacy BIOS for compatibility or specific needs.
@@ -132,6 +157,116 @@ export interface GpuServerVolume {
      * The cloud-init configuration for the volume as base64 encoded string. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' that has cloud-init compatibility in conjunction with this property.
      */
     userData?: pulumi.Input<string | undefined>;
+}
+
+export interface MongoClusterV2Connections {
+    /**
+     * [string] The datacenter to connect your instance to. **Immutable** — changing it forces a new resource.
+     */
+    datacenterId: pulumi.Input<string>;
+    /**
+     * [list of string] A list of IP addresses (with netmask, in CIDR notation) assigned to the cluster instances. The number of addresses must match the number of instances in the cluster. The range `10.208.0.0/12` is not available.
+     */
+    instanceAddresses: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * [string] The numeric LAN ID to connect your instance to. **Immutable** — changing it forces a new resource.
+     */
+    lanId: pulumi.Input<string>;
+}
+
+export interface MongoClusterV2Credentials {
+    /**
+     * [string] The name of the initial database to be created. Between 2 and 63 characters, alphanumeric and underscores only.
+     */
+    database: pulumi.Input<string>;
+    /**
+     * [string] **Sensitive.** The password for the initial MongoDB user. Between 8 and 256 characters. Not returned by the API — will be null in state after `pulumi import`.
+     */
+    password: pulumi.Input<string>;
+    /**
+     * [string] The username of the initial MongoDB user. Between 2 and 16 characters, alphanumeric and underscores only. Some usernames are reserved for platform use.
+     */
+    username: pulumi.Input<string>;
+}
+
+export interface MongoClusterV2Instances {
+    /**
+     * [int] The number of CPU cores per instance (between 1 and 62).
+     */
+    cores: pulumi.Input<number>;
+    /**
+     * [int] The total number of instances in the cluster, one primary and n-1 secondary (between 1 and 9).
+     */
+    count: pulumi.Input<number>;
+    /**
+     * [int] The amount of memory per instance in gigabytes (GB) (between 6 and 240).
+     */
+    ram: pulumi.Input<number>;
+    /**
+     * [int] The amount of storage per instance in gigabytes (GB) (between 10 and 4096).
+     */
+    storageSize: pulumi.Input<number>;
+}
+
+export interface MongoClusterV2MaintenanceWindow {
+    /**
+     * [string] The name of the week day: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday` or `Sunday`.
+     */
+    dayOfTheWeek: pulumi.Input<string>;
+    /**
+     * [string] Start of the maintenance window in UTC time (`HH:MM:SS`).
+     */
+    time: pulumi.Input<string>;
+}
+
+export interface MongoClusterV2RestoreFromSnapshot {
+    /**
+     * [string] ISO 8601 timestamp causing the system to replay snapshots up to the specified time. Optional for create-time restore; required for in-place restore during an update.
+     *
+     * > **Note:** `restoreFromSnapshot` is not returned by the API. The values are stored in state as configured but will be null after `pulumi import`.
+     */
+    recoveryTargetDatetime?: pulumi.Input<string | undefined>;
+    /**
+     * [string] UUID of the snapshot to restore from. Required when `restoreFromSnapshot` is set during cluster creation; not valid for in-place restore during an update.
+     */
+    sourceSnapshotId?: pulumi.Input<string | undefined>;
+}
+
+export interface MongoClusterV2Sharding {
+    /**
+     * [bool] Activates or deactivates sharding for this cluster.
+     */
+    enabled: pulumi.Input<boolean>;
+    /**
+     * (Computed)[int] The number of shards to create in the cluster (between 2 and 5). When sharding is enabled, the instances count signifies the number of replicas per shard.
+     */
+    shards?: pulumi.Input<number | undefined>;
+}
+
+export interface MongoClusterV2Snapshot {
+    /**
+     * [string] The Object Storage location where the snapshots will be created. For added data safety, use a different location than the cluster.
+     */
+    location: pulumi.Input<string>;
+    /**
+     * [int] Configures how many days cluster snapshots are retained before being automatically deleted. Accepted values: `3`, `4`, `5`, `6`, `7`, `15`, `30`, `60`, `90`, `120`, `180`, `360`. Reducing this value purges existing snapshots that fall outside the new retention window.
+     */
+    retentionDays: pulumi.Input<number>;
+}
+
+export interface MongoClusterV2Timeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    create?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+     */
+    delete?: pulumi.Input<string | undefined>;
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    update?: pulumi.Input<string | undefined>;
 }
 export namespace alb {
     export interface BalancerFlowlog {
@@ -664,9 +799,18 @@ export namespace compute {
          */
         bootServer?: pulumi.Input<string | undefined>;
         bus?: pulumi.Input<string | undefined>;
+        /**
+         * Is capable of CPU hot plug (no reboot required)
+         */
         cpuHotPlug?: pulumi.Input<boolean | undefined>;
         deviceNumber?: pulumi.Input<number | undefined>;
+        /**
+         * Is capable of Virt-IO drive hot plug (no reboot required)
+         */
         discVirtioHotPlug?: pulumi.Input<boolean | undefined>;
+        /**
+         * Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+         */
         discVirtioHotUnplug?: pulumi.Input<boolean | undefined>;
         diskType: pulumi.Input<string>;
         /**
@@ -687,9 +831,18 @@ export namespace compute {
          * [string] The name of the server.
          */
         name?: pulumi.Input<string | undefined>;
+        /**
+         * Is capable of nic hot plug (no reboot required)
+         */
         nicHotPlug?: pulumi.Input<boolean | undefined>;
+        /**
+         * Is capable of nic hot unplug (no reboot required)
+         */
         nicHotUnplug?: pulumi.Input<boolean | undefined>;
         pciSlot?: pulumi.Input<number | undefined>;
+        /**
+         * Is capable of memory hot plug (no reboot required)
+         */
         ramHotPlug?: pulumi.Input<boolean | undefined>;
         /**
          * Indicates if the image requires the legacy BIOS for compatibility or specific needs.
@@ -800,9 +953,18 @@ export namespace compute {
          */
         bootServer?: pulumi.Input<string | undefined>;
         bus?: pulumi.Input<string | undefined>;
+        /**
+         * Is capable of CPU hot plug (no reboot required)
+         */
         cpuHotPlug?: pulumi.Input<boolean | undefined>;
         deviceNumber?: pulumi.Input<number | undefined>;
+        /**
+         * Is capable of Virt-IO drive hot plug (no reboot required)
+         */
         discVirtioHotPlug?: pulumi.Input<boolean | undefined>;
+        /**
+         * Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+         */
         discVirtioHotUnplug?: pulumi.Input<boolean | undefined>;
         diskType?: pulumi.Input<string | undefined>;
         /**
@@ -817,9 +979,18 @@ export namespace compute {
          * [string] The name of the server.
          */
         name?: pulumi.Input<string | undefined>;
+        /**
+         * Is capable of nic hot plug (no reboot required)
+         */
         nicHotPlug?: pulumi.Input<boolean | undefined>;
+        /**
+         * Is capable of nic hot unplug (no reboot required)
+         */
         nicHotUnplug?: pulumi.Input<boolean | undefined>;
         pciSlot?: pulumi.Input<number | undefined>;
+        /**
+         * Is capable of memory hot plug (no reboot required)
+         */
         ramHotPlug?: pulumi.Input<boolean | undefined>;
         /**
          * Indicates if the image requires the legacy BIOS for compatibility or specific needs.
@@ -892,6 +1063,9 @@ export namespace compute {
         datacenterId?: pulumi.Input<string | undefined>;
         datacenterName?: pulumi.Input<string | undefined>;
         ip?: pulumi.Input<string | undefined>;
+        /**
+         * > **Note:** `pulumi preview -generate-config-out` writes one empty `ipConsumers {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+         */
         k8sClusterUuid?: pulumi.Input<string | undefined>;
         k8sNodepoolUuid?: pulumi.Input<string | undefined>;
         mac?: pulumi.Input<string | undefined>;
@@ -902,6 +1076,9 @@ export namespace compute {
 
     export interface LanIpFailover {
         ip?: pulumi.Input<string | undefined>;
+        /**
+         * > **Note:** `pulumi preview -generate-config-out` writes one empty `ipFailover {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+         */
         nicUuid?: pulumi.Input<string | undefined>;
     }
 
@@ -1034,9 +1211,18 @@ export namespace compute {
          */
         bootServer?: pulumi.Input<string | undefined>;
         bus?: pulumi.Input<string | undefined>;
+        /**
+         * Is capable of CPU hot plug (no reboot required)
+         */
         cpuHotPlug?: pulumi.Input<boolean | undefined>;
         deviceNumber?: pulumi.Input<number | undefined>;
+        /**
+         * Is capable of Virt-IO drive hot plug (no reboot required)
+         */
         discVirtioHotPlug?: pulumi.Input<boolean | undefined>;
+        /**
+         * Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+         */
         discVirtioHotUnplug?: pulumi.Input<boolean | undefined>;
         diskType: pulumi.Input<string>;
         /**
@@ -1057,9 +1243,18 @@ export namespace compute {
          * [string] The name of the server.
          */
         name?: pulumi.Input<string | undefined>;
+        /**
+         * Is capable of nic hot plug (no reboot required)
+         */
         nicHotPlug?: pulumi.Input<boolean | undefined>;
+        /**
+         * Is capable of nic hot unplug (no reboot required)
+         */
         nicHotUnplug?: pulumi.Input<boolean | undefined>;
         pciSlot?: pulumi.Input<number | undefined>;
+        /**
+         * Is capable of memory hot plug (no reboot required)
+         */
         ramHotPlug?: pulumi.Input<boolean | undefined>;
         /**
          * Indicates if the image requires the legacy BIOS for compatibility or specific needs.
@@ -1231,9 +1426,18 @@ export namespace compute {
          */
         bootServer?: pulumi.Input<string | undefined>;
         bus?: pulumi.Input<string | undefined>;
+        /**
+         * Is capable of CPU hot plug (no reboot required)
+         */
         cpuHotPlug?: pulumi.Input<boolean | undefined>;
         deviceNumber?: pulumi.Input<number | undefined>;
+        /**
+         * Is capable of Virt-IO drive hot plug (no reboot required)
+         */
         discVirtioHotPlug?: pulumi.Input<boolean | undefined>;
+        /**
+         * Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+         */
         discVirtioHotUnplug?: pulumi.Input<boolean | undefined>;
         diskType: pulumi.Input<string>;
         /**
@@ -1248,9 +1452,18 @@ export namespace compute {
          * [string] The name of the server.
          */
         name?: pulumi.Input<string | undefined>;
+        /**
+         * Is capable of nic hot plug (no reboot required)
+         */
         nicHotPlug?: pulumi.Input<boolean | undefined>;
+        /**
+         * Is capable of nic hot unplug (no reboot required)
+         */
         nicHotUnplug?: pulumi.Input<boolean | undefined>;
         pciSlot?: pulumi.Input<number | undefined>;
+        /**
+         * Is capable of memory hot plug (no reboot required)
+         */
         ramHotPlug?: pulumi.Input<boolean | undefined>;
         /**
          * Indicates if the image requires the legacy BIOS for compatibility or specific needs.
@@ -1894,6 +2107,9 @@ export namespace dbaas {
     }
 }
 
+export namespace dns {
+}
+
 export namespace k8s {
     export interface ClusterMaintenanceWindow {
         /**
@@ -2013,7 +2229,11 @@ export namespace logging {
          */
         destinations?: pulumi.Input<pulumi.Input<inputs.logging.PipelineLogDestination>[] | undefined>;
         /**
-         * [string] "Protocol to use as intake. Possible values are: http, tcp."
+         * [set] Custom labels to filter and report logs.
+         */
+        labels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
          */
         protocol: pulumi.Input<string>;
         public?: pulumi.Input<boolean | undefined>;

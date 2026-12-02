@@ -228,6 +228,9 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Nlb
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
+        /// <summary>
+        /// [string] Network Load Balancer's UUID.
+        /// </summary>
         [Output("networkloadbalancerId")]
         public Output<string> NetworkloadbalancerId { get; private set; } = null!;
 
@@ -332,6 +335,9 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Nlb
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// [string] Network Load Balancer's UUID.
+        /// </summary>
         [Input("networkloadbalancerId", required: true)]
         public Input<string> NetworkloadbalancerId { get; set; } = null!;
 
@@ -403,6 +409,9 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Nlb
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// [string] Network Load Balancer's UUID.
+        /// </summary>
         [Input("networkloadbalancerId")]
         public Input<string>? NetworkloadbalancerId { get; set; }
 

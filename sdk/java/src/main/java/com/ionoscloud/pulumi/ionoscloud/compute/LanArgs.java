@@ -50,6 +50,21 @@ public final class LanArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: &lt;span pulumi-lang-nodejs=&#34;`536`&#34; pulumi-lang-dotnet=&#34;`536`&#34; pulumi-lang-go=&#34;`536`&#34; pulumi-lang-python=&#34;`536`&#34; pulumi-lang-yaml=&#34;`536`&#34; pulumi-lang-java=&#34;`536`&#34; pulumi-lang-hcl=&#34;`536`&#34;&gt;`536`&lt;/span&gt; (not aligned to its prefix boundary), &lt;span pulumi-lang-nodejs=&#34;`602`&#34; pulumi-lang-dotnet=&#34;`602`&#34; pulumi-lang-go=&#34;`602`&#34; pulumi-lang-python=&#34;`602`&#34; pulumi-lang-yaml=&#34;`602`&#34; pulumi-lang-java=&#34;`602`&#34; pulumi-lang-hcl=&#34;`602`&#34;&gt;`602`&lt;/span&gt; (overlaps a block already in use), &lt;span pulumi-lang-nodejs=&#34;`654`&#34; pulumi-lang-dotnet=&#34;`654`&#34; pulumi-lang-go=&#34;`654`&#34; pulumi-lang-python=&#34;`654`&#34; pulumi-lang-yaml=&#34;`654`&#34; pulumi-lang-java=&#34;`654`&#34; pulumi-lang-hcl=&#34;`654`&#34;&gt;`654`&lt;/span&gt; (not a private range), &lt;span pulumi-lang-nodejs=&#34;`655`&#34; pulumi-lang-dotnet=&#34;`655`&#34; pulumi-lang-go=&#34;`655`&#34; pulumi-lang-python=&#34;`655`&#34; pulumi-lang-yaml=&#34;`655`&#34; pulumi-lang-java=&#34;`655`&#34; pulumi-lang-hcl=&#34;`655`&#34;&gt;`655`&lt;/span&gt; (larger than /23) or &lt;span pulumi-lang-nodejs=&#34;`656`&#34; pulumi-lang-dotnet=&#34;`656`&#34; pulumi-lang-go=&#34;`656`&#34; pulumi-lang-python=&#34;`656`&#34; pulumi-lang-yaml=&#34;`656`&#34; pulumi-lang-java=&#34;`656`&#34; pulumi-lang-hcl=&#34;`656`&#34;&gt;`656`&lt;/span&gt; (set on a public LAN).
+     * 
+     */
+    @Import(name="ipv4CidrBlock")
+    private @Nullable Output<String> ipv4CidrBlock;
+
+    /**
+     * @return [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: &lt;span pulumi-lang-nodejs=&#34;`536`&#34; pulumi-lang-dotnet=&#34;`536`&#34; pulumi-lang-go=&#34;`536`&#34; pulumi-lang-python=&#34;`536`&#34; pulumi-lang-yaml=&#34;`536`&#34; pulumi-lang-java=&#34;`536`&#34; pulumi-lang-hcl=&#34;`536`&#34;&gt;`536`&lt;/span&gt; (not aligned to its prefix boundary), &lt;span pulumi-lang-nodejs=&#34;`602`&#34; pulumi-lang-dotnet=&#34;`602`&#34; pulumi-lang-go=&#34;`602`&#34; pulumi-lang-python=&#34;`602`&#34; pulumi-lang-yaml=&#34;`602`&#34; pulumi-lang-java=&#34;`602`&#34; pulumi-lang-hcl=&#34;`602`&#34;&gt;`602`&lt;/span&gt; (overlaps a block already in use), &lt;span pulumi-lang-nodejs=&#34;`654`&#34; pulumi-lang-dotnet=&#34;`654`&#34; pulumi-lang-go=&#34;`654`&#34; pulumi-lang-python=&#34;`654`&#34; pulumi-lang-yaml=&#34;`654`&#34; pulumi-lang-java=&#34;`654`&#34; pulumi-lang-hcl=&#34;`654`&#34;&gt;`654`&lt;/span&gt; (not a private range), &lt;span pulumi-lang-nodejs=&#34;`655`&#34; pulumi-lang-dotnet=&#34;`655`&#34; pulumi-lang-go=&#34;`655`&#34; pulumi-lang-python=&#34;`655`&#34; pulumi-lang-yaml=&#34;`655`&#34; pulumi-lang-java=&#34;`655`&#34; pulumi-lang-hcl=&#34;`655`&#34;&gt;`655`&lt;/span&gt; (larger than /23) or &lt;span pulumi-lang-nodejs=&#34;`656`&#34; pulumi-lang-dotnet=&#34;`656`&#34; pulumi-lang-go=&#34;`656`&#34; pulumi-lang-python=&#34;`656`&#34; pulumi-lang-yaml=&#34;`656`&#34; pulumi-lang-java=&#34;`656`&#34; pulumi-lang-hcl=&#34;`656`&#34;&gt;`656`&lt;/span&gt; (set on a public LAN).
+     * 
+     */
+    public Optional<Output<String>> ipv4CidrBlock() {
+        return Optional.ofNullable(this.ipv4CidrBlock);
+    }
+
+    /**
      * Contains the LAN&#39;s /64 IPv6 CIDR block if this LAN is IPv6 enabled. &#39;AUTO&#39; will result in enabling this LAN for IPv6 and automatically assign a /64 IPv6 CIDR block to this LAN. If you specify your own IPv6 CIDR block then you must provide a unique /64 block, which is inside the IPv6 CIDR block of the virtual datacenter and unique inside all LANs from this virtual datacenter.
      * 
      */
@@ -129,6 +144,7 @@ public final class LanArgs extends com.pulumi.resources.ResourceArgs {
     private LanArgs(LanArgs $) {
         this.datacenterId = $.datacenterId;
         this.ipFailovers = $.ipFailovers;
+        this.ipv4CidrBlock = $.ipv4CidrBlock;
         this.ipv6CidrBlock = $.ipv6CidrBlock;
         this.location = $.location;
         this.name = $.name;
@@ -204,6 +220,27 @@ public final class LanArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder ipFailovers(LanIpFailoverArgs... ipFailovers) {
             return ipFailovers(List.of(ipFailovers));
+        }
+
+        /**
+         * @param ipv4CidrBlock [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: &lt;span pulumi-lang-nodejs=&#34;`536`&#34; pulumi-lang-dotnet=&#34;`536`&#34; pulumi-lang-go=&#34;`536`&#34; pulumi-lang-python=&#34;`536`&#34; pulumi-lang-yaml=&#34;`536`&#34; pulumi-lang-java=&#34;`536`&#34; pulumi-lang-hcl=&#34;`536`&#34;&gt;`536`&lt;/span&gt; (not aligned to its prefix boundary), &lt;span pulumi-lang-nodejs=&#34;`602`&#34; pulumi-lang-dotnet=&#34;`602`&#34; pulumi-lang-go=&#34;`602`&#34; pulumi-lang-python=&#34;`602`&#34; pulumi-lang-yaml=&#34;`602`&#34; pulumi-lang-java=&#34;`602`&#34; pulumi-lang-hcl=&#34;`602`&#34;&gt;`602`&lt;/span&gt; (overlaps a block already in use), &lt;span pulumi-lang-nodejs=&#34;`654`&#34; pulumi-lang-dotnet=&#34;`654`&#34; pulumi-lang-go=&#34;`654`&#34; pulumi-lang-python=&#34;`654`&#34; pulumi-lang-yaml=&#34;`654`&#34; pulumi-lang-java=&#34;`654`&#34; pulumi-lang-hcl=&#34;`654`&#34;&gt;`654`&lt;/span&gt; (not a private range), &lt;span pulumi-lang-nodejs=&#34;`655`&#34; pulumi-lang-dotnet=&#34;`655`&#34; pulumi-lang-go=&#34;`655`&#34; pulumi-lang-python=&#34;`655`&#34; pulumi-lang-yaml=&#34;`655`&#34; pulumi-lang-java=&#34;`655`&#34; pulumi-lang-hcl=&#34;`655`&#34;&gt;`655`&lt;/span&gt; (larger than /23) or &lt;span pulumi-lang-nodejs=&#34;`656`&#34; pulumi-lang-dotnet=&#34;`656`&#34; pulumi-lang-go=&#34;`656`&#34; pulumi-lang-python=&#34;`656`&#34; pulumi-lang-yaml=&#34;`656`&#34; pulumi-lang-java=&#34;`656`&#34; pulumi-lang-hcl=&#34;`656`&#34;&gt;`656`&lt;/span&gt; (set on a public LAN).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipv4CidrBlock(@Nullable Output<String> ipv4CidrBlock) {
+            $.ipv4CidrBlock = ipv4CidrBlock;
+            return this;
+        }
+
+        /**
+         * @param ipv4CidrBlock [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: &lt;span pulumi-lang-nodejs=&#34;`536`&#34; pulumi-lang-dotnet=&#34;`536`&#34; pulumi-lang-go=&#34;`536`&#34; pulumi-lang-python=&#34;`536`&#34; pulumi-lang-yaml=&#34;`536`&#34; pulumi-lang-java=&#34;`536`&#34; pulumi-lang-hcl=&#34;`536`&#34;&gt;`536`&lt;/span&gt; (not aligned to its prefix boundary), &lt;span pulumi-lang-nodejs=&#34;`602`&#34; pulumi-lang-dotnet=&#34;`602`&#34; pulumi-lang-go=&#34;`602`&#34; pulumi-lang-python=&#34;`602`&#34; pulumi-lang-yaml=&#34;`602`&#34; pulumi-lang-java=&#34;`602`&#34; pulumi-lang-hcl=&#34;`602`&#34;&gt;`602`&lt;/span&gt; (overlaps a block already in use), &lt;span pulumi-lang-nodejs=&#34;`654`&#34; pulumi-lang-dotnet=&#34;`654`&#34; pulumi-lang-go=&#34;`654`&#34; pulumi-lang-python=&#34;`654`&#34; pulumi-lang-yaml=&#34;`654`&#34; pulumi-lang-java=&#34;`654`&#34; pulumi-lang-hcl=&#34;`654`&#34;&gt;`654`&lt;/span&gt; (not a private range), &lt;span pulumi-lang-nodejs=&#34;`655`&#34; pulumi-lang-dotnet=&#34;`655`&#34; pulumi-lang-go=&#34;`655`&#34; pulumi-lang-python=&#34;`655`&#34; pulumi-lang-yaml=&#34;`655`&#34; pulumi-lang-java=&#34;`655`&#34; pulumi-lang-hcl=&#34;`655`&#34;&gt;`655`&lt;/span&gt; (larger than /23) or &lt;span pulumi-lang-nodejs=&#34;`656`&#34; pulumi-lang-dotnet=&#34;`656`&#34; pulumi-lang-go=&#34;`656`&#34; pulumi-lang-python=&#34;`656`&#34; pulumi-lang-yaml=&#34;`656`&#34; pulumi-lang-java=&#34;`656`&#34; pulumi-lang-hcl=&#34;`656`&#34;&gt;`656`&lt;/span&gt; (set on a public LAN).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ipv4CidrBlock(String ipv4CidrBlock) {
+            return ipv4CidrBlock(Output.of(ipv4CidrBlock));
         }
 
         /**

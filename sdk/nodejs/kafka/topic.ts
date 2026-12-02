@@ -29,7 +29,7 @@ import * as utilities from "../utilities";
  * const exampleCluster = new ionoscloud.kafka.Cluster("example", {
  *     name: "example-kafka-cluster",
  *     location: example.location,
- *     version: "3.9.0",
+ *     version: "4.0.0",
  *     size: "S",
  *     connections: {
  *         datacenterId: example.id,

@@ -10,6 +10,11 @@ export type DnsReverseRecord = import("./dnsReverseRecord").DnsReverseRecord;
 export const DnsReverseRecord: typeof import("./dnsReverseRecord").DnsReverseRecord = null as any;
 utilities.lazyLoad(exports, ["DnsReverseRecord"], () => require("./dnsReverseRecord"));
 
+export { DnsZoneDnssecArgs, DnsZoneDnssecState } from "./dnsZoneDnssec";
+export type DnsZoneDnssec = import("./dnsZoneDnssec").DnsZoneDnssec;
+export const DnsZoneDnssec: typeof import("./dnsZoneDnssec").DnsZoneDnssec = null as any;
+utilities.lazyLoad(exports, ["DnsZoneDnssec"], () => require("./dnsZoneDnssec"));
+
 export { GetContractsResult } from "./getContracts";
 export const getContracts: typeof import("./getContracts").getContracts = null as any;
 export const getContractsOutput: typeof import("./getContracts").getContractsOutput = null as any;
@@ -24,6 +29,11 @@ export { GetDnsReverseRecordsArgs, GetDnsReverseRecordsResult, GetDnsReverseReco
 export const getDnsReverseRecords: typeof import("./getDnsReverseRecords").getDnsReverseRecords = null as any;
 export const getDnsReverseRecordsOutput: typeof import("./getDnsReverseRecords").getDnsReverseRecordsOutput = null as any;
 utilities.lazyLoad(exports, ["getDnsReverseRecords","getDnsReverseRecordsOutput"], () => require("./getDnsReverseRecords"));
+
+export { GetDnsZoneDnssecArgs, GetDnsZoneDnssecResult, GetDnsZoneDnssecOutputArgs } from "./getDnsZoneDnssec";
+export const getDnsZoneDnssec: typeof import("./getDnsZoneDnssec").getDnsZoneDnssec = null as any;
+export const getDnsZoneDnssecOutput: typeof import("./getDnsZoneDnssec").getDnsZoneDnssecOutput = null as any;
+utilities.lazyLoad(exports, ["getDnsZoneDnssec","getDnsZoneDnssecOutput"], () => require("./getDnsZoneDnssec"));
 
 export { GetGpuArgs, GetGpuResult, GetGpuOutputArgs } from "./getGpu";
 export const getGpu: typeof import("./getGpu").getGpu = null as any;
@@ -50,10 +60,45 @@ export const getKafkaUsers: typeof import("./getKafkaUsers").getKafkaUsers = nul
 export const getKafkaUsersOutput: typeof import("./getKafkaUsers").getKafkaUsersOutput = null as any;
 utilities.lazyLoad(exports, ["getKafkaUsers","getKafkaUsersOutput"], () => require("./getKafkaUsers"));
 
+export { GetMongoClusterV2Args, GetMongoClusterV2Result, GetMongoClusterV2OutputArgs } from "./getMongoClusterV2";
+export const getMongoClusterV2: typeof import("./getMongoClusterV2").getMongoClusterV2 = null as any;
+export const getMongoClusterV2Output: typeof import("./getMongoClusterV2").getMongoClusterV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoClusterV2","getMongoClusterV2Output"], () => require("./getMongoClusterV2"));
+
+export { GetMongoClustersV2Args, GetMongoClustersV2Result, GetMongoClustersV2OutputArgs } from "./getMongoClustersV2";
+export const getMongoClustersV2: typeof import("./getMongoClustersV2").getMongoClustersV2 = null as any;
+export const getMongoClustersV2Output: typeof import("./getMongoClustersV2").getMongoClustersV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoClustersV2","getMongoClustersV2Output"], () => require("./getMongoClustersV2"));
+
+export { GetMongoSnapshotLocationsV2Args, GetMongoSnapshotLocationsV2Result, GetMongoSnapshotLocationsV2OutputArgs } from "./getMongoSnapshotLocationsV2";
+export const getMongoSnapshotLocationsV2: typeof import("./getMongoSnapshotLocationsV2").getMongoSnapshotLocationsV2 = null as any;
+export const getMongoSnapshotLocationsV2Output: typeof import("./getMongoSnapshotLocationsV2").getMongoSnapshotLocationsV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoSnapshotLocationsV2","getMongoSnapshotLocationsV2Output"], () => require("./getMongoSnapshotLocationsV2"));
+
+export { GetMongoSnapshotsV2Args, GetMongoSnapshotsV2Result, GetMongoSnapshotsV2OutputArgs } from "./getMongoSnapshotsV2";
+export const getMongoSnapshotsV2: typeof import("./getMongoSnapshotsV2").getMongoSnapshotsV2 = null as any;
+export const getMongoSnapshotsV2Output: typeof import("./getMongoSnapshotsV2").getMongoSnapshotsV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoSnapshotsV2","getMongoSnapshotsV2Output"], () => require("./getMongoSnapshotsV2"));
+
+export { GetMongoTemplatesV2Args, GetMongoTemplatesV2Result, GetMongoTemplatesV2OutputArgs } from "./getMongoTemplatesV2";
+export const getMongoTemplatesV2: typeof import("./getMongoTemplatesV2").getMongoTemplatesV2 = null as any;
+export const getMongoTemplatesV2Output: typeof import("./getMongoTemplatesV2").getMongoTemplatesV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoTemplatesV2","getMongoTemplatesV2Output"], () => require("./getMongoTemplatesV2"));
+
+export { GetMongoVersionsV2Args, GetMongoVersionsV2Result, GetMongoVersionsV2OutputArgs } from "./getMongoVersionsV2";
+export const getMongoVersionsV2: typeof import("./getMongoVersionsV2").getMongoVersionsV2 = null as any;
+export const getMongoVersionsV2Output: typeof import("./getMongoVersionsV2").getMongoVersionsV2Output = null as any;
+utilities.lazyLoad(exports, ["getMongoVersionsV2","getMongoVersionsV2Output"], () => require("./getMongoVersionsV2"));
+
 export { GpuServerArgs, GpuServerState } from "./gpuServer";
 export type GpuServer = import("./gpuServer").GpuServer;
 export const GpuServer: typeof import("./gpuServer").GpuServer = null as any;
 utilities.lazyLoad(exports, ["GpuServer"], () => require("./gpuServer"));
+
+export { MongoClusterV2Args, MongoClusterV2State } from "./mongoClusterV2";
+export type MongoClusterV2 = import("./mongoClusterV2").MongoClusterV2;
+export const MongoClusterV2: typeof import("./mongoClusterV2").MongoClusterV2 = null as any;
+utilities.lazyLoad(exports, ["MongoClusterV2"], () => require("./mongoClusterV2"));
 
 export * from "./provider";
 import { Provider } from "./provider";
@@ -110,15 +155,21 @@ const _module = {
         switch (type) {
             case "ionoscloud:index/dnsReverseRecord:DnsReverseRecord":
                 return new DnsReverseRecord(name, <any>undefined, { urn })
+            case "ionoscloud:index/dnsZoneDnssec:DnsZoneDnssec":
+                return new DnsZoneDnssec(name, <any>undefined, { urn })
             case "ionoscloud:index/gpuServer:GpuServer":
                 return new GpuServer(name, <any>undefined, { urn })
+            case "ionoscloud:index/mongoClusterV2:MongoClusterV2":
+                return new MongoClusterV2(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
 pulumi.runtime.registerResourceModule("ionoscloud", "index/dnsReverseRecord", _module)
+pulumi.runtime.registerResourceModule("ionoscloud", "index/dnsZoneDnssec", _module)
 pulumi.runtime.registerResourceModule("ionoscloud", "index/gpuServer", _module)
+pulumi.runtime.registerResourceModule("ionoscloud", "index/mongoClusterV2", _module)
 pulumi.runtime.registerResourcePackage("ionoscloud", {
     version: utilities.getVersion(),
     constructProvider: (name: string, type: string, urn: string): pulumi.ProviderResource => {

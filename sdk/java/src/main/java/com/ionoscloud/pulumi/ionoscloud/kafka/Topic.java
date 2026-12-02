@@ -68,7 +68,7 @@ import javax.annotation.Nullable;
  *         var exampleCluster = new Cluster("exampleCluster", ClusterArgs.builder()
  *             .name("example-kafka-cluster")
  *             .location(example.location())
- *             .version("3.9.0")
+ *             .version("4.0.0")
  *             .size("S")
  *             .connections(ClusterConnectionsArgs.builder()
  *                 .datacenterId(example.id())

@@ -134,6 +134,8 @@ import javax.annotation.Nullable;
  * $ pulumi import ionoscloud:compute/iPFailover:IPFailover myipfailover datacenter_uuid/lan_uuid/ip_address
  * ```
  * 
+ * The IP address may be an IPv4 or an IPv6 address, e.g. `datacenter_uuid/1/2001:db8::10`.
+ * 
  */
 @ResourceType(type="ionoscloud:compute/iPFailover:IPFailover")
 public class IPFailover extends com.pulumi.resources.CustomResource {

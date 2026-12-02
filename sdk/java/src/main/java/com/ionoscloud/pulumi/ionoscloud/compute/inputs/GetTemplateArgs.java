@@ -112,6 +112,21 @@ public final class GetTemplateArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.storageSize);
     }
 
+    /**
+     * The storage type of the template.
+     * 
+     */
+    @Import(name="storageType")
+    private @Nullable Output<String> storageType;
+
+    /**
+     * @return The storage type of the template.
+     * 
+     */
+    public Optional<Output<String>> storageType() {
+        return Optional.ofNullable(this.storageType);
+    }
+
     private GetTemplateArgs() {}
 
     private GetTemplateArgs(GetTemplateArgs $) {
@@ -121,6 +136,7 @@ public final class GetTemplateArgs extends com.pulumi.resources.InvokeArgs {
         this.name = $.name;
         this.ram = $.ram;
         this.storageSize = $.storageSize;
+        this.storageType = $.storageType;
     }
 
     public static Builder builder() {
@@ -279,6 +295,27 @@ public final class GetTemplateArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder storageSize(Double storageSize) {
             return storageSize(Output.of(storageSize));
+        }
+
+        /**
+         * @param storageType The storage type of the template.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storageType(@Nullable Output<String> storageType) {
+            $.storageType = storageType;
+            return this;
+        }
+
+        /**
+         * @param storageType The storage type of the template.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder storageType(String storageType) {
+            return storageType(Output.of(storageType));
         }
 
         public GetTemplateArgs build() {

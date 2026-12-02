@@ -274,6 +274,10 @@
                     }
                 }
             },
+            "ionoscloud_dns_zone_dnssec": {
+                "current": "ionoscloud:index/dnsZoneDnssec:DnsZoneDnssec",
+                "majorVersion": 1
+            },
             "ionoscloud_firewall": {
                 "current": "ionoscloud:compute/firewall:Firewall",
                 "majorVersion": 1
@@ -485,6 +489,9 @@
                             "fields": {
                                 "destinations": {
                                     "maxItemsOne": false
+                                },
+                                "labels": {
+                                    "maxItemsOne": false
                                 }
                             }
                         }
@@ -535,6 +542,19 @@
                     },
                     "maintenance_window": {
                         "maxItemsOne": true
+                    }
+                }
+            },
+            "ionoscloud_mongo_cluster_v2": {
+                "current": "ionoscloud:index/mongoClusterV2:MongoClusterV2",
+                "majorVersion": 1,
+                "fields": {
+                    "connections": {
+                        "fields": {
+                            "instance_addresses": {
+                                "maxItemsOne": false
+                            }
+                        }
                     }
                 }
             },
@@ -1349,6 +1369,10 @@
                     }
                 }
             },
+            "ionoscloud_dns_zone_dnssec": {
+                "current": "ionoscloud:index/getDnsZoneDnssec:getDnsZoneDnssec",
+                "majorVersion": 1
+            },
             "ionoscloud_firewall": {
                 "current": "ionoscloud:compute/getFirewall:getFirewall",
                 "majorVersion": 1
@@ -1770,6 +1794,9 @@
                             "fields": {
                                 "destinations": {
                                     "maxItemsOne": false
+                                },
+                                "labels": {
+                                    "maxItemsOne": false
                                 }
                             }
                         }
@@ -1879,9 +1906,69 @@
                     }
                 }
             },
+            "ionoscloud_mongo_cluster_v2": {
+                "current": "ionoscloud:index/getMongoClusterV2:getMongoClusterV2",
+                "majorVersion": 1,
+                "fields": {
+                    "connections": {
+                        "fields": {
+                            "instance_addresses": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "ionoscloud_mongo_clusters_v2": {
+                "current": "ionoscloud:index/getMongoClustersV2:getMongoClustersV2",
+                "majorVersion": 1,
+                "fields": {
+                    "items": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "connections": {
+                                    "fields": {
+                                        "instance_addresses": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "ionoscloud_mongo_snapshot_locations_v2": {
+                "current": "ionoscloud:index/getMongoSnapshotLocationsV2:getMongoSnapshotLocationsV2",
+                "majorVersion": 1,
+                "fields": {
+                    "items": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "ionoscloud_mongo_snapshots_v2": {
+                "current": "ionoscloud:index/getMongoSnapshotsV2:getMongoSnapshotsV2",
+                "majorVersion": 1,
+                "fields": {
+                    "items": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "ionoscloud_mongo_template": {
                 "current": "ionoscloud:dbaas/getMongoTemplate:getMongoTemplate",
                 "majorVersion": 1
+            },
+            "ionoscloud_mongo_templates_v2": {
+                "current": "ionoscloud:index/getMongoTemplatesV2:getMongoTemplatesV2",
+                "majorVersion": 1,
+                "fields": {
+                    "items": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "ionoscloud_mongo_user": {
                 "current": "ionoscloud:dbaas/getMongoUser:getMongoUser",
@@ -1889,6 +1976,22 @@
                 "fields": {
                     "roles": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "ionoscloud_mongo_versions_v2": {
+                "current": "ionoscloud:index/getMongoVersionsV2:getMongoVersionsV2",
+                "majorVersion": 1,
+                "fields": {
+                    "items": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "can_upgrade_to": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
                     }
                 }
             },
@@ -2494,8 +2597,10 @@
     },
     "default-resource-schema-fixups": {
         "resources": {
+            "ionoscloud_dns_zone_dnssec": {},
             "ionoscloud_inmemorydb_cluster_v2": {},
             "ionoscloud_mariadb_cluster_v2": {},
+            "ionoscloud_mongo_cluster_v2": {},
             "ionoscloud_monitoring_pipeline": {},
             "ionoscloud_object_storage_accesskey": {},
             "ionoscloud_pg_cluster_v2": {},
@@ -2560,7 +2665,9 @@
             "ionoscloud:dns/record:Record": 0,
             "ionoscloud:dns/zone:Zone": 0,
             "ionoscloud:index/dnsReverseRecord:DnsReverseRecord": 0,
+            "ionoscloud:index/dnsZoneDnssec:DnsZoneDnssec": 1,
             "ionoscloud:index/gpuServer:GpuServer": 0,
+            "ionoscloud:index/mongoClusterV2:MongoClusterV2": 1,
             "ionoscloud:k8s/cluster:Cluster": 0,
             "ionoscloud:k8s/nodePool:NodePool": 0,
             "ionoscloud:kafka/cluster:Cluster": 0,
@@ -2665,11 +2772,18 @@
             "ionoscloud:index/getContracts:getContracts": 1,
             "ionoscloud:index/getDnsReverseRecord:getDnsReverseRecord": 0,
             "ionoscloud:index/getDnsReverseRecords:getDnsReverseRecords": 0,
+            "ionoscloud:index/getDnsZoneDnssec:getDnsZoneDnssec": 1,
             "ionoscloud:index/getGpu:getGpu": 0,
             "ionoscloud:index/getGpuServer:getGpuServer": 0,
             "ionoscloud:index/getGpus:getGpus": 0,
             "ionoscloud:index/getKafkaUserCredentials:getKafkaUserCredentials": 1,
             "ionoscloud:index/getKafkaUsers:getKafkaUsers": 1,
+            "ionoscloud:index/getMongoClusterV2:getMongoClusterV2": 1,
+            "ionoscloud:index/getMongoClustersV2:getMongoClustersV2": 1,
+            "ionoscloud:index/getMongoSnapshotLocationsV2:getMongoSnapshotLocationsV2": 1,
+            "ionoscloud:index/getMongoSnapshotsV2:getMongoSnapshotsV2": 1,
+            "ionoscloud:index/getMongoTemplatesV2:getMongoTemplatesV2": 1,
+            "ionoscloud:index/getMongoVersionsV2:getMongoVersionsV2": 1,
             "ionoscloud:k8s/getCluster:getCluster": 0,
             "ionoscloud:k8s/getClusters:getClusters": 0,
             "ionoscloud:k8s/getNodePool:getNodePool": 0,
@@ -2697,9 +2811,12 @@
         },
         "listResources": {
             "ionoscloud:compute/datacenter:Datacenter": 1,
+            "ionoscloud:compute/iPBlock:IPBlock": 1,
             "ionoscloud:dbaas/inMemoryDBClusterV2:InMemoryDBClusterV2": 1,
             "ionoscloud:dbaas/mariaDBClusterV2:MariaDBClusterV2": 1,
             "ionoscloud:dbaas/pSQLClusterV2:PSQLClusterV2": 1,
+            "ionoscloud:dns/zone:Zone": 1,
+            "ionoscloud:index/mongoClusterV2:MongoClusterV2": 1,
             "ionoscloud:objectstorage/bucket:Bucket": 1,
             "ionoscloud:objectstoragemanagement/accesskey:Accesskey": 1
         }

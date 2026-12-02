@@ -44,7 +44,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Kafka
     ///     {
     ///         Name = "example-kafka-cluster",
     ///         Location = example.Location,
-    ///         Version = "3.9.0",
+    ///         Version = "4.0.0",
     ///         Size = "S",
     ///         Connections = new Ionoscloud.Kafka.Inputs.ClusterConnectionsArgs
     ///         {

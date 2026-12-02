@@ -17,6 +17,9 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute.Outputs
         public readonly string? DatacenterId;
         public readonly string? DatacenterName;
         public readonly string? Ip;
+        /// <summary>
+        /// &gt; **Note:** `pulumi preview -generate-config-out` writes one empty `IpConsumers {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+        /// </summary>
         public readonly string? K8sClusterUuid;
         public readonly string? K8sNodepoolUuid;
         public readonly string? Mac;

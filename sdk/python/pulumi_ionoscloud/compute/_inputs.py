@@ -677,9 +677,18 @@ class CubeServerVolumeArgsDict(TypedDict):
     """
     bus: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     cpu_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of CPU hot plug (no reboot required)
+    """
     device_number: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     disc_virtio_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of Virt-IO drive hot plug (no reboot required)
+    """
     disc_virtio_hot_unplug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+    """
     expose_serial: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
@@ -697,9 +706,18 @@ class CubeServerVolumeArgsDict(TypedDict):
     [string] The name of the server.
     """
     nic_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of nic hot plug (no reboot required)
+    """
     nic_hot_unplug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of nic hot unplug (no reboot required)
+    """
     pci_slot: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     ram_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of memory hot plug (no reboot required)
+    """
     require_legacy_bios: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the image requires the legacy BIOS for compatibility or specific needs.
@@ -740,10 +758,16 @@ class CubeServerVolumeArgs:
         :param pulumi.Input[_builtins.str] availability_zone: [string] The availability zone in which the server should exist. This property is immutable.
         :param pulumi.Input[_builtins.str] backup_unit_id: The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
         :param pulumi.Input[_builtins.str] boot_server: The UUID of the attached server.
+        :param pulumi.Input[_builtins.bool] cpu_hot_plug: Is capable of CPU hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] disc_virtio_hot_plug: Is capable of Virt-IO drive hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] disc_virtio_hot_unplug: Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
         :param pulumi.Input[_builtins.bool] expose_serial: If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
         :param pulumi.Input[_builtins.str] image_password: [string] Required if `ssh_key_path` is not provided.
         :param pulumi.Input[_builtins.str] licence_type: [string] Sets the OS type of the server.
         :param pulumi.Input[_builtins.str] name: [string] The name of the server.
+        :param pulumi.Input[_builtins.bool] nic_hot_plug: Is capable of nic hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] nic_hot_unplug: Is capable of nic hot unplug (no reboot required)
+        :param pulumi.Input[_builtins.bool] ram_hot_plug: Is capable of memory hot plug (no reboot required)
         :param pulumi.Input[_builtins.bool] require_legacy_bios: Indicates if the image requires the legacy BIOS for compatibility or specific needs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_key_paths: [list] List of paths to files containing a public SSH key that will be injected into IONOS CLOUD provided Linux images. Required for IONOS CLOUD Linux images. Required if `image_password` is not provided.
         :param pulumi.Input[_builtins.str] user_data: The cloud-init configuration for the volume as base64 encoded string. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' that has cloud-init compatibility in conjunction with this property.
@@ -851,6 +875,9 @@ class CubeServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="cpuHotPlug")
     def cpu_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of CPU hot plug (no reboot required)
+        """
         return pulumi.get(self, "cpu_hot_plug")
 
     @cpu_hot_plug.setter
@@ -869,6 +896,9 @@ class CubeServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="discVirtioHotPlug")
     def disc_virtio_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of Virt-IO drive hot plug (no reboot required)
+        """
         return pulumi.get(self, "disc_virtio_hot_plug")
 
     @disc_virtio_hot_plug.setter
@@ -878,6 +908,9 @@ class CubeServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="discVirtioHotUnplug")
     def disc_virtio_hot_unplug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+        """
         return pulumi.get(self, "disc_virtio_hot_unplug")
 
     @disc_virtio_hot_unplug.setter
@@ -936,6 +969,9 @@ class CubeServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="nicHotPlug")
     def nic_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of nic hot plug (no reboot required)
+        """
         return pulumi.get(self, "nic_hot_plug")
 
     @nic_hot_plug.setter
@@ -945,6 +981,9 @@ class CubeServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="nicHotUnplug")
     def nic_hot_unplug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of nic hot unplug (no reboot required)
+        """
         return pulumi.get(self, "nic_hot_unplug")
 
     @nic_hot_unplug.setter
@@ -963,6 +1002,9 @@ class CubeServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="ramHotPlug")
     def ram_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of memory hot plug (no reboot required)
+        """
         return pulumi.get(self, "ram_hot_plug")
 
     @ram_hot_plug.setter
@@ -1541,9 +1583,18 @@ class GPUServerVolumeArgsDict(TypedDict):
     """
     bus: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     cpu_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of CPU hot plug (no reboot required)
+    """
     device_number: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     disc_virtio_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of Virt-IO drive hot plug (no reboot required)
+    """
     disc_virtio_hot_unplug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+    """
     disk_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     expose_serial: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -1558,9 +1609,18 @@ class GPUServerVolumeArgsDict(TypedDict):
     [string] The name of the server.
     """
     nic_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of nic hot plug (no reboot required)
+    """
     nic_hot_unplug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of nic hot unplug (no reboot required)
+    """
     pci_slot: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     ram_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of memory hot plug (no reboot required)
+    """
     require_legacy_bios: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the image requires the legacy BIOS for compatibility or specific needs.
@@ -1595,9 +1655,15 @@ class GPUServerVolumeArgs:
         :param pulumi.Input[_builtins.str] availability_zone: [string] The availability zone in which the server should exist. This property is immutable.
         :param pulumi.Input[_builtins.str] backup_unit_id: The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
         :param pulumi.Input[_builtins.str] boot_server: The UUID of the attached server.
+        :param pulumi.Input[_builtins.bool] cpu_hot_plug: Is capable of CPU hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] disc_virtio_hot_plug: Is capable of Virt-IO drive hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] disc_virtio_hot_unplug: Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
         :param pulumi.Input[_builtins.bool] expose_serial: If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
         :param pulumi.Input[_builtins.str] licence_type: [string] Sets the OS type of the server.
         :param pulumi.Input[_builtins.str] name: [string] The name of the server.
+        :param pulumi.Input[_builtins.bool] nic_hot_plug: Is capable of nic hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] nic_hot_unplug: Is capable of nic hot unplug (no reboot required)
+        :param pulumi.Input[_builtins.bool] ram_hot_plug: Is capable of memory hot plug (no reboot required)
         :param pulumi.Input[_builtins.bool] require_legacy_bios: Indicates if the image requires the legacy BIOS for compatibility or specific needs.
         :param pulumi.Input[_builtins.str] user_data: The cloud-init configuration for the volume as base64 encoded string. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' that has cloud-init compatibility in conjunction with this property.
         """
@@ -1686,6 +1752,9 @@ class GPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="cpuHotPlug")
     def cpu_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of CPU hot plug (no reboot required)
+        """
         return pulumi.get(self, "cpu_hot_plug")
 
     @cpu_hot_plug.setter
@@ -1704,6 +1773,9 @@ class GPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="discVirtioHotPlug")
     def disc_virtio_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of Virt-IO drive hot plug (no reboot required)
+        """
         return pulumi.get(self, "disc_virtio_hot_plug")
 
     @disc_virtio_hot_plug.setter
@@ -1713,6 +1785,9 @@ class GPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="discVirtioHotUnplug")
     def disc_virtio_hot_unplug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+        """
         return pulumi.get(self, "disc_virtio_hot_unplug")
 
     @disc_virtio_hot_unplug.setter
@@ -1767,6 +1842,9 @@ class GPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="nicHotPlug")
     def nic_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of nic hot plug (no reboot required)
+        """
         return pulumi.get(self, "nic_hot_plug")
 
     @nic_hot_plug.setter
@@ -1776,6 +1854,9 @@ class GPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="nicHotUnplug")
     def nic_hot_unplug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of nic hot unplug (no reboot required)
+        """
         return pulumi.get(self, "nic_hot_unplug")
 
     @nic_hot_unplug.setter
@@ -1794,6 +1875,9 @@ class GPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="ramHotPlug")
     def ram_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of memory hot plug (no reboot required)
+        """
         return pulumi.get(self, "ram_hot_plug")
 
     @ram_hot_plug.setter
@@ -1915,6 +1999,9 @@ class IPBlockIpConsumerArgsDict(TypedDict):
     datacenter_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     k8s_cluster_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    > **Note:** `pulumi preview -generate-config-out` writes one empty `ip_consumers {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+    """
     k8s_nodepool_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     mac: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     nic_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -1933,6 +2020,9 @@ class IPBlockIpConsumerArgs:
                  nic_id: pulumi.Input[Optional[_builtins.str]] = None,
                  server_id: pulumi.Input[Optional[_builtins.str]] = None,
                  server_name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] k8s_cluster_uuid: > **Note:** `pulumi preview -generate-config-out` writes one empty `ip_consumers {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+        """
         if datacenter_id is not None:
             pulumi.set(__self__, "datacenter_id", datacenter_id)
         if datacenter_name is not None:
@@ -1982,6 +2072,9 @@ class IPBlockIpConsumerArgs:
     @_builtins.property
     @pulumi.getter(name="k8sClusterUuid")
     def k8s_cluster_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        > **Note:** `pulumi preview -generate-config-out` writes one empty `ip_consumers {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+        """
         return pulumi.get(self, "k8s_cluster_uuid")
 
     @k8s_cluster_uuid.setter
@@ -2037,12 +2130,18 @@ class IPBlockIpConsumerArgs:
 class LanIpFailoverArgsDict(TypedDict):
     ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     nic_uuid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    > **Note:** `pulumi preview -generate-config-out` writes one empty `ip_failover {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+    """
 
 @pulumi.input_type
 class LanIpFailoverArgs:
     def __init__(__self__, *,
                  ip: pulumi.Input[Optional[_builtins.str]] = None,
                  nic_uuid: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] nic_uuid: > **Note:** `pulumi preview -generate-config-out` writes one empty `ip_failover {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+        """
         if ip is not None:
             pulumi.set(__self__, "ip", ip)
         if nic_uuid is not None:
@@ -2060,6 +2159,9 @@ class LanIpFailoverArgs:
     @_builtins.property
     @pulumi.getter(name="nicUuid")
     def nic_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        > **Note:** `pulumi preview -generate-config-out` writes one empty `ip_failover {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+        """
         return pulumi.get(self, "nic_uuid")
 
     @nic_uuid.setter
@@ -2749,9 +2851,18 @@ class ServerVolumeArgsDict(TypedDict):
     """
     bus: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     cpu_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of CPU hot plug (no reboot required)
+    """
     device_number: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     disc_virtio_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of Virt-IO drive hot plug (no reboot required)
+    """
     disc_virtio_hot_unplug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+    """
     expose_serial: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
@@ -2769,9 +2880,18 @@ class ServerVolumeArgsDict(TypedDict):
     [string] The name of the server.
     """
     nic_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of nic hot plug (no reboot required)
+    """
     nic_hot_unplug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of nic hot unplug (no reboot required)
+    """
     pci_slot: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     ram_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of memory hot plug (no reboot required)
+    """
     require_legacy_bios: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the image requires the legacy BIOS for compatibility or specific needs.
@@ -2822,10 +2942,16 @@ class ServerVolumeArgs:
         :param pulumi.Input[_builtins.str] availability_zone: [string] The availability zone in which the server should exist. E.g: `AUTO`, `ZONE_1`, `ZONE_2`. This property is immutable.
         :param pulumi.Input[_builtins.str] backup_unit_id: The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
         :param pulumi.Input[_builtins.str] boot_server: The UUID of the attached server.
+        :param pulumi.Input[_builtins.bool] cpu_hot_plug: Is capable of CPU hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] disc_virtio_hot_plug: Is capable of Virt-IO drive hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] disc_virtio_hot_unplug: Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
         :param pulumi.Input[_builtins.bool] expose_serial: If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
         :param pulumi.Input[_builtins.str] image_password: [string] Required if `ssh_key_path` is not provided.
         :param pulumi.Input[_builtins.str] licence_type: [string] Sets the OS type of the server.
         :param pulumi.Input[_builtins.str] name: [string] The name of the server.
+        :param pulumi.Input[_builtins.bool] nic_hot_plug: Is capable of nic hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] nic_hot_unplug: Is capable of nic hot unplug (no reboot required)
+        :param pulumi.Input[_builtins.bool] ram_hot_plug: Is capable of memory hot plug (no reboot required)
         :param pulumi.Input[_builtins.bool] require_legacy_bios: Indicates if the image requires the legacy BIOS for compatibility or specific needs.
         :param pulumi.Input[_builtins.int] size: The size of the volume in GB.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ssh_key_paths: [list] List of absolute paths to files containing a public SSH key that will be injected into IONOS CLOUD provided Linux images.  Also accepts ssh keys directly. Required for IONOS CLOUD Linux images. Required if `image_password` is not provided. Does not support `~` expansion to homedir in the given path. This property is immutable.
@@ -2942,6 +3068,9 @@ class ServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="cpuHotPlug")
     def cpu_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of CPU hot plug (no reboot required)
+        """
         return pulumi.get(self, "cpu_hot_plug")
 
     @cpu_hot_plug.setter
@@ -2960,6 +3089,9 @@ class ServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="discVirtioHotPlug")
     def disc_virtio_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of Virt-IO drive hot plug (no reboot required)
+        """
         return pulumi.get(self, "disc_virtio_hot_plug")
 
     @disc_virtio_hot_plug.setter
@@ -2969,6 +3101,9 @@ class ServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="discVirtioHotUnplug")
     def disc_virtio_hot_unplug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+        """
         return pulumi.get(self, "disc_virtio_hot_unplug")
 
     @disc_virtio_hot_unplug.setter
@@ -3027,6 +3162,9 @@ class ServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="nicHotPlug")
     def nic_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of nic hot plug (no reboot required)
+        """
         return pulumi.get(self, "nic_hot_plug")
 
     @nic_hot_plug.setter
@@ -3036,6 +3174,9 @@ class ServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="nicHotUnplug")
     def nic_hot_unplug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of nic hot unplug (no reboot required)
+        """
         return pulumi.get(self, "nic_hot_unplug")
 
     @nic_hot_unplug.setter
@@ -3054,6 +3195,9 @@ class ServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="ramHotPlug")
     def ram_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of memory hot plug (no reboot required)
+        """
         return pulumi.get(self, "ram_hot_plug")
 
     @ram_hot_plug.setter
@@ -3902,9 +4046,18 @@ class VCPUServerVolumeArgsDict(TypedDict):
     """
     bus: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     cpu_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of CPU hot plug (no reboot required)
+    """
     device_number: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     disc_virtio_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of Virt-IO drive hot plug (no reboot required)
+    """
     disc_virtio_hot_unplug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+    """
     expose_serial: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
@@ -3918,9 +4071,18 @@ class VCPUServerVolumeArgsDict(TypedDict):
     [string] The name of the server.
     """
     nic_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of nic hot plug (no reboot required)
+    """
     nic_hot_unplug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of nic hot unplug (no reboot required)
+    """
     pci_slot: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     ram_hot_plug: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Is capable of memory hot plug (no reboot required)
+    """
     require_legacy_bios: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates if the image requires the legacy BIOS for compatibility or specific needs.
@@ -3960,9 +4122,15 @@ class VCPUServerVolumeArgs:
         :param pulumi.Input[_builtins.str] availability_zone: [string] The availability zone in which the server should exist. E.g: `AUTO`, `ZONE_1`, `ZONE_2`. This property is immutable.
         :param pulumi.Input[_builtins.str] backup_unit_id: The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
         :param pulumi.Input[_builtins.str] boot_server: The UUID of the attached server.
+        :param pulumi.Input[_builtins.bool] cpu_hot_plug: Is capable of CPU hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] disc_virtio_hot_plug: Is capable of Virt-IO drive hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] disc_virtio_hot_unplug: Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
         :param pulumi.Input[_builtins.bool] expose_serial: If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
         :param pulumi.Input[_builtins.str] licence_type: [string] Sets the OS type of the server.
         :param pulumi.Input[_builtins.str] name: [string] The name of the server.
+        :param pulumi.Input[_builtins.bool] nic_hot_plug: Is capable of nic hot plug (no reboot required)
+        :param pulumi.Input[_builtins.bool] nic_hot_unplug: Is capable of nic hot unplug (no reboot required)
+        :param pulumi.Input[_builtins.bool] ram_hot_plug: Is capable of memory hot plug (no reboot required)
         :param pulumi.Input[_builtins.bool] require_legacy_bios: Indicates if the image requires the legacy BIOS for compatibility or specific needs.
         :param pulumi.Input[_builtins.int] size: The size of the volume in GB.
         :param pulumi.Input[_builtins.str] user_data: The cloud-init configuration for the volume as base64 encoded string. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' that has cloud-init compatibility in conjunction with this property.
@@ -4062,6 +4230,9 @@ class VCPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="cpuHotPlug")
     def cpu_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of CPU hot plug (no reboot required)
+        """
         return pulumi.get(self, "cpu_hot_plug")
 
     @cpu_hot_plug.setter
@@ -4080,6 +4251,9 @@ class VCPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="discVirtioHotPlug")
     def disc_virtio_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of Virt-IO drive hot plug (no reboot required)
+        """
         return pulumi.get(self, "disc_virtio_hot_plug")
 
     @disc_virtio_hot_plug.setter
@@ -4089,6 +4263,9 @@ class VCPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="discVirtioHotUnplug")
     def disc_virtio_hot_unplug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+        """
         return pulumi.get(self, "disc_virtio_hot_unplug")
 
     @disc_virtio_hot_unplug.setter
@@ -4134,6 +4311,9 @@ class VCPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="nicHotPlug")
     def nic_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of nic hot plug (no reboot required)
+        """
         return pulumi.get(self, "nic_hot_plug")
 
     @nic_hot_plug.setter
@@ -4143,6 +4323,9 @@ class VCPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="nicHotUnplug")
     def nic_hot_unplug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of nic hot unplug (no reboot required)
+        """
         return pulumi.get(self, "nic_hot_unplug")
 
     @nic_hot_unplug.setter
@@ -4161,6 +4344,9 @@ class VCPUServerVolumeArgs:
     @_builtins.property
     @pulumi.getter(name="ramHotPlug")
     def ram_hot_plug(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Is capable of memory hot plug (no reboot required)
+        """
         return pulumi.get(self, "ram_hot_plug")
 
     @ram_hot_plug.setter

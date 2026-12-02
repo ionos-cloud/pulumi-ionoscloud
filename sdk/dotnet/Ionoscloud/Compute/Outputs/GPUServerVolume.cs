@@ -27,9 +27,18 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute.Outputs
         /// </summary>
         public readonly string? BootServer;
         public readonly string? Bus;
+        /// <summary>
+        /// Is capable of CPU hot plug (no reboot required)
+        /// </summary>
         public readonly bool? CpuHotPlug;
         public readonly int? DeviceNumber;
+        /// <summary>
+        /// Is capable of Virt-IO drive hot plug (no reboot required)
+        /// </summary>
         public readonly bool? DiscVirtioHotPlug;
+        /// <summary>
+        /// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+        /// </summary>
         public readonly bool? DiscVirtioHotUnplug;
         public readonly string? DiskType;
         /// <summary>
@@ -44,9 +53,18 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute.Outputs
         /// [string] The name of the server.
         /// </summary>
         public readonly string? Name;
+        /// <summary>
+        /// Is capable of nic hot plug (no reboot required)
+        /// </summary>
         public readonly bool? NicHotPlug;
+        /// <summary>
+        /// Is capable of nic hot unplug (no reboot required)
+        /// </summary>
         public readonly bool? NicHotUnplug;
         public readonly int? PciSlot;
+        /// <summary>
+        /// Is capable of memory hot plug (no reboot required)
+        /// </summary>
         public readonly bool? RamHotPlug;
         /// <summary>
         /// Indicates if the image requires the legacy BIOS for compatibility or specific needs.

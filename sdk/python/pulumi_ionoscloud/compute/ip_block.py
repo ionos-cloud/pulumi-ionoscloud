@@ -209,8 +209,18 @@ class IPBlock(pulumi.CustomResource):
         Resource Ipblock can be imported using the `resource id`, e.g.
 
         ```sh
-        terraform import ionoscloud_ipblock.myipblock ipblock uuid
+        $ pulumi import ionoscloud:compute/iPBlock:IPBlock myipblock ipblock_uuid
         ```
+
+        ### Identity Schema
+
+        #### Required
+
+        * `id` (String) The UUID of the IP Block.
+
+        #### Optional
+
+        * `location` (String) The regional location of the IP Block (e.g. `de/fra`). Only needed when the Cloud API endpoint is overridden per location.
 
 
         :param str resource_name: The name of the resource.
@@ -246,8 +256,18 @@ class IPBlock(pulumi.CustomResource):
         Resource Ipblock can be imported using the `resource id`, e.g.
 
         ```sh
-        terraform import ionoscloud_ipblock.myipblock ipblock uuid
+        $ pulumi import ionoscloud:compute/iPBlock:IPBlock myipblock ipblock_uuid
         ```
+
+        ### Identity Schema
+
+        #### Required
+
+        * `id` (String) The UUID of the IP Block.
+
+        #### Optional
+
+        * `location` (String) The regional location of the IP Block (e.g. `de/fra`). Only needed when the Cloud API endpoint is overridden per location.
 
 
         :param str resource_name: The name of the resource.

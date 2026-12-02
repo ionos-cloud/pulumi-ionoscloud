@@ -182,6 +182,9 @@ export class ForwardingRule extends pulumi.CustomResource {
      * [string] A name of that Network Load Balancer forwarding rule.
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * [string] Network Load Balancer's UUID.
+     */
     declare public readonly networkloadbalancerId: pulumi.Output<string>;
     /**
      * [string] Protocol of the balancing.
@@ -286,6 +289,9 @@ export interface ForwardingRuleState {
      * [string] A name of that Network Load Balancer forwarding rule.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * [string] Network Load Balancer's UUID.
+     */
     networkloadbalancerId?: pulumi.Input<string | undefined>;
     /**
      * [string] Protocol of the balancing.
@@ -329,6 +335,9 @@ export interface ForwardingRuleArgs {
      * [string] A name of that Network Load Balancer forwarding rule.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * [string] Network Load Balancer's UUID.
+     */
     networkloadbalancerId: pulumi.Input<string>;
     /**
      * [string] Protocol of the balancing.

@@ -13,7 +13,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
     public static class GetTemplate
     {
         /// <summary>
-        /// The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+        /// The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
         /// If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
         /// When this happens, please refine your search string so that it is specific enough to return only one result.
         /// 
@@ -82,6 +82,24 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         ///     var example = Ionoscloud.Compute.GetTemplate.Invoke(new()
         ///     {
         ///         StorageSize = 80.0,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ### By Storage Type
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Ionoscloud = Ionoscloud.Pulumi.Ionoscloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Ionoscloud.Compute.GetTemplate.Invoke(new()
+        ///     {
+        ///         Name = "H200-M",
+        ///         StorageType = "PERFORMANCE",
         ///     });
         /// 
         /// });
@@ -91,7 +109,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTemplateResult>("ionoscloud:compute/getTemplate:getTemplate", args ?? new GetTemplateArgs(), options.WithDefaults());
 
         /// <summary>
-        /// The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+        /// The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
         /// If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
         /// When this happens, please refine your search string so that it is specific enough to return only one result.
         /// 
@@ -160,6 +178,24 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         ///     var example = Ionoscloud.Compute.GetTemplate.Invoke(new()
         ///     {
         ///         StorageSize = 80.0,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ### By Storage Type
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Ionoscloud = Ionoscloud.Pulumi.Ionoscloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Ionoscloud.Compute.GetTemplate.Invoke(new()
+        ///     {
+        ///         Name = "H200-M",
+        ///         StorageType = "PERFORMANCE",
         ///     });
         /// 
         /// });
@@ -169,7 +205,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
             => global::Pulumi.Deployment.Instance.Invoke<GetTemplateResult>("ionoscloud:compute/getTemplate:getTemplate", args ?? new GetTemplateInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+        /// The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
         /// If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
         /// When this happens, please refine your search string so that it is specific enough to return only one result.
         /// 
@@ -238,6 +274,24 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         ///     var example = Ionoscloud.Compute.GetTemplate.Invoke(new()
         ///     {
         ///         StorageSize = 80.0,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ### By Storage Type
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Ionoscloud = Ionoscloud.Pulumi.Ionoscloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Ionoscloud.Compute.GetTemplate.Invoke(new()
+        ///     {
+        ///         Name = "H200-M",
+        ///         StorageType = "PERFORMANCE",
         ///     });
         /// 
         /// });
@@ -294,6 +348,12 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         [Input("storageSize")]
         public double? StorageSize { get; set; }
 
+        /// <summary>
+        /// The storage type of the template.
+        /// </summary>
+        [Input("storageType")]
+        public string? StorageType { get; set; }
+
         public GetTemplateArgs()
         {
         }
@@ -346,6 +406,12 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         [Input("storageSize")]
         public Input<double>? StorageSize { get; set; }
 
+        /// <summary>
+        /// The storage type of the template.
+        /// </summary>
+        [Input("storageType")]
+        public Input<string>? StorageType { get; set; }
+
         public GetTemplateInvokeArgs()
         {
         }
@@ -384,6 +450,10 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         /// The storage size in GB
         /// </summary>
         public readonly double StorageSize;
+        /// <summary>
+        /// The storage type of the template
+        /// </summary>
+        public readonly string StorageType;
 
         [OutputConstructor]
         private GetTemplateResult(
@@ -399,7 +469,9 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
 
             double ram,
 
-            double storageSize)
+            double storageSize,
+
+            string storageType)
         {
             Category = category;
             Cores = cores;
@@ -408,6 +480,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
             Name = name;
             Ram = ram;
             StorageSize = storageSize;
+            StorageType = storageType;
         }
     }
 }

@@ -36,9 +36,17 @@ public final class IPBlockIpConsumerArgs extends com.pulumi.resources.ResourceAr
         return Optional.ofNullable(this.ip);
     }
 
+    /**
+     * &gt; **Note:** `pulumi preview -generate-config-out` writes one empty &lt;span pulumi-lang-nodejs=&#34;`ipConsumers &#34; pulumi-lang-dotnet=&#34;`IpConsumers &#34; pulumi-lang-go=&#34;`ipConsumers &#34; pulumi-lang-python=&#34;`ip_consumers &#34; pulumi-lang-yaml=&#34;`ipConsumers &#34; pulumi-lang-java=&#34;`ipConsumers &#34; pulumi-lang-hcl=&#34;`ip_consumers &#34;&gt;`ipConsumers &lt;/span&gt;{}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+     * 
+     */
     @Import(name="k8sClusterUuid")
     private @Nullable Output<String> k8sClusterUuid;
 
+    /**
+     * @return &gt; **Note:** `pulumi preview -generate-config-out` writes one empty &lt;span pulumi-lang-nodejs=&#34;`ipConsumers &#34; pulumi-lang-dotnet=&#34;`IpConsumers &#34; pulumi-lang-go=&#34;`ipConsumers &#34; pulumi-lang-python=&#34;`ip_consumers &#34; pulumi-lang-yaml=&#34;`ipConsumers &#34; pulumi-lang-java=&#34;`ipConsumers &#34; pulumi-lang-hcl=&#34;`ip_consumers &#34;&gt;`ipConsumers &lt;/span&gt;{}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+     * 
+     */
     public Optional<Output<String>> k8sClusterUuid() {
         return Optional.ofNullable(this.k8sClusterUuid);
     }
@@ -137,11 +145,23 @@ public final class IPBlockIpConsumerArgs extends com.pulumi.resources.ResourceAr
             return ip(Output.of(ip));
         }
 
+        /**
+         * @param k8sClusterUuid &gt; **Note:** `pulumi preview -generate-config-out` writes one empty &lt;span pulumi-lang-nodejs=&#34;`ipConsumers &#34; pulumi-lang-dotnet=&#34;`IpConsumers &#34; pulumi-lang-go=&#34;`ipConsumers &#34; pulumi-lang-python=&#34;`ip_consumers &#34; pulumi-lang-yaml=&#34;`ipConsumers &#34; pulumi-lang-java=&#34;`ipConsumers &#34; pulumi-lang-hcl=&#34;`ip_consumers &#34;&gt;`ipConsumers &lt;/span&gt;{}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+         * 
+         * @return builder
+         * 
+         */
         public Builder k8sClusterUuid(@Nullable Output<String> k8sClusterUuid) {
             $.k8sClusterUuid = k8sClusterUuid;
             return this;
         }
 
+        /**
+         * @param k8sClusterUuid &gt; **Note:** `pulumi preview -generate-config-out` writes one empty &lt;span pulumi-lang-nodejs=&#34;`ipConsumers &#34; pulumi-lang-dotnet=&#34;`IpConsumers &#34; pulumi-lang-go=&#34;`ipConsumers &#34; pulumi-lang-python=&#34;`ip_consumers &#34; pulumi-lang-yaml=&#34;`ipConsumers &#34; pulumi-lang-java=&#34;`ipConsumers &#34; pulumi-lang-hcl=&#34;`ip_consumers &#34;&gt;`ipConsumers &lt;/span&gt;{}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+         * 
+         * @return builder
+         * 
+         */
         public Builder k8sClusterUuid(String k8sClusterUuid) {
             return k8sClusterUuid(Output.of(k8sClusterUuid));
         }

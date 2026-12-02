@@ -187,8 +187,14 @@ class Zone(pulumi.CustomResource):
         The resource can be imported using the `zone_id`, for example:
 
         ```sh
-        terraform import ionoscloud_dns_zone.examplezone_id
+        $ pulumi import ionoscloud:dns/zone:Zone example zone_id
         ```
+
+        ### Identity Schema
+
+        #### Required
+
+        * `id` (String) The UUID of the DNS Zone.
 
 
         :param str resource_name: The name of the resource.
@@ -234,8 +240,14 @@ class Zone(pulumi.CustomResource):
         The resource can be imported using the `zone_id`, for example:
 
         ```sh
-        terraform import ionoscloud_dns_zone.examplezone_id
+        $ pulumi import ionoscloud:dns/zone:Zone example zone_id
         ```
+
+        ### Identity Schema
+
+        #### Required
+
+        * `id` (String) The UUID of the DNS Zone.
 
 
         :param str resource_name: The name of the resource.

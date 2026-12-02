@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+ * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
  * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
  * When this happens, please refine your search string so that it is specific enough to return only one result.
  *
@@ -52,6 +52,17 @@ import * as utilities from "../utilities";
  *     storageSize: 80,
  * });
  * ```
+ *
+ * ### By Storage Type
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as ionoscloud from "@ionos-cloud/sdk-pulumi";
+ *
+ * const example = ionoscloud.compute.getTemplate({
+ *     name: "H200-M",
+ *     storageType: "PERFORMANCE",
+ * });
+ * ```
  */
 export function getTemplate(args?: GetTemplateArgs, opts?: pulumi.InvokeOptions): Promise<GetTemplateResult> {
     args = args || {};
@@ -63,6 +74,7 @@ export function getTemplate(args?: GetTemplateArgs, opts?: pulumi.InvokeOptions)
         "name": args.name,
         "ram": args.ram,
         "storageSize": args.storageSize,
+        "storageType": args.storageType,
     }, opts);
 }
 
@@ -96,6 +108,10 @@ export interface GetTemplateArgs {
      * The storage size in GB.
      */
     storageSize?: number;
+    /**
+     * The storage type of the template.
+     */
+    storageType?: string;
 }
 
 /**
@@ -130,9 +146,13 @@ export interface GetTemplateResult {
      * The storage size in GB
      */
     readonly storageSize: number;
+    /**
+     * The storage type of the template
+     */
+    readonly storageType: string;
 }
 /**
- * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+ * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
  * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
  * When this happens, please refine your search string so that it is specific enough to return only one result.
  *
@@ -177,6 +197,17 @@ export interface GetTemplateResult {
  *     storageSize: 80,
  * });
  * ```
+ *
+ * ### By Storage Type
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as ionoscloud from "@ionos-cloud/sdk-pulumi";
+ *
+ * const example = ionoscloud.compute.getTemplate({
+ *     name: "H200-M",
+ *     storageType: "PERFORMANCE",
+ * });
+ * ```
  */
 export function getTemplateOutput(args?: GetTemplateOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTemplateResult> {
     args = args || {};
@@ -188,6 +219,7 @@ export function getTemplateOutput(args?: GetTemplateOutputArgs, opts?: pulumi.In
         "name": args.name,
         "ram": args.ram,
         "storageSize": args.storageSize,
+        "storageType": args.storageType,
     }, opts);
 }
 
@@ -221,4 +253,8 @@ export interface GetTemplateOutputArgs {
      * The storage size in GB.
      */
     storageSize?: pulumi.Input<number | undefined>;
+    /**
+     * The storage type of the template.
+     */
+    storageType?: pulumi.Input<string | undefined>;
 }

@@ -25,8 +25,20 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Logging.Inputs
             set => _destinations = value;
         }
 
+        [Input("labels")]
+        private InputList<string>? _labels;
+
         /// <summary>
-        /// [string] "Protocol to use as intake. Possible values are: http, tcp."
+        /// [set] Custom labels to filter and report logs.
+        /// </summary>
+        public InputList<string> Labels
+        {
+            get => _labels ?? (_labels = new InputList<string>());
+            set => _labels = value;
+        }
+
+        /// <summary>
+        /// [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
         /// </summary>
         [Input("protocol", required: true)]
         public Input<string> Protocol { get; set; } = null!;

@@ -173,6 +173,12 @@ import (
 // ```sh
 // terraform import ionoscloud_volume.myvolume datacenter uuid/server uuid/volume uuid
 // ```
+//
+// A volume that is not attached to any server is imported without the server part, and `serverId` stays unset:
+//
+// ```sh
+// terraform import ionoscloud_volume.myvolume datacenter uuid/volume uuid
+// ```
 type Volume struct {
 	pulumi.CustomResourceState
 
@@ -184,15 +190,15 @@ type Volume struct {
 	BootServer pulumi.StringOutput `pulumi:"bootServer"`
 	// [Boolean] The bus type of the volume: VIRTIO or IDE.
 	Bus pulumi.StringOutput `pulumi:"bus"`
-	// [string] Is capable of CPU hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
 	CpuHotPlug pulumi.BoolOutput `pulumi:"cpuHotPlug"`
 	// [string] The ID of a Virtual Data Center.
 	DatacenterId pulumi.StringOutput `pulumi:"datacenterId"`
 	// The Logical Unit Number of the storage volume. Null for volumes not mounted to any VM.
 	DeviceNumber pulumi.IntOutput `pulumi:"deviceNumber"`
-	// [string] Is capable of Virt-IO drive hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
 	DiscVirtioHotPlug pulumi.BoolOutput `pulumi:"discVirtioHotPlug"`
-	// [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	// (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 	DiscVirtioHotUnplug pulumi.BoolOutput `pulumi:"discVirtioHotUnplug"`
 	// [string] The volume type. Possible values: `HDD`, `SSD`, `SSD Standard`, `SSD Premium`, `DAS`, `ISO`, `ESSENTIAL`, `BALANCED`, `PERFORMANCE`. This property is immutable.
 	DiskType pulumi.StringOutput `pulumi:"diskType"`
@@ -211,13 +217,13 @@ type Volume struct {
 	Location pulumi.StringPtrOutput `pulumi:"location"`
 	// [string] The name of the volume.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// [string] Is capable of nic hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of nic hot plug (no reboot required)
 	NicHotPlug pulumi.BoolOutput `pulumi:"nicHotPlug"`
-	// [string] Is capable of nic hot unplug (no reboot required)
+	// (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
 	NicHotUnplug pulumi.BoolOutput `pulumi:"nicHotUnplug"`
 	// The PCI slot number of the storage volume. Null for volumes not mounted to any VM.
 	PciSlot pulumi.IntOutput `pulumi:"pciSlot"`
-	// [string] Is capable of memory hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of memory hot plug (no reboot required)
 	RamHotPlug pulumi.BoolOutput `pulumi:"ramHotPlug"`
 	// (Computed)[boolean] Indicates if the image requires the legacy BIOS for compatibility or specific needs. During creation, if an image is used, the value will be inherited from the image, regardless of the value set in the plan. Later on, the value can be updated.
 	//
@@ -226,8 +232,8 @@ type Volume struct {
 	// > sshKeyPath and sshKeys fields are immutable.
 	// If you want to create a **CUBE** server, the type of the inline volume must be set to **DAS**. In this case, you can not set the `size` argument since it is taken from the `templateUuid` you set in the server.
 	RequireLegacyBios pulumi.BoolOutput `pulumi:"requireLegacyBios"`
-	// [string] The ID of a server.
-	ServerId pulumi.StringOutput `pulumi:"serverId"`
+	// [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
+	ServerId pulumi.StringPtrOutput `pulumi:"serverId"`
 	// [integer] The size of the volume in GB.
 	Size pulumi.IntOutput `pulumi:"size"`
 	// [list] List of absolute paths to files containing a public SSH key that will be injected into IONOS CLOUD provided Linux images. Also accepts ssh keys directly. Required for IONOS CLOUD Linux images. Required if `imagePassword` is not provided. This property is immutable.
@@ -252,9 +258,6 @@ func NewVolume(ctx *pulumi.Context,
 	}
 	if args.DiskType == nil {
 		return nil, errors.New("invalid value for required argument 'DiskType'")
-	}
-	if args.ServerId == nil {
-		return nil, errors.New("invalid value for required argument 'ServerId'")
 	}
 	if args.Size == nil {
 		return nil, errors.New("invalid value for required argument 'Size'")
@@ -297,15 +300,15 @@ type volumeState struct {
 	BootServer *string `pulumi:"bootServer"`
 	// [Boolean] The bus type of the volume: VIRTIO or IDE.
 	Bus *string `pulumi:"bus"`
-	// [string] Is capable of CPU hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
 	CpuHotPlug *bool `pulumi:"cpuHotPlug"`
 	// [string] The ID of a Virtual Data Center.
 	DatacenterId *string `pulumi:"datacenterId"`
 	// The Logical Unit Number of the storage volume. Null for volumes not mounted to any VM.
 	DeviceNumber *int `pulumi:"deviceNumber"`
-	// [string] Is capable of Virt-IO drive hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
 	DiscVirtioHotPlug *bool `pulumi:"discVirtioHotPlug"`
-	// [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	// (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 	DiscVirtioHotUnplug *bool `pulumi:"discVirtioHotUnplug"`
 	// [string] The volume type. Possible values: `HDD`, `SSD`, `SSD Standard`, `SSD Premium`, `DAS`, `ISO`, `ESSENTIAL`, `BALANCED`, `PERFORMANCE`. This property is immutable.
 	DiskType *string `pulumi:"diskType"`
@@ -324,13 +327,13 @@ type volumeState struct {
 	Location *string `pulumi:"location"`
 	// [string] The name of the volume.
 	Name *string `pulumi:"name"`
-	// [string] Is capable of nic hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of nic hot plug (no reboot required)
 	NicHotPlug *bool `pulumi:"nicHotPlug"`
-	// [string] Is capable of nic hot unplug (no reboot required)
+	// (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
 	NicHotUnplug *bool `pulumi:"nicHotUnplug"`
 	// The PCI slot number of the storage volume. Null for volumes not mounted to any VM.
 	PciSlot *int `pulumi:"pciSlot"`
-	// [string] Is capable of memory hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of memory hot plug (no reboot required)
 	RamHotPlug *bool `pulumi:"ramHotPlug"`
 	// (Computed)[boolean] Indicates if the image requires the legacy BIOS for compatibility or specific needs. During creation, if an image is used, the value will be inherited from the image, regardless of the value set in the plan. Later on, the value can be updated.
 	//
@@ -339,7 +342,7 @@ type volumeState struct {
 	// > sshKeyPath and sshKeys fields are immutable.
 	// If you want to create a **CUBE** server, the type of the inline volume must be set to **DAS**. In this case, you can not set the `size` argument since it is taken from the `templateUuid` you set in the server.
 	RequireLegacyBios *bool `pulumi:"requireLegacyBios"`
-	// [string] The ID of a server.
+	// [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
 	ServerId *string `pulumi:"serverId"`
 	// [integer] The size of the volume in GB.
 	Size *int `pulumi:"size"`
@@ -362,15 +365,15 @@ type VolumeState struct {
 	BootServer pulumi.StringPtrInput
 	// [Boolean] The bus type of the volume: VIRTIO or IDE.
 	Bus pulumi.StringPtrInput
-	// [string] Is capable of CPU hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
 	CpuHotPlug pulumi.BoolPtrInput
 	// [string] The ID of a Virtual Data Center.
 	DatacenterId pulumi.StringPtrInput
 	// The Logical Unit Number of the storage volume. Null for volumes not mounted to any VM.
 	DeviceNumber pulumi.IntPtrInput
-	// [string] Is capable of Virt-IO drive hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
 	DiscVirtioHotPlug pulumi.BoolPtrInput
-	// [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	// (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 	DiscVirtioHotUnplug pulumi.BoolPtrInput
 	// [string] The volume type. Possible values: `HDD`, `SSD`, `SSD Standard`, `SSD Premium`, `DAS`, `ISO`, `ESSENTIAL`, `BALANCED`, `PERFORMANCE`. This property is immutable.
 	DiskType pulumi.StringPtrInput
@@ -389,13 +392,13 @@ type VolumeState struct {
 	Location pulumi.StringPtrInput
 	// [string] The name of the volume.
 	Name pulumi.StringPtrInput
-	// [string] Is capable of nic hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of nic hot plug (no reboot required)
 	NicHotPlug pulumi.BoolPtrInput
-	// [string] Is capable of nic hot unplug (no reboot required)
+	// (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
 	NicHotUnplug pulumi.BoolPtrInput
 	// The PCI slot number of the storage volume. Null for volumes not mounted to any VM.
 	PciSlot pulumi.IntPtrInput
-	// [string] Is capable of memory hot plug (no reboot required)
+	// (Computed)[boolean] Is capable of memory hot plug (no reboot required)
 	RamHotPlug pulumi.BoolPtrInput
 	// (Computed)[boolean] Indicates if the image requires the legacy BIOS for compatibility or specific needs. During creation, if an image is used, the value will be inherited from the image, regardless of the value set in the plan. Later on, the value can be updated.
 	//
@@ -404,7 +407,7 @@ type VolumeState struct {
 	// > sshKeyPath and sshKeys fields are immutable.
 	// If you want to create a **CUBE** server, the type of the inline volume must be set to **DAS**. In this case, you can not set the `size` argument since it is taken from the `templateUuid` you set in the server.
 	RequireLegacyBios pulumi.BoolPtrInput
-	// [string] The ID of a server.
+	// [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
 	ServerId pulumi.StringPtrInput
 	// [integer] The size of the volume in GB.
 	Size pulumi.IntPtrInput
@@ -429,8 +432,14 @@ type volumeArgs struct {
 	BackupUnitId *string `pulumi:"backupUnitId"`
 	// [Boolean] The bus type of the volume: VIRTIO or IDE.
 	Bus *string `pulumi:"bus"`
+	// (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug *bool `pulumi:"cpuHotPlug"`
 	// [string] The ID of a Virtual Data Center.
 	DatacenterId string `pulumi:"datacenterId"`
+	// (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug *bool `pulumi:"discVirtioHotPlug"`
+	// (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	DiscVirtioHotUnplug *bool `pulumi:"discVirtioHotUnplug"`
 	// [string] The volume type. Possible values: `HDD`, `SSD`, `SSD Standard`, `SSD Premium`, `DAS`, `ISO`, `ESSENTIAL`, `BALANCED`, `PERFORMANCE`. This property is immutable.
 	DiskType string `pulumi:"diskType"`
 	// (Computed) [boolean] Defaults to `false` if not previously set by the image used to create the volume. If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
@@ -445,6 +454,12 @@ type volumeArgs struct {
 	Location *string `pulumi:"location"`
 	// [string] The name of the volume.
 	Name *string `pulumi:"name"`
+	// (Computed)[boolean] Is capable of nic hot plug (no reboot required)
+	NicHotPlug *bool `pulumi:"nicHotPlug"`
+	// (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug *bool `pulumi:"nicHotUnplug"`
+	// (Computed)[boolean] Is capable of memory hot plug (no reboot required)
+	RamHotPlug *bool `pulumi:"ramHotPlug"`
 	// (Computed)[boolean] Indicates if the image requires the legacy BIOS for compatibility or specific needs. During creation, if an image is used, the value will be inherited from the image, regardless of the value set in the plan. Later on, the value can be updated.
 	//
 	// > **⚠ WARNING**
@@ -452,8 +467,8 @@ type volumeArgs struct {
 	// > sshKeyPath and sshKeys fields are immutable.
 	// If you want to create a **CUBE** server, the type of the inline volume must be set to **DAS**. In this case, you can not set the `size` argument since it is taken from the `templateUuid` you set in the server.
 	RequireLegacyBios *bool `pulumi:"requireLegacyBios"`
-	// [string] The ID of a server.
-	ServerId string `pulumi:"serverId"`
+	// [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
+	ServerId *string `pulumi:"serverId"`
 	// [integer] The size of the volume in GB.
 	Size int `pulumi:"size"`
 	// [list] List of absolute paths to files containing a public SSH key that will be injected into IONOS CLOUD provided Linux images. Also accepts ssh keys directly. Required for IONOS CLOUD Linux images. Required if `imagePassword` is not provided. This property is immutable.
@@ -472,8 +487,14 @@ type VolumeArgs struct {
 	BackupUnitId pulumi.StringPtrInput
 	// [Boolean] The bus type of the volume: VIRTIO or IDE.
 	Bus pulumi.StringPtrInput
+	// (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug pulumi.BoolPtrInput
 	// [string] The ID of a Virtual Data Center.
 	DatacenterId pulumi.StringInput
+	// (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug pulumi.BoolPtrInput
+	// (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+	DiscVirtioHotUnplug pulumi.BoolPtrInput
 	// [string] The volume type. Possible values: `HDD`, `SSD`, `SSD Standard`, `SSD Premium`, `DAS`, `ISO`, `ESSENTIAL`, `BALANCED`, `PERFORMANCE`. This property is immutable.
 	DiskType pulumi.StringInput
 	// (Computed) [boolean] Defaults to `false` if not previously set by the image used to create the volume. If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
@@ -488,6 +509,12 @@ type VolumeArgs struct {
 	Location pulumi.StringPtrInput
 	// [string] The name of the volume.
 	Name pulumi.StringPtrInput
+	// (Computed)[boolean] Is capable of nic hot plug (no reboot required)
+	NicHotPlug pulumi.BoolPtrInput
+	// (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug pulumi.BoolPtrInput
+	// (Computed)[boolean] Is capable of memory hot plug (no reboot required)
+	RamHotPlug pulumi.BoolPtrInput
 	// (Computed)[boolean] Indicates if the image requires the legacy BIOS for compatibility or specific needs. During creation, if an image is used, the value will be inherited from the image, regardless of the value set in the plan. Later on, the value can be updated.
 	//
 	// > **⚠ WARNING**
@@ -495,8 +522,8 @@ type VolumeArgs struct {
 	// > sshKeyPath and sshKeys fields are immutable.
 	// If you want to create a **CUBE** server, the type of the inline volume must be set to **DAS**. In this case, you can not set the `size` argument since it is taken from the `templateUuid` you set in the server.
 	RequireLegacyBios pulumi.BoolPtrInput
-	// [string] The ID of a server.
-	ServerId pulumi.StringInput
+	// [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
+	ServerId pulumi.StringPtrInput
 	// [integer] The size of the volume in GB.
 	Size pulumi.IntInput
 	// [list] List of absolute paths to files containing a public SSH key that will be injected into IONOS CLOUD provided Linux images. Also accepts ssh keys directly. Required for IONOS CLOUD Linux images. Required if `imagePassword` is not provided. This property is immutable.
@@ -614,7 +641,7 @@ func (o VolumeOutput) Bus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Volume) pulumi.StringOutput { return v.Bus }).(pulumi.StringOutput)
 }
 
-// [string] Is capable of CPU hot plug (no reboot required)
+// (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
 func (o VolumeOutput) CpuHotPlug() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Volume) pulumi.BoolOutput { return v.CpuHotPlug }).(pulumi.BoolOutput)
 }
@@ -629,12 +656,12 @@ func (o VolumeOutput) DeviceNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v *Volume) pulumi.IntOutput { return v.DeviceNumber }).(pulumi.IntOutput)
 }
 
-// [string] Is capable of Virt-IO drive hot plug (no reboot required)
+// (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
 func (o VolumeOutput) DiscVirtioHotPlug() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Volume) pulumi.BoolOutput { return v.DiscVirtioHotPlug }).(pulumi.BoolOutput)
 }
 
-// [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+// (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o VolumeOutput) DiscVirtioHotUnplug() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Volume) pulumi.BoolOutput { return v.DiscVirtioHotUnplug }).(pulumi.BoolOutput)
 }
@@ -683,12 +710,12 @@ func (o VolumeOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Volume) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// [string] Is capable of nic hot plug (no reboot required)
+// (Computed)[boolean] Is capable of nic hot plug (no reboot required)
 func (o VolumeOutput) NicHotPlug() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Volume) pulumi.BoolOutput { return v.NicHotPlug }).(pulumi.BoolOutput)
 }
 
-// [string] Is capable of nic hot unplug (no reboot required)
+// (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
 func (o VolumeOutput) NicHotUnplug() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Volume) pulumi.BoolOutput { return v.NicHotUnplug }).(pulumi.BoolOutput)
 }
@@ -698,7 +725,7 @@ func (o VolumeOutput) PciSlot() pulumi.IntOutput {
 	return o.ApplyT(func(v *Volume) pulumi.IntOutput { return v.PciSlot }).(pulumi.IntOutput)
 }
 
-// [string] Is capable of memory hot plug (no reboot required)
+// (Computed)[boolean] Is capable of memory hot plug (no reboot required)
 func (o VolumeOutput) RamHotPlug() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Volume) pulumi.BoolOutput { return v.RamHotPlug }).(pulumi.BoolOutput)
 }
@@ -713,9 +740,9 @@ func (o VolumeOutput) RequireLegacyBios() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Volume) pulumi.BoolOutput { return v.RequireLegacyBios }).(pulumi.BoolOutput)
 }
 
-// [string] The ID of a server.
-func (o VolumeOutput) ServerId() pulumi.StringOutput {
-	return o.ApplyT(func(v *Volume) pulumi.StringOutput { return v.ServerId }).(pulumi.StringOutput)
+// [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
+func (o VolumeOutput) ServerId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Volume) pulumi.StringPtrOutput { return v.ServerId }).(pulumi.StringPtrOutput)
 }
 
 // [integer] The size of the volume in GB.

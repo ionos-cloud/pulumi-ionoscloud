@@ -151,6 +151,12 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
     /// ```sh
     /// terraform import ionoscloud_volume.myvolume datacenter uuid/server uuid/volume uuid
     /// ```
+    /// 
+    /// A volume that is not attached to any server is imported without the server part, and `ServerId` stays unset:
+    /// 
+    /// ```sh
+    /// terraform import ionoscloud_volume.myvolume datacenter uuid/volume uuid
+    /// ```
     /// </summary>
     [IonoscloudResourceType("ionoscloud:compute/volume:Volume")]
     public partial class Volume : global::Pulumi.CustomResource
@@ -180,7 +186,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Output<string> Bus { get; private set; } = null!;
 
         /// <summary>
-        /// [string] Is capable of CPU hot plug (no reboot required)
+        /// (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
         /// </summary>
         [Output("cpuHotPlug")]
         public Output<bool> CpuHotPlug { get; private set; } = null!;
@@ -198,13 +204,13 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Output<int> DeviceNumber { get; private set; } = null!;
 
         /// <summary>
-        /// [string] Is capable of Virt-IO drive hot plug (no reboot required)
+        /// (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
         /// </summary>
         [Output("discVirtioHotPlug")]
         public Output<bool> DiscVirtioHotPlug { get; private set; } = null!;
 
         /// <summary>
-        /// [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+        /// (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
         /// </summary>
         [Output("discVirtioHotUnplug")]
         public Output<bool> DiscVirtioHotUnplug { get; private set; } = null!;
@@ -261,13 +267,13 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// [string] Is capable of nic hot plug (no reboot required)
+        /// (Computed)[boolean] Is capable of nic hot plug (no reboot required)
         /// </summary>
         [Output("nicHotPlug")]
         public Output<bool> NicHotPlug { get; private set; } = null!;
 
         /// <summary>
-        /// [string] Is capable of nic hot unplug (no reboot required)
+        /// (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
         /// </summary>
         [Output("nicHotUnplug")]
         public Output<bool> NicHotUnplug { get; private set; } = null!;
@@ -279,7 +285,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Output<int> PciSlot { get; private set; } = null!;
 
         /// <summary>
-        /// [string] Is capable of memory hot plug (no reboot required)
+        /// (Computed)[boolean] Is capable of memory hot plug (no reboot required)
         /// </summary>
         [Output("ramHotPlug")]
         public Output<bool> RamHotPlug { get; private set; } = null!;
@@ -296,10 +302,10 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Output<bool> RequireLegacyBios { get; private set; } = null!;
 
         /// <summary>
-        /// [string] The ID of a server.
+        /// [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
         /// </summary>
         [Output("serverId")]
-        public Output<string> ServerId { get; private set; } = null!;
+        public Output<string?> ServerId { get; private set; } = null!;
 
         /// <summary>
         /// [integer] The size of the volume in GB.
@@ -401,10 +407,28 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Input<string>? Bus { get; set; }
 
         /// <summary>
+        /// (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
+        /// </summary>
+        [Input("cpuHotPlug")]
+        public Input<bool>? CpuHotPlug { get; set; }
+
+        /// <summary>
         /// [string] The ID of a Virtual Data Center.
         /// </summary>
         [Input("datacenterId", required: true)]
         public Input<string> DatacenterId { get; set; } = null!;
+
+        /// <summary>
+        /// (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
+        /// </summary>
+        [Input("discVirtioHotPlug")]
+        public Input<bool>? DiscVirtioHotPlug { get; set; }
+
+        /// <summary>
+        /// (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+        /// </summary>
+        [Input("discVirtioHotUnplug")]
+        public Input<bool>? DiscVirtioHotUnplug { get; set; }
 
         /// <summary>
         /// [string] The volume type. Possible values: `HDD`, `SSD`, `SSD Standard`, `SSD Premium`, `DAS`, `ISO`, `ESSENTIAL`, `BALANCED`, `PERFORMANCE`. This property is immutable.
@@ -459,6 +483,24 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Input<string>? Name { get; set; }
 
         /// <summary>
+        /// (Computed)[boolean] Is capable of nic hot plug (no reboot required)
+        /// </summary>
+        [Input("nicHotPlug")]
+        public Input<bool>? NicHotPlug { get; set; }
+
+        /// <summary>
+        /// (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
+        /// </summary>
+        [Input("nicHotUnplug")]
+        public Input<bool>? NicHotUnplug { get; set; }
+
+        /// <summary>
+        /// (Computed)[boolean] Is capable of memory hot plug (no reboot required)
+        /// </summary>
+        [Input("ramHotPlug")]
+        public Input<bool>? RamHotPlug { get; set; }
+
+        /// <summary>
         /// (Computed)[boolean] Indicates if the image requires the legacy BIOS for compatibility or specific needs. During creation, if an image is used, the value will be inherited from the image, regardless of the value set in the plan. Later on, the value can be updated.
         /// 
         /// &gt; **⚠ WARNING**
@@ -470,10 +512,10 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Input<bool>? RequireLegacyBios { get; set; }
 
         /// <summary>
-        /// [string] The ID of a server.
+        /// [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
         /// </summary>
-        [Input("serverId", required: true)]
-        public Input<string> ServerId { get; set; } = null!;
+        [Input("serverId")]
+        public Input<string>? ServerId { get; set; }
 
         /// <summary>
         /// [integer] The size of the volume in GB.
@@ -544,7 +586,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Input<string>? Bus { get; set; }
 
         /// <summary>
-        /// [string] Is capable of CPU hot plug (no reboot required)
+        /// (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
         /// </summary>
         [Input("cpuHotPlug")]
         public Input<bool>? CpuHotPlug { get; set; }
@@ -562,13 +604,13 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Input<int>? DeviceNumber { get; set; }
 
         /// <summary>
-        /// [string] Is capable of Virt-IO drive hot plug (no reboot required)
+        /// (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
         /// </summary>
         [Input("discVirtioHotPlug")]
         public Input<bool>? DiscVirtioHotPlug { get; set; }
 
         /// <summary>
-        /// [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+        /// (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
         /// </summary>
         [Input("discVirtioHotUnplug")]
         public Input<bool>? DiscVirtioHotUnplug { get; set; }
@@ -635,13 +677,13 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// [string] Is capable of nic hot plug (no reboot required)
+        /// (Computed)[boolean] Is capable of nic hot plug (no reboot required)
         /// </summary>
         [Input("nicHotPlug")]
         public Input<bool>? NicHotPlug { get; set; }
 
         /// <summary>
-        /// [string] Is capable of nic hot unplug (no reboot required)
+        /// (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
         /// </summary>
         [Input("nicHotUnplug")]
         public Input<bool>? NicHotUnplug { get; set; }
@@ -653,7 +695,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Input<int>? PciSlot { get; set; }
 
         /// <summary>
-        /// [string] Is capable of memory hot plug (no reboot required)
+        /// (Computed)[boolean] Is capable of memory hot plug (no reboot required)
         /// </summary>
         [Input("ramHotPlug")]
         public Input<bool>? RamHotPlug { get; set; }
@@ -670,7 +712,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute
         public Input<bool>? RequireLegacyBios { get; set; }
 
         /// <summary>
-        /// [string] The ID of a server.
+        /// [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }

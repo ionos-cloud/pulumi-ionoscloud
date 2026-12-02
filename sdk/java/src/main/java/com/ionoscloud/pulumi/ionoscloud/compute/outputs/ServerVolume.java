@@ -31,9 +31,21 @@ public final class ServerVolume {
      */
     private @Nullable String bootServer;
     private @Nullable String bus;
+    /**
+     * @return Is capable of CPU hot plug (no reboot required)
+     * 
+     */
     private @Nullable Boolean cpuHotPlug;
     private @Nullable Integer deviceNumber;
+    /**
+     * @return Is capable of Virt-IO drive hot plug (no reboot required)
+     * 
+     */
     private @Nullable Boolean discVirtioHotPlug;
+    /**
+     * @return Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * 
+     */
     private @Nullable Boolean discVirtioHotUnplug;
     private String diskType;
     /**
@@ -60,9 +72,21 @@ public final class ServerVolume {
      * 
      */
     private @Nullable String name;
+    /**
+     * @return Is capable of nic hot plug (no reboot required)
+     * 
+     */
     private @Nullable Boolean nicHotPlug;
+    /**
+     * @return Is capable of nic hot unplug (no reboot required)
+     * 
+     */
     private @Nullable Boolean nicHotUnplug;
     private @Nullable Integer pciSlot;
+    /**
+     * @return Is capable of memory hot plug (no reboot required)
+     * 
+     */
     private @Nullable Boolean ramHotPlug;
     /**
      * @return Indicates if the image requires the legacy BIOS for compatibility or specific needs.
@@ -123,15 +147,27 @@ public final class ServerVolume {
     public Optional<String> bus() {
         return Optional.ofNullable(this.bus);
     }
+    /**
+     * @return Is capable of CPU hot plug (no reboot required)
+     * 
+     */
     public Optional<Boolean> cpuHotPlug() {
         return Optional.ofNullable(this.cpuHotPlug);
     }
     public Optional<Integer> deviceNumber() {
         return Optional.ofNullable(this.deviceNumber);
     }
+    /**
+     * @return Is capable of Virt-IO drive hot plug (no reboot required)
+     * 
+     */
     public Optional<Boolean> discVirtioHotPlug() {
         return Optional.ofNullable(this.discVirtioHotPlug);
     }
+    /**
+     * @return Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * 
+     */
     public Optional<Boolean> discVirtioHotUnplug() {
         return Optional.ofNullable(this.discVirtioHotUnplug);
     }
@@ -170,15 +206,27 @@ public final class ServerVolume {
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
+    /**
+     * @return Is capable of nic hot plug (no reboot required)
+     * 
+     */
     public Optional<Boolean> nicHotPlug() {
         return Optional.ofNullable(this.nicHotPlug);
     }
+    /**
+     * @return Is capable of nic hot unplug (no reboot required)
+     * 
+     */
     public Optional<Boolean> nicHotUnplug() {
         return Optional.ofNullable(this.nicHotUnplug);
     }
     public Optional<Integer> pciSlot() {
         return Optional.ofNullable(this.pciSlot);
     }
+    /**
+     * @return Is capable of memory hot plug (no reboot required)
+     * 
+     */
     public Optional<Boolean> ramHotPlug() {
         return Optional.ofNullable(this.ramHotPlug);
     }

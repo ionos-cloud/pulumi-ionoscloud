@@ -29,18 +29,22 @@ class PipelineLog(dict):
                  source: _builtins.str,
                  tag: _builtins.str,
                  destinations: Optional[Sequence['outputs.PipelineLogDestination']] = None,
+                 labels: Optional[Sequence[_builtins.str]] = None,
                  public: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str protocol: [string] "Protocol to use as intake. Possible values are: http, tcp."
+        :param _builtins.str protocol: [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
         :param _builtins.str source: [string] The source parser to be used.
         :param _builtins.str tag: [string] The tag is used to distinguish different pipelines. Must be unique amongst the pipeline's array items.
         :param Sequence['PipelineLogDestinationArgs'] destinations: [list] The configuration of the logs datastore, a list that contains elements with the following structure:
+        :param Sequence[_builtins.str] labels: [set] Custom labels to filter and report logs.
         """
         pulumi.set(__self__, "protocol", protocol)
         pulumi.set(__self__, "source", source)
         pulumi.set(__self__, "tag", tag)
         if destinations is not None:
             pulumi.set(__self__, "destinations", destinations)
+        if labels is not None:
+            pulumi.set(__self__, "labels", labels)
         if public is not None:
             pulumi.set(__self__, "public", public)
 
@@ -48,7 +52,7 @@ class PipelineLog(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        [string] "Protocol to use as intake. Possible values are: http, tcp."
+        [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
         """
         return pulumi.get(self, "protocol")
 
@@ -75,6 +79,14 @@ class PipelineLog(dict):
         [list] The configuration of the logs datastore, a list that contains elements with the following structure:
         """
         return pulumi.get(self, "destinations")
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        [set] Custom labels to filter and report logs.
+        """
+        return pulumi.get(self, "labels")
 
     @_builtins.property
     @pulumi.getter
@@ -134,18 +146,21 @@ class PipelineLogDestination(dict):
 class GetPipelineLogResult(dict):
     def __init__(__self__, *,
                  destinations: Sequence['outputs.GetPipelineLogDestinationResult'],
+                 labels: Sequence[_builtins.str],
                  protocol: _builtins.str,
                  public: _builtins.bool,
                  source: _builtins.str,
                  tag: _builtins.str):
         """
         :param Sequence['GetPipelineLogDestinationArgs'] destinations: [list] The configuration of the logs datastore, a list that contains elements with the following structure:
-        :param _builtins.str protocol: [string] "Protocol to use as intake. Possible values are: http, tcp."
+        :param Sequence[_builtins.str] labels: [set] Custom labels to filter and report logs.
+        :param _builtins.str protocol: [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
         :param _builtins.bool public: [bool]
         :param _builtins.str source: [string] The source parser to be used.
         :param _builtins.str tag: [string] The tag is used to distinguish different pipelines. Must be unique amongst the pipeline's array items.
         """
         pulumi.set(__self__, "destinations", destinations)
+        pulumi.set(__self__, "labels", labels)
         pulumi.set(__self__, "protocol", protocol)
         pulumi.set(__self__, "public", public)
         pulumi.set(__self__, "source", source)
@@ -161,9 +176,17 @@ class GetPipelineLogResult(dict):
 
     @_builtins.property
     @pulumi.getter
+    def labels(self) -> Sequence[_builtins.str]:
+        """
+        [set] Custom labels to filter and report logs.
+        """
+        return pulumi.get(self, "labels")
+
+    @_builtins.property
+    @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        [string] "Protocol to use as intake. Possible values are: http, tcp."
+        [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
         """
         return pulumi.get(self, "protocol")
 

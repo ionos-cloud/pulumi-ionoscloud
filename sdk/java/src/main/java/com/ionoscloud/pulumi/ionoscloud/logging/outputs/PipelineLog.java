@@ -21,7 +21,12 @@ public final class PipelineLog {
      */
     private @Nullable List<PipelineLogDestination> destinations;
     /**
-     * @return [string] &#34;Protocol to use as intake. Possible values are: http, tcp.&#34;
+     * @return [set] Custom labels to filter and report logs.
+     * 
+     */
+    private @Nullable List<String> labels;
+    /**
+     * @return [string] &#34;Protocol to use as intake. Possible values are: http, tcp, otlp.&#34;
      * 
      */
     private String protocol;
@@ -46,7 +51,14 @@ public final class PipelineLog {
         return this.destinations == null ? List.of() : this.destinations;
     }
     /**
-     * @return [string] &#34;Protocol to use as intake. Possible values are: http, tcp.&#34;
+     * @return [set] Custom labels to filter and report logs.
+     * 
+     */
+    public List<String> labels() {
+        return this.labels == null ? List.of() : this.labels;
+    }
+    /**
+     * @return [string] &#34;Protocol to use as intake. Possible values are: http, tcp, otlp.&#34;
      * 
      */
     public String protocol() {
@@ -80,6 +92,7 @@ public final class PipelineLog {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable List<PipelineLogDestination> destinations;
+        private @Nullable List<String> labels;
         private String protocol;
         private @Nullable Boolean public_;
         private String source;
@@ -88,6 +101,7 @@ public final class PipelineLog {
         public Builder(PipelineLog defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.destinations = defaults.destinations;
+    	      this.labels = defaults.labels;
     	      this.protocol = defaults.protocol;
     	      this.public_ = defaults.public_;
     	      this.source = defaults.source;
@@ -102,6 +116,15 @@ public final class PipelineLog {
         }
         public Builder destinations(PipelineLogDestination... destinations) {
             return destinations(List.of(destinations));
+        }
+        @CustomType.Setter
+        public Builder labels(@Nullable List<String> labels) {
+
+            this.labels = labels;
+            return this;
+        }
+        public Builder labels(String... labels) {
+            return labels(List.of(labels));
         }
         @CustomType.Setter
         public Builder protocol(String protocol) {
@@ -136,6 +159,7 @@ public final class PipelineLog {
         public PipelineLog build() {
             final var _resultValue = new PipelineLog();
             _resultValue.destinations = destinations;
+            _resultValue.labels = labels;
             _resultValue.protocol = protocol;
             _resultValue.public_ = public_;
             _resultValue.source = source;

@@ -23,6 +23,7 @@ class LanArgs:
     def __init__(__self__, *,
                  datacenter_id: pulumi.Input[_builtins.str],
                  ip_failovers: pulumi.Input[Optional[Sequence[pulumi.Input['LanIpFailoverArgs']]]] = None,
+                 ipv4_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  ipv6_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -33,6 +34,7 @@ class LanArgs:
 
         :param pulumi.Input[_builtins.str] datacenter_id: [string] The ID of a Virtual Data Center.
         :param pulumi.Input[Sequence[pulumi.Input['LanIpFailoverArgs']]] ip_failovers: IP failover configurations for lan
+        :param pulumi.Input[_builtins.str] ipv4_cidr_block: [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: `536` (not aligned to its prefix boundary), `602` (overlaps a block already in use), `654` (not a private range), `655` (larger than /23) or `656` (set on a public LAN).
         :param pulumi.Input[_builtins.str] ipv6_cidr_block: Contains the LAN's /64 IPv6 CIDR block if this LAN is IPv6 enabled. 'AUTO' will result in enabling this LAN for IPv6 and automatically assign a /64 IPv6 CIDR block to this LAN. If you specify your own IPv6 CIDR block then you must provide a unique /64 block, which is inside the IPv6 CIDR block of the virtual datacenter and unique inside all LANs from this virtual datacenter.
         :param pulumi.Input[_builtins.str] location: The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
         :param pulumi.Input[_builtins.str] name: [string] The name of the LAN.
@@ -42,6 +44,8 @@ class LanArgs:
         pulumi.set(__self__, "datacenter_id", datacenter_id)
         if ip_failovers is not None:
             pulumi.set(__self__, "ip_failovers", ip_failovers)
+        if ipv4_cidr_block is not None:
+            pulumi.set(__self__, "ipv4_cidr_block", ipv4_cidr_block)
         if ipv6_cidr_block is not None:
             pulumi.set(__self__, "ipv6_cidr_block", ipv6_cidr_block)
         if location is not None:
@@ -76,6 +80,18 @@ class LanArgs:
     @ip_failovers.setter
     def ip_failovers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LanIpFailoverArgs']]]]):
         pulumi.set(self, "ip_failovers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipv4CidrBlock")
+    def ipv4_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: `536` (not aligned to its prefix boundary), `602` (overlaps a block already in use), `654` (not a private range), `655` (larger than /23) or `656` (set on a public LAN).
+        """
+        return pulumi.get(self, "ipv4_cidr_block")
+
+    @ipv4_cidr_block.setter
+    def ipv4_cidr_block(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ipv4_cidr_block", value)
 
     @_builtins.property
     @pulumi.getter(name="ipv6CidrBlock")
@@ -154,7 +170,7 @@ class _LanState:
 
         :param pulumi.Input[_builtins.str] datacenter_id: [string] The ID of a Virtual Data Center.
         :param pulumi.Input[Sequence[pulumi.Input['LanIpFailoverArgs']]] ip_failovers: IP failover configurations for lan
-        :param pulumi.Input[_builtins.str] ipv4_cidr_block: [String] For public LANs this property is null, for private LANs it contains the private IPv4 CIDR range. This property is a read only property.
+        :param pulumi.Input[_builtins.str] ipv4_cidr_block: [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: `536` (not aligned to its prefix boundary), `602` (overlaps a block already in use), `654` (not a private range), `655` (larger than /23) or `656` (set on a public LAN).
         :param pulumi.Input[_builtins.str] ipv6_cidr_block: Contains the LAN's /64 IPv6 CIDR block if this LAN is IPv6 enabled. 'AUTO' will result in enabling this LAN for IPv6 and automatically assign a /64 IPv6 CIDR block to this LAN. If you specify your own IPv6 CIDR block then you must provide a unique /64 block, which is inside the IPv6 CIDR block of the virtual datacenter and unique inside all LANs from this virtual datacenter.
         :param pulumi.Input[_builtins.str] location: The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
         :param pulumi.Input[_builtins.str] name: [string] The name of the LAN.
@@ -206,7 +222,7 @@ class _LanState:
     @pulumi.getter(name="ipv4CidrBlock")
     def ipv4_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        [String] For public LANs this property is null, for private LANs it contains the private IPv4 CIDR range. This property is a read only property.
+        [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: `536` (not aligned to its prefix boundary), `602` (overlaps a block already in use), `654` (not a private range), `655` (larger than /23) or `656` (set on a public LAN).
         """
         return pulumi.get(self, "ipv4_cidr_block")
 
@@ -283,6 +299,7 @@ class Lan(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  datacenter_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_failovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LanIpFailoverArgs', 'LanIpFailoverArgsDict', 'outputs.LanIpFailover']]]]] = None,
+                 ipv4_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  ipv6_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -331,6 +348,31 @@ class Lan(pulumi.CustomResource):
             ipv6_cidr_block="AUTO")
         ```
 
+        ### With A Custom IPv4 CIDR Block
+
+        By default, a private LAN gets a /23 block from the `10.0.0.0/8` range. Set `ipv4_cidr_block` to choose the block yourself, e.g. a /24 for general use or a /28 for a small subnet:
+
+        ```python
+        import pulumi
+        import pulumi_ionoscloud as ionoscloud
+
+        example = ionoscloud.compute.Datacenter("example",
+            name="Datacenter Example",
+            location="de/txl",
+            description="Datacenter Description",
+            sec_auth_protection=False)
+        general = ionoscloud.compute.Lan("general",
+            datacenter_id=example.id,
+            public=False,
+            name="Lan /24 Example",
+            ipv4_cidr_block="10.5.0.0/24")
+        small = ionoscloud.compute.Lan("small",
+            datacenter_id=example.id,
+            public=False,
+            name="Lan /28 Example",
+            ipv4_cidr_block="192.168.42.0/28")
+        ```
+
         ## Important Notes
 
         - Please note that only LANs datacenters found in the same physical location can be connected through a Cross-connect
@@ -349,6 +391,7 @@ class Lan(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] datacenter_id: [string] The ID of a Virtual Data Center.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LanIpFailoverArgs', 'LanIpFailoverArgsDict', 'outputs.LanIpFailover']]]] ip_failovers: IP failover configurations for lan
+        :param pulumi.Input[_builtins.str] ipv4_cidr_block: [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: `536` (not aligned to its prefix boundary), `602` (overlaps a block already in use), `654` (not a private range), `655` (larger than /23) or `656` (set on a public LAN).
         :param pulumi.Input[_builtins.str] ipv6_cidr_block: Contains the LAN's /64 IPv6 CIDR block if this LAN is IPv6 enabled. 'AUTO' will result in enabling this LAN for IPv6 and automatically assign a /64 IPv6 CIDR block to this LAN. If you specify your own IPv6 CIDR block then you must provide a unique /64 block, which is inside the IPv6 CIDR block of the virtual datacenter and unique inside all LANs from this virtual datacenter.
         :param pulumi.Input[_builtins.str] location: The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
         :param pulumi.Input[_builtins.str] name: [string] The name of the LAN.
@@ -403,6 +446,31 @@ class Lan(pulumi.CustomResource):
             ipv6_cidr_block="AUTO")
         ```
 
+        ### With A Custom IPv4 CIDR Block
+
+        By default, a private LAN gets a /23 block from the `10.0.0.0/8` range. Set `ipv4_cidr_block` to choose the block yourself, e.g. a /24 for general use or a /28 for a small subnet:
+
+        ```python
+        import pulumi
+        import pulumi_ionoscloud as ionoscloud
+
+        example = ionoscloud.compute.Datacenter("example",
+            name="Datacenter Example",
+            location="de/txl",
+            description="Datacenter Description",
+            sec_auth_protection=False)
+        general = ionoscloud.compute.Lan("general",
+            datacenter_id=example.id,
+            public=False,
+            name="Lan /24 Example",
+            ipv4_cidr_block="10.5.0.0/24")
+        small = ionoscloud.compute.Lan("small",
+            datacenter_id=example.id,
+            public=False,
+            name="Lan /28 Example",
+            ipv4_cidr_block="192.168.42.0/28")
+        ```
+
         ## Important Notes
 
         - Please note that only LANs datacenters found in the same physical location can be connected through a Cross-connect
@@ -434,6 +502,7 @@ class Lan(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  datacenter_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip_failovers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LanIpFailoverArgs', 'LanIpFailoverArgsDict', 'outputs.LanIpFailover']]]]] = None,
+                 ipv4_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  ipv6_cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -452,12 +521,12 @@ class Lan(pulumi.CustomResource):
                 raise TypeError("Missing required property 'datacenter_id'")
             __props__.__dict__["datacenter_id"] = datacenter_id
             __props__.__dict__["ip_failovers"] = ip_failovers
+            __props__.__dict__["ipv4_cidr_block"] = ipv4_cidr_block
             __props__.__dict__["ipv6_cidr_block"] = ipv6_cidr_block
             __props__.__dict__["location"] = location
             __props__.__dict__["name"] = name
             __props__.__dict__["pcc"] = pcc
             __props__.__dict__["public"] = public
-            __props__.__dict__["ipv4_cidr_block"] = None
         super(Lan, __self__).__init__(
             'ionoscloud:compute/lan:Lan',
             resource_name,
@@ -485,7 +554,7 @@ class Lan(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] datacenter_id: [string] The ID of a Virtual Data Center.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LanIpFailoverArgs', 'LanIpFailoverArgsDict', 'outputs.LanIpFailover']]]] ip_failovers: IP failover configurations for lan
-        :param pulumi.Input[_builtins.str] ipv4_cidr_block: [String] For public LANs this property is null, for private LANs it contains the private IPv4 CIDR range. This property is a read only property.
+        :param pulumi.Input[_builtins.str] ipv4_cidr_block: [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: `536` (not aligned to its prefix boundary), `602` (overlaps a block already in use), `654` (not a private range), `655` (larger than /23) or `656` (set on a public LAN).
         :param pulumi.Input[_builtins.str] ipv6_cidr_block: Contains the LAN's /64 IPv6 CIDR block if this LAN is IPv6 enabled. 'AUTO' will result in enabling this LAN for IPv6 and automatically assign a /64 IPv6 CIDR block to this LAN. If you specify your own IPv6 CIDR block then you must provide a unique /64 block, which is inside the IPv6 CIDR block of the virtual datacenter and unique inside all LANs from this virtual datacenter.
         :param pulumi.Input[_builtins.str] location: The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
         :param pulumi.Input[_builtins.str] name: [string] The name of the LAN.
@@ -526,7 +595,7 @@ class Lan(pulumi.CustomResource):
     @pulumi.getter(name="ipv4CidrBlock")
     def ipv4_cidr_block(self) -> pulumi.Output[_builtins.str]:
         """
-        [String] For public LANs this property is null, for private LANs it contains the private IPv4 CIDR range. This property is a read only property.
+        [String] The IPv4 CIDR block of a private LAN, e.g. `10.5.0.0/24`. If omitted, a /23 block from the `10.0.0.0/8` range is assigned automatically. A custom block must be within a private RFC 1918 range (`10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16`), have a prefix length between /23 and /28, and be aligned to its prefix boundary (`10.5.0.0/24`, not `10.5.0.1/24`). It can only be set on private LANs. Changing it updates the LAN in place; removing it from the configuration keeps the current block. If the API rejects a block, the error contains the API error code: `536` (not aligned to its prefix boundary), `602` (overlaps a block already in use), `654` (not a private range), `655` (larger than /23) or `656` (set on a public LAN).
         """
         return pulumi.get(self, "ipv4_cidr_block")
 
