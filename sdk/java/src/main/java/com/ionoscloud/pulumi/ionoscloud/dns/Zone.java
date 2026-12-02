@@ -95,8 +95,14 @@ import javax.annotation.Nullable;
  * The resource can be imported using the &lt;span pulumi-lang-nodejs=&#34;`zoneId`&#34; pulumi-lang-dotnet=&#34;`ZoneId`&#34; pulumi-lang-go=&#34;`zoneId`&#34; pulumi-lang-python=&#34;`zone_id`&#34; pulumi-lang-yaml=&#34;`zoneId`&#34; pulumi-lang-java=&#34;`zoneId`&#34; pulumi-lang-hcl=&#34;`zone_id`&#34;&gt;`zoneId`&lt;/span&gt;, for example:
  * 
  * ```sh
- * terraform import ionoscloud_dns_zone.examplezone_id
+ * $ pulumi import ionoscloud:dns/zone:Zone example zone_id
  * ```
+ * 
+ * ### Identity Schema
+ * 
+ * #### Required
+ * 
+ * * &lt;span pulumi-lang-nodejs=&#34;`id`&#34; pulumi-lang-dotnet=&#34;`Id`&#34; pulumi-lang-go=&#34;`id`&#34; pulumi-lang-python=&#34;`id`&#34; pulumi-lang-yaml=&#34;`id`&#34; pulumi-lang-java=&#34;`id`&#34; pulumi-lang-hcl=&#34;`id`&#34;&gt;`id`&lt;/span&gt; (String) The UUID of the DNS Zone.
  * 
  */
 @ResourceType(type="ionoscloud:dns/zone:Zone")

@@ -128,7 +128,8 @@ type ForwardingRule struct {
 	// The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
 	Location pulumi.StringPtrOutput `pulumi:"location"`
 	// [string] A name of that Network Load Balancer forwarding rule.
-	Name                  pulumi.StringOutput `pulumi:"name"`
+	Name pulumi.StringOutput `pulumi:"name"`
+	// [string] Network Load Balancer's UUID.
 	NetworkloadbalancerId pulumi.StringOutput `pulumi:"networkloadbalancerId"`
 	// [string] Protocol of the balancing.
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
@@ -200,7 +201,8 @@ type forwardingRuleState struct {
 	// The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
 	Location *string `pulumi:"location"`
 	// [string] A name of that Network Load Balancer forwarding rule.
-	Name                  *string `pulumi:"name"`
+	Name *string `pulumi:"name"`
+	// [string] Network Load Balancer's UUID.
 	NetworkloadbalancerId *string `pulumi:"networkloadbalancerId"`
 	// [string] Protocol of the balancing.
 	Protocol *string `pulumi:"protocol"`
@@ -222,7 +224,8 @@ type ForwardingRuleState struct {
 	// The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
 	Location pulumi.StringPtrInput
 	// [string] A name of that Network Load Balancer forwarding rule.
-	Name                  pulumi.StringPtrInput
+	Name pulumi.StringPtrInput
+	// [string] Network Load Balancer's UUID.
 	NetworkloadbalancerId pulumi.StringPtrInput
 	// [string] Protocol of the balancing.
 	Protocol pulumi.StringPtrInput
@@ -248,8 +251,9 @@ type forwardingRuleArgs struct {
 	// The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
 	Location *string `pulumi:"location"`
 	// [string] A name of that Network Load Balancer forwarding rule.
-	Name                  *string `pulumi:"name"`
-	NetworkloadbalancerId string  `pulumi:"networkloadbalancerId"`
+	Name *string `pulumi:"name"`
+	// [string] Network Load Balancer's UUID.
+	NetworkloadbalancerId string `pulumi:"networkloadbalancerId"`
 	// [string] Protocol of the balancing.
 	Protocol string `pulumi:"protocol"`
 	// [Set] Array of items in that collection.
@@ -271,7 +275,8 @@ type ForwardingRuleArgs struct {
 	// The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
 	Location pulumi.StringPtrInput
 	// [string] A name of that Network Load Balancer forwarding rule.
-	Name                  pulumi.StringPtrInput
+	Name pulumi.StringPtrInput
+	// [string] Network Load Balancer's UUID.
 	NetworkloadbalancerId pulumi.StringInput
 	// [string] Protocol of the balancing.
 	Protocol pulumi.StringInput
@@ -401,6 +406,7 @@ func (o ForwardingRuleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ForwardingRule) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
+// [string] Network Load Balancer's UUID.
 func (o ForwardingRuleOutput) NetworkloadbalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ForwardingRule) pulumi.StringOutput { return v.NetworkloadbalancerId }).(pulumi.StringOutput)
 }

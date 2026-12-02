@@ -14,6 +14,10 @@ public final class IPBlockIpConsumer {
     private @Nullable String datacenterId;
     private @Nullable String datacenterName;
     private @Nullable String ip;
+    /**
+     * @return &gt; **Note:** `pulumi preview -generate-config-out` writes one empty &lt;span pulumi-lang-nodejs=&#34;`ipConsumers &#34; pulumi-lang-dotnet=&#34;`IpConsumers &#34; pulumi-lang-go=&#34;`ipConsumers &#34; pulumi-lang-python=&#34;`ip_consumers &#34; pulumi-lang-yaml=&#34;`ipConsumers &#34; pulumi-lang-java=&#34;`ipConsumers &#34; pulumi-lang-hcl=&#34;`ip_consumers &#34;&gt;`ipConsumers &lt;/span&gt;{}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+     * 
+     */
     private @Nullable String k8sClusterUuid;
     private @Nullable String k8sNodepoolUuid;
     private @Nullable String mac;
@@ -31,6 +35,10 @@ public final class IPBlockIpConsumer {
     public Optional<String> ip() {
         return Optional.ofNullable(this.ip);
     }
+    /**
+     * @return &gt; **Note:** `pulumi preview -generate-config-out` writes one empty &lt;span pulumi-lang-nodejs=&#34;`ipConsumers &#34; pulumi-lang-dotnet=&#34;`IpConsumers &#34; pulumi-lang-go=&#34;`ipConsumers &#34; pulumi-lang-python=&#34;`ip_consumers &#34; pulumi-lang-yaml=&#34;`ipConsumers &#34; pulumi-lang-java=&#34;`ipConsumers &#34; pulumi-lang-hcl=&#34;`ip_consumers &#34;&gt;`ipConsumers &lt;/span&gt;{}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+     * 
+     */
     public Optional<String> k8sClusterUuid() {
         return Optional.ofNullable(this.k8sClusterUuid);
     }

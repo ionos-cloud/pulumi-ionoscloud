@@ -91,7 +91,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			// optionally you can add a certificate to the application load balancer
+//			//optionally you can add a certificate to the application load balancer
 //			cert2, err := cert.NewCertificate(ctx, "cert", &cert.CertificateArgs{
 //				Name:             pulumi.String("add_name_here"),
 //				Certificate:      invokeFile.Result.(pulumi.String),

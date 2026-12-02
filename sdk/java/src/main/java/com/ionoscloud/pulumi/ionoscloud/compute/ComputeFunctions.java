@@ -11974,7 +11974,7 @@ public final class ComputeFunctions {
         return Deployment.getInstance().invokeAsync("ionoscloud:compute/getTargetGroup:getTargetGroup", TypeShape.of(GetTargetGroupResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
      * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
      * When this happens, please refine your search string so that it is specific enough to return only one result.
      * 
@@ -12108,6 +12108,41 @@ public final class ComputeFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
      *             .storageSize(80.0)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By Storage Type
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.compute.ComputeFunctions;
+     * import com.pulumi.ionoscloud.compute.inputs.GetTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
+     *             .name("H200-M")
+     *             .storageType("PERFORMANCE")
      *             .build());
      * 
      *     }
@@ -12121,7 +12156,7 @@ public final class ComputeFunctions {
         return getTemplate(GetTemplateArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
      * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
      * When this happens, please refine your search string so that it is specific enough to return only one result.
      * 
@@ -12255,6 +12290,41 @@ public final class ComputeFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
      *             .storageSize(80.0)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By Storage Type
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.compute.ComputeFunctions;
+     * import com.pulumi.ionoscloud.compute.inputs.GetTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
+     *             .name("H200-M")
+     *             .storageType("PERFORMANCE")
      *             .build());
      * 
      *     }
@@ -12268,7 +12338,7 @@ public final class ComputeFunctions {
         return getTemplatePlain(GetTemplatePlainArgs.Empty, InvokeOptions.Empty);
     }
     /**
-     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
      * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
      * When this happens, please refine your search string so that it is specific enough to return only one result.
      * 
@@ -12402,6 +12472,41 @@ public final class ComputeFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
      *             .storageSize(80.0)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By Storage Type
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.compute.ComputeFunctions;
+     * import com.pulumi.ionoscloud.compute.inputs.GetTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
+     *             .name("H200-M")
+     *             .storageType("PERFORMANCE")
      *             .build());
      * 
      *     }
@@ -12415,7 +12520,7 @@ public final class ComputeFunctions {
         return getTemplate(args, InvokeOptions.Empty);
     }
     /**
-     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
      * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
      * When this happens, please refine your search string so that it is specific enough to return only one result.
      * 
@@ -12549,6 +12654,41 @@ public final class ComputeFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
      *             .storageSize(80.0)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By Storage Type
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.compute.ComputeFunctions;
+     * import com.pulumi.ionoscloud.compute.inputs.GetTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
+     *             .name("H200-M")
+     *             .storageType("PERFORMANCE")
      *             .build());
      * 
      *     }
@@ -12562,7 +12702,7 @@ public final class ComputeFunctions {
         return getTemplatePlain(args, InvokeOptions.Empty);
     }
     /**
-     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
      * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
      * When this happens, please refine your search string so that it is specific enough to return only one result.
      * 
@@ -12696,6 +12836,41 @@ public final class ComputeFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
      *             .storageSize(80.0)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By Storage Type
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.compute.ComputeFunctions;
+     * import com.pulumi.ionoscloud.compute.inputs.GetTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
+     *             .name("H200-M")
+     *             .storageType("PERFORMANCE")
      *             .build());
      * 
      *     }
@@ -12709,7 +12884,7 @@ public final class ComputeFunctions {
         return Deployment.getInstance().invoke("ionoscloud:compute/getTemplate:getTemplate", TypeShape.of(GetTemplateResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
      * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
      * When this happens, please refine your search string so that it is specific enough to return only one result.
      * 
@@ -12843,6 +13018,41 @@ public final class ComputeFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
      *             .storageSize(80.0)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By Storage Type
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.compute.ComputeFunctions;
+     * import com.pulumi.ionoscloud.compute.inputs.GetTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
+     *             .name("H200-M")
+     *             .storageType("PERFORMANCE")
      *             .build());
      * 
      *     }
@@ -12856,7 +13066,7 @@ public final class ComputeFunctions {
         return Deployment.getInstance().invoke("ionoscloud:compute/getTemplate:getTemplate", TypeShape.of(GetTemplateResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+     * The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
      * If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
      * When this happens, please refine your search string so that it is specific enough to return only one result.
      * 
@@ -12990,6 +13200,41 @@ public final class ComputeFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
      *             .storageSize(80.0)
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * &lt;!--End PulumiCodeChooser --&gt;
+     * 
+     * ### By Storage Type
+     * &lt;!--Start PulumiCodeChooser --&gt;
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.ionoscloud.compute.ComputeFunctions;
+     * import com.pulumi.ionoscloud.compute.inputs.GetTemplateArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = ComputeFunctions.getTemplate(GetTemplateArgs.builder()
+     *             .name("H200-M")
+     *             .storageType("PERFORMANCE")
      *             .build());
      * 
      *     }

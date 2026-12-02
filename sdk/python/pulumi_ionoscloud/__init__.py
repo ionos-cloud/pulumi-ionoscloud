@@ -382,6 +382,14 @@ _utilities.register(
  },
  {
   "pkg": "ionoscloud",
+  "mod": "dbaas/mongoClusterV2",
+  "fqn": "pulumi_ionoscloud.dbaas",
+  "classes": {
+   "ionoscloud:dbaas/mongoClusterV2:MongoClusterV2": "MongoClusterV2"
+  }
+ },
+ {
+  "pkg": "ionoscloud",
   "mod": "dbaas/mongoUser",
   "fqn": "pulumi_ionoscloud.dbaas",
   "classes": {
@@ -434,6 +442,14 @@ _utilities.register(
   "fqn": "pulumi_ionoscloud.dns",
   "classes": {
    "ionoscloud:dns/zone:Zone": "Zone"
+  }
+ },
+ {
+  "pkg": "ionoscloud",
+  "mod": "dns/zoneDnssec",
+  "fqn": "pulumi_ionoscloud.dns",
+  "classes": {
+   "ionoscloud:dns/zoneDnssec:ZoneDnssec": "ZoneDnssec"
   }
  },
  {

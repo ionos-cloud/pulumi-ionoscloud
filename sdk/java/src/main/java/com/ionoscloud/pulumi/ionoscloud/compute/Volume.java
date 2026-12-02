@@ -174,6 +174,12 @@ import javax.annotation.Nullable;
  * terraform import ionoscloud_volume.myvolume datacenter uuid/server uuid/volume uuid
  * ```
  * 
+ * A volume that is not attached to any server is imported without the server part, and &lt;span pulumi-lang-nodejs=&#34;`serverId`&#34; pulumi-lang-dotnet=&#34;`ServerId`&#34; pulumi-lang-go=&#34;`serverId`&#34; pulumi-lang-python=&#34;`server_id`&#34; pulumi-lang-yaml=&#34;`serverId`&#34; pulumi-lang-java=&#34;`serverId`&#34; pulumi-lang-hcl=&#34;`server_id`&#34;&gt;`serverId`&lt;/span&gt; stays unset:
+ * 
+ * ```sh
+ * terraform import ionoscloud_volume.myvolume datacenter uuid/volume uuid
+ * ```
+ * 
  */
 @ResourceType(type="ionoscloud:compute/volume:Volume")
 public class Volume extends com.pulumi.resources.CustomResource {
@@ -234,14 +240,14 @@ public class Volume extends com.pulumi.resources.CustomResource {
         return this.bus;
     }
     /**
-     * [string] Is capable of CPU hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
      * 
      */
     @Export(name="cpuHotPlug", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> cpuHotPlug;
 
     /**
-     * @return [string] Is capable of CPU hot plug (no reboot required)
+     * @return (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
      * 
      */
     public Output<Boolean> cpuHotPlug() {
@@ -276,28 +282,28 @@ public class Volume extends com.pulumi.resources.CustomResource {
         return this.deviceNumber;
     }
     /**
-     * [string] Is capable of Virt-IO drive hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
      * 
      */
     @Export(name="discVirtioHotPlug", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> discVirtioHotPlug;
 
     /**
-     * @return [string] Is capable of Virt-IO drive hot plug (no reboot required)
+     * @return (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
      * 
      */
     public Output<Boolean> discVirtioHotPlug() {
         return this.discVirtioHotPlug;
     }
     /**
-     * [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
      * 
      */
     @Export(name="discVirtioHotUnplug", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> discVirtioHotUnplug;
 
     /**
-     * @return [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * @return (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
      * 
      */
     public Output<Boolean> discVirtioHotUnplug() {
@@ -422,28 +428,28 @@ public class Volume extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * [string] Is capable of nic hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of nic hot plug (no reboot required)
      * 
      */
     @Export(name="nicHotPlug", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> nicHotPlug;
 
     /**
-     * @return [string] Is capable of nic hot plug (no reboot required)
+     * @return (Computed)[boolean] Is capable of nic hot plug (no reboot required)
      * 
      */
     public Output<Boolean> nicHotPlug() {
         return this.nicHotPlug;
     }
     /**
-     * [string] Is capable of nic hot unplug (no reboot required)
+     * (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
      * 
      */
     @Export(name="nicHotUnplug", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> nicHotUnplug;
 
     /**
-     * @return [string] Is capable of nic hot unplug (no reboot required)
+     * @return (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
      * 
      */
     public Output<Boolean> nicHotUnplug() {
@@ -464,14 +470,14 @@ public class Volume extends com.pulumi.resources.CustomResource {
         return this.pciSlot;
     }
     /**
-     * [string] Is capable of memory hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of memory hot plug (no reboot required)
      * 
      */
     @Export(name="ramHotPlug", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> ramHotPlug;
 
     /**
-     * @return [string] Is capable of memory hot plug (no reboot required)
+     * @return (Computed)[boolean] Is capable of memory hot plug (no reboot required)
      * 
      */
     public Output<Boolean> ramHotPlug() {
@@ -502,18 +508,18 @@ public class Volume extends com.pulumi.resources.CustomResource {
         return this.requireLegacyBios;
     }
     /**
-     * [string] The ID of a server.
+     * [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
      * 
      */
     @Export(name="serverId", refs={String.class}, tree="[0]")
-    private Output<String> serverId;
+    private Output</* @Nullable */ String> serverId;
 
     /**
-     * @return [string] The ID of a server.
+     * @return [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
      * 
      */
-    public Output<String> serverId() {
-        return this.serverId;
+    public Output<Optional<String>> serverId() {
+        return Codegen.optional(this.serverId);
     }
     /**
      * [integer] The size of the volume in GB.

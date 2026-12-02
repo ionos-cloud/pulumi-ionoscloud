@@ -51,7 +51,7 @@ import (
 //			exampleCluster, err := kafka.NewCluster(ctx, "example", &kafka.ClusterArgs{
 //				Name:     pulumi.String("example-kafka-cluster"),
 //				Location: example.Location,
-//				Version:  pulumi.String("3.9.0"),
+//				Version:  pulumi.String("4.0.0"),
 //				Size:     pulumi.String("S"),
 //				Connections: &kafka.ClusterConnectionsArgs{
 //					DatacenterId: example.ID(),

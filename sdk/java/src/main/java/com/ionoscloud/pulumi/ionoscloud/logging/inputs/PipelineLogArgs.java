@@ -35,14 +35,29 @@ public final class PipelineLogArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * [string] &#34;Protocol to use as intake. Possible values are: http, tcp.&#34;
+     * [set] Custom labels to filter and report logs.
+     * 
+     */
+    @Import(name="labels")
+    private @Nullable Output<List<String>> labels;
+
+    /**
+     * @return [set] Custom labels to filter and report logs.
+     * 
+     */
+    public Optional<Output<List<String>>> labels() {
+        return Optional.ofNullable(this.labels);
+    }
+
+    /**
+     * [string] &#34;Protocol to use as intake. Possible values are: http, tcp, otlp.&#34;
      * 
      */
     @Import(name="protocol", required=true)
     private Output<String> protocol;
 
     /**
-     * @return [string] &#34;Protocol to use as intake. Possible values are: http, tcp.&#34;
+     * @return [string] &#34;Protocol to use as intake. Possible values are: http, tcp, otlp.&#34;
      * 
      */
     public Output<String> protocol() {
@@ -90,6 +105,7 @@ public final class PipelineLogArgs extends com.pulumi.resources.ResourceArgs {
 
     private PipelineLogArgs(PipelineLogArgs $) {
         this.destinations = $.destinations;
+        this.labels = $.labels;
         this.protocol = $.protocol;
         this.public_ = $.public_;
         this.source = $.source;
@@ -146,7 +162,38 @@ public final class PipelineLogArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol [string] &#34;Protocol to use as intake. Possible values are: http, tcp.&#34;
+         * @param labels [set] Custom labels to filter and report logs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder labels(@Nullable Output<List<String>> labels) {
+            $.labels = labels;
+            return this;
+        }
+
+        /**
+         * @param labels [set] Custom labels to filter and report logs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder labels(List<String> labels) {
+            return labels(Output.of(labels));
+        }
+
+        /**
+         * @param labels [set] Custom labels to filter and report logs.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder labels(String... labels) {
+            return labels(List.of(labels));
+        }
+
+        /**
+         * @param protocol [string] &#34;Protocol to use as intake. Possible values are: http, tcp, otlp.&#34;
          * 
          * @return builder
          * 
@@ -157,7 +204,7 @@ public final class PipelineLogArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param protocol [string] &#34;Protocol to use as intake. Possible values are: http, tcp.&#34;
+         * @param protocol [string] &#34;Protocol to use as intake. Possible values are: http, tcp, otlp.&#34;
          * 
          * @return builder
          * 

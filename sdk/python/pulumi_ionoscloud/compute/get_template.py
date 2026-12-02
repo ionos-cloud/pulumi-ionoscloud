@@ -28,7 +28,7 @@ class GetTemplateResult:
     """
     A collection of values returned by getTemplate.
     """
-    def __init__(__self__, category=None, cores=None, gpuses=None, id=None, name=None, ram=None, storage_size=None):
+    def __init__(__self__, category=None, cores=None, gpuses=None, id=None, name=None, ram=None, storage_size=None, storage_type=None):
         if category and not isinstance(category, str):
             raise TypeError("Expected argument 'category' to be a str")
         pulumi.set(__self__, "category", category)
@@ -50,6 +50,9 @@ class GetTemplateResult:
         if storage_size and not isinstance(storage_size, float):
             raise TypeError("Expected argument 'storage_size' to be a float")
         pulumi.set(__self__, "storage_size", storage_size)
+        if storage_type and not isinstance(storage_type, str):
+            raise TypeError("Expected argument 'storage_type' to be a str")
+        pulumi.set(__self__, "storage_type", storage_type)
 
     @_builtins.property
     @pulumi.getter
@@ -107,6 +110,14 @@ class GetTemplateResult:
         """
         return pulumi.get(self, "storage_size")
 
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.str:
+        """
+        The storage type of the template
+        """
+        return pulumi.get(self, "storage_type")
+
 
 class AwaitableGetTemplateResult(GetTemplateResult):
     # pylint: disable=using-constant-test
@@ -120,7 +131,8 @@ class AwaitableGetTemplateResult(GetTemplateResult):
             id=self.id,
             name=self.name,
             ram=self.ram,
-            storage_size=self.storage_size)
+            storage_size=self.storage_size,
+            storage_type=self.storage_type)
 
 
 def get_template(category: Optional[_builtins.str] = None,
@@ -129,9 +141,10 @@ def get_template(category: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None,
                  ram: Optional[_builtins.float] = None,
                  storage_size: Optional[_builtins.float] = None,
+                 storage_type: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTemplateResult:
     """
-    The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+    The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
     If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
     When this happens, please refine your search string so that it is specific enough to return only one result.
 
@@ -169,6 +182,15 @@ def get_template(category: Optional[_builtins.str] = None,
     example = ionoscloud.compute.get_template(storage_size=float(80))
     ```
 
+    ### By Storage Type
+    ```python
+    import pulumi
+    import pulumi_ionoscloud as ionoscloud
+
+    example = ionoscloud.compute.get_template(name="H200-M",
+        storage_type="PERFORMANCE")
+    ```
+
 
     :param _builtins.str category: The category of the template.
            
@@ -178,6 +200,7 @@ def get_template(category: Optional[_builtins.str] = None,
     :param _builtins.str name: A name of that resource.
     :param _builtins.float ram: The RAM size in MB.
     :param _builtins.float storage_size: The storage size in GB.
+    :param _builtins.str storage_type: The storage type of the template.
     """
     __args__ = dict()
     __args__['category'] = category
@@ -186,6 +209,7 @@ def get_template(category: Optional[_builtins.str] = None,
     __args__['name'] = name
     __args__['ram'] = ram
     __args__['storageSize'] = storage_size
+    __args__['storageType'] = storage_type
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('ionoscloud:compute/getTemplate:getTemplate', __args__, opts=opts, typ=GetTemplateResult).value
 
@@ -196,16 +220,18 @@ def get_template(category: Optional[_builtins.str] = None,
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         ram=pulumi.get(__ret__, 'ram'),
-        storage_size=pulumi.get(__ret__, 'storage_size'))
+        storage_size=pulumi.get(__ret__, 'storage_size'),
+        storage_type=pulumi.get(__ret__, 'storage_type'))
 def get_template_output(category: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         cores: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
                         gpuses: pulumi.Input[Optional[Optional[Sequence[Union['GetTemplateGpusArgs', 'GetTemplateGpusArgsDict', 'outputs.GetTemplateGpusResult']]]]] = None,
                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         ram: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
                         storage_size: pulumi.Input[Optional[Optional[_builtins.float]]] = None,
+                        storage_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTemplateResult]:
     """
-    The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+    The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
     If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
     When this happens, please refine your search string so that it is specific enough to return only one result.
 
@@ -243,6 +269,15 @@ def get_template_output(category: pulumi.Input[Optional[Optional[_builtins.str]]
     example = ionoscloud.compute.get_template(storage_size=float(80))
     ```
 
+    ### By Storage Type
+    ```python
+    import pulumi
+    import pulumi_ionoscloud as ionoscloud
+
+    example = ionoscloud.compute.get_template(name="H200-M",
+        storage_type="PERFORMANCE")
+    ```
+
 
     :param _builtins.str category: The category of the template.
            
@@ -252,6 +287,7 @@ def get_template_output(category: pulumi.Input[Optional[Optional[_builtins.str]]
     :param _builtins.str name: A name of that resource.
     :param _builtins.float ram: The RAM size in MB.
     :param _builtins.float storage_size: The storage size in GB.
+    :param _builtins.str storage_type: The storage type of the template.
     """
     __args__ = dict()
     __args__['category'] = category
@@ -260,6 +296,7 @@ def get_template_output(category: pulumi.Input[Optional[Optional[_builtins.str]]
     __args__['name'] = name
     __args__['ram'] = ram
     __args__['storageSize'] = storage_size
+    __args__['storageType'] = storage_type
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('ionoscloud:compute/getTemplate:getTemplate', __args__, opts=opts, typ=GetTemplateResult)
     return __ret__.apply(lambda __response__: GetTemplateResult(
@@ -269,4 +306,5 @@ def get_template_output(category: pulumi.Input[Optional[Optional[_builtins.str]]
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
         ram=pulumi.get(__response__, 'ram'),
-        storage_size=pulumi.get(__response__, 'storage_size')))
+        storage_size=pulumi.get(__response__, 'storage_size'),
+        storage_type=pulumi.get(__response__, 'storage_type')))

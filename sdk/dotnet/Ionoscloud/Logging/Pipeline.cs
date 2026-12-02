@@ -36,6 +36,11 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Logging
     ///                 Source = "kubernetes",
     ///                 Tag = "tagexample",
     ///                 Protocol = "http",
+    ///                 Labels = new[]
+    ///                 {
+    ///                     "app",
+    ///                     "namespace",
+    ///                 },
     ///                 Destinations = new[]
     ///                 {
     ///                     new Ionoscloud.Logging.Inputs.PipelineLogDestinationArgs
@@ -131,6 +136,12 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Logging
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+        /// </summary>
+        [Output("statusMessage")]
+        public Output<string> StatusMessage { get; private set; } = null!;
 
         /// <summary>
         /// [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
@@ -272,6 +283,12 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Logging
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+        /// </summary>
+        [Input("statusMessage")]
+        public Input<string>? StatusMessage { get; set; }
 
         /// <summary>
         /// [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.

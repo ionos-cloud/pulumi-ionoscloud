@@ -21,8 +21,14 @@ from .get_maria_db_cluster_v2 import *
 from .get_maria_db_clusters_v2 import *
 from .get_maria_db_versions_v2 import *
 from .get_mongo_cluster import *
+from .get_mongo_cluster_v2 import *
+from .get_mongo_clusters_v2 import *
+from .get_mongo_snapshot_locations_v2 import *
+from .get_mongo_snapshots_v2 import *
 from .get_mongo_template import *
+from .get_mongo_templates_v2 import *
 from .get_mongo_user import *
+from .get_mongo_versions_v2 import *
 from .get_psql_backup_location_v2 import *
 from .get_psql_backups import *
 from .get_psql_backups_v2 import *
@@ -39,6 +45,7 @@ from .in_memory_db_replica_set import *
 from .maria_db_cluster import *
 from .maria_db_cluster_v2 import *
 from .mongo_cluster import *
+from .mongo_cluster_v2 import *
 from .mongo_user import *
 from .psql_cluster import *
 from .psql_cluster_v2 import *

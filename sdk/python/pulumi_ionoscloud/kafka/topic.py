@@ -326,7 +326,7 @@ class Topic(pulumi.CustomResource):
         example_cluster = ionoscloud.kafka.Cluster("example",
             name="example-kafka-cluster",
             location=example.location,
-            version="3.9.0",
+            version="4.0.0",
             size="S",
             connections={
                 "datacenter_id": example.id,
@@ -403,7 +403,7 @@ class Topic(pulumi.CustomResource):
         example_cluster = ionoscloud.kafka.Cluster("example",
             name="example-kafka-cluster",
             location=example.location,
-            version="3.9.0",
+            version="4.0.0",
             size="S",
             connections={
                 "datacenter_id": example.id,

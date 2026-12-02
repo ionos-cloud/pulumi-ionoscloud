@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size).
+// The **Template data source** can be used to search for and return existing templates by providing any of template properties (name, cores, ram, storage_size, storage_type).
 // If a single match is found, it will be returned. If your search results in multiple matches, an error will be returned.
 // When this happens, please refine your search string so that it is specific enough to return only one result.
 //
@@ -116,6 +116,32 @@ import (
 //	}
 //
 // ```
+//
+// ### By Storage Type
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/ionos-cloud/pulumi-ionoscloud/sdk/go/ionoscloud/compute"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := compute.GetTemplate(ctx, &compute.GetTemplateArgs{
+//				Name:        pulumi.StringRef("H200-M"),
+//				StorageType: pulumi.StringRef("PERFORMANCE"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func GetTemplate(ctx *pulumi.Context, args *GetTemplateArgs, opts ...pulumi.InvokeOption) (*GetTemplateResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetTemplateResult
@@ -142,6 +168,8 @@ type GetTemplateArgs struct {
 	Ram *float64 `pulumi:"ram"`
 	// The storage size in GB.
 	StorageSize *float64 `pulumi:"storageSize"`
+	// The storage type of the template.
+	StorageType *string `pulumi:"storageType"`
 }
 
 // A collection of values returned by getTemplate.
@@ -160,6 +188,8 @@ type GetTemplateResult struct {
 	Ram float64 `pulumi:"ram"`
 	// The storage size in GB
 	StorageSize float64 `pulumi:"storageSize"`
+	// The storage type of the template
+	StorageType string `pulumi:"storageType"`
 }
 
 func GetTemplateOutput(ctx *pulumi.Context, args GetTemplateOutputArgs, opts ...pulumi.InvokeOption) GetTemplateResultOutput {
@@ -183,6 +213,8 @@ type GetTemplateOutputArgs struct {
 	Ram pulumi.Float64PtrInput `pulumi:"ram"`
 	// The storage size in GB.
 	StorageSize pulumi.Float64PtrInput `pulumi:"storageSize"`
+	// The storage type of the template.
+	StorageType pulumi.StringPtrInput `pulumi:"storageType"`
 }
 
 func (GetTemplateOutputArgs) ElementType() reflect.Type {
@@ -237,6 +269,11 @@ func (o GetTemplateResultOutput) Ram() pulumi.Float64Output {
 // The storage size in GB
 func (o GetTemplateResultOutput) StorageSize() pulumi.Float64Output {
 	return o.ApplyT(func(v GetTemplateResult) float64 { return v.StorageSize }).(pulumi.Float64Output)
+}
+
+// The storage type of the template
+func (o GetTemplateResultOutput) StorageType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTemplateResult) string { return v.StorageType }).(pulumi.StringOutput)
 }
 
 func init() {

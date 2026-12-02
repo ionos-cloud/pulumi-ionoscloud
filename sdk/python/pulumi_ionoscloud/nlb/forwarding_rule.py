@@ -38,6 +38,7 @@ class ForwardingRuleArgs:
         :param pulumi.Input[_builtins.str] datacenter_id: [string] A Datacenter's UUID.
         :param pulumi.Input[_builtins.str] listener_ip: [string] Listening IP. (inbound)
         :param pulumi.Input[_builtins.int] listener_port: [int] Listening port number. (inbound) (range: 1 to 65535)
+        :param pulumi.Input[_builtins.str] networkloadbalancer_id: [string] Network Load Balancer's UUID.
         :param pulumi.Input[_builtins.str] protocol: [string] Protocol of the balancing.
         :param pulumi.Input[Sequence[pulumi.Input['ForwardingRuleTargetArgs']]] targets: [Set] Array of items in that collection.
         :param pulumi.Input['ForwardingRuleHealthCheckArgs'] health_check: Health check attributes for Network Load Balancer forwarding rule.
@@ -109,6 +110,9 @@ class ForwardingRuleArgs:
     @_builtins.property
     @pulumi.getter(name="networkloadbalancerId")
     def networkloadbalancer_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        [string] Network Load Balancer's UUID.
+        """
         return pulumi.get(self, "networkloadbalancer_id")
 
     @networkloadbalancer_id.setter
@@ -199,6 +203,7 @@ class _ForwardingRuleState:
         :param pulumi.Input[_builtins.int] listener_port: [int] Listening port number. (inbound) (range: 1 to 65535)
         :param pulumi.Input[_builtins.str] location: The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
         :param pulumi.Input[_builtins.str] name: [string] A name of that Network Load Balancer forwarding rule.
+        :param pulumi.Input[_builtins.str] networkloadbalancer_id: [string] Network Load Balancer's UUID.
         :param pulumi.Input[_builtins.str] protocol: [string] Protocol of the balancing.
         :param pulumi.Input[Sequence[pulumi.Input['ForwardingRuleTargetArgs']]] targets: [Set] Array of items in that collection.
         """
@@ -310,6 +315,9 @@ class _ForwardingRuleState:
     @_builtins.property
     @pulumi.getter(name="networkloadbalancerId")
     def networkloadbalancer_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        [string] Network Load Balancer's UUID.
+        """
         return pulumi.get(self, "networkloadbalancer_id")
 
     @networkloadbalancer_id.setter
@@ -480,6 +488,7 @@ class ForwardingRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] listener_port: [int] Listening port number. (inbound) (range: 1 to 65535)
         :param pulumi.Input[_builtins.str] location: The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
         :param pulumi.Input[_builtins.str] name: [string] A name of that Network Load Balancer forwarding rule.
+        :param pulumi.Input[_builtins.str] networkloadbalancer_id: [string] Network Load Balancer's UUID.
         :param pulumi.Input[_builtins.str] protocol: [string] Protocol of the balancing.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ForwardingRuleTargetArgs', 'ForwardingRuleTargetArgsDict', 'outputs.ForwardingRuleTarget']]]] targets: [Set] Array of items in that collection.
         """
@@ -694,6 +703,7 @@ class ForwardingRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] listener_port: [int] Listening port number. (inbound) (range: 1 to 65535)
         :param pulumi.Input[_builtins.str] location: The location of the resource. This field should be used only if you are also using a file configuration and should not be configured otherwise.
         :param pulumi.Input[_builtins.str] name: [string] A name of that Network Load Balancer forwarding rule.
+        :param pulumi.Input[_builtins.str] networkloadbalancer_id: [string] Network Load Balancer's UUID.
         :param pulumi.Input[_builtins.str] protocol: [string] Protocol of the balancing.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ForwardingRuleTargetArgs', 'ForwardingRuleTargetArgsDict', 'outputs.ForwardingRuleTarget']]]] targets: [Set] Array of items in that collection.
         """
@@ -772,6 +782,9 @@ class ForwardingRule(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="networkloadbalancerId")
     def networkloadbalancer_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        [string] Network Load Balancer's UUID.
+        """
         return pulumi.get(self, "networkloadbalancer_id")
 
     @_builtins.property

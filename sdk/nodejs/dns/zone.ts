@@ -36,8 +36,14 @@ import * as utilities from "../utilities";
  * The resource can be imported using the `zoneId`, for example:
  *
  * ```sh
- * terraform import ionoscloud_dns_zone.examplezone_id
+ * $ pulumi import ionoscloud:dns/zone:Zone example zone_id
  * ```
+ *
+ * ### Identity Schema
+ *
+ * #### Required
+ *
+ * * `id` (String) The UUID of the DNS Zone.
  */
 export class Zone extends pulumi.CustomResource {
     /**

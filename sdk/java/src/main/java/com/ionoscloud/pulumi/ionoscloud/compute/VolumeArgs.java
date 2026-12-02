@@ -65,6 +65,21 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
+     * 
+     */
+    @Import(name="cpuHotPlug")
+    private @Nullable Output<Boolean> cpuHotPlug;
+
+    /**
+     * @return (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
+     * 
+     */
+    public Optional<Output<Boolean>> cpuHotPlug() {
+        return Optional.ofNullable(this.cpuHotPlug);
+    }
+
+    /**
      * [string] The ID of a Virtual Data Center.
      * 
      */
@@ -77,6 +92,36 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
      */
     public Output<String> datacenterId() {
         return this.datacenterId;
+    }
+
+    /**
+     * (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
+     * 
+     */
+    @Import(name="discVirtioHotPlug")
+    private @Nullable Output<Boolean> discVirtioHotPlug;
+
+    /**
+     * @return (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
+     * 
+     */
+    public Optional<Output<Boolean>> discVirtioHotPlug() {
+        return Optional.ofNullable(this.discVirtioHotPlug);
+    }
+
+    /**
+     * (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * 
+     */
+    @Import(name="discVirtioHotUnplug")
+    private @Nullable Output<Boolean> discVirtioHotUnplug;
+
+    /**
+     * @return (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * 
+     */
+    public Optional<Output<Boolean>> discVirtioHotUnplug() {
+        return Optional.ofNullable(this.discVirtioHotUnplug);
     }
 
     /**
@@ -185,6 +230,51 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * (Computed)[boolean] Is capable of nic hot plug (no reboot required)
+     * 
+     */
+    @Import(name="nicHotPlug")
+    private @Nullable Output<Boolean> nicHotPlug;
+
+    /**
+     * @return (Computed)[boolean] Is capable of nic hot plug (no reboot required)
+     * 
+     */
+    public Optional<Output<Boolean>> nicHotPlug() {
+        return Optional.ofNullable(this.nicHotPlug);
+    }
+
+    /**
+     * (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
+     * 
+     */
+    @Import(name="nicHotUnplug")
+    private @Nullable Output<Boolean> nicHotUnplug;
+
+    /**
+     * @return (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
+     * 
+     */
+    public Optional<Output<Boolean>> nicHotUnplug() {
+        return Optional.ofNullable(this.nicHotUnplug);
+    }
+
+    /**
+     * (Computed)[boolean] Is capable of memory hot plug (no reboot required)
+     * 
+     */
+    @Import(name="ramHotPlug")
+    private @Nullable Output<Boolean> ramHotPlug;
+
+    /**
+     * @return (Computed)[boolean] Is capable of memory hot plug (no reboot required)
+     * 
+     */
+    public Optional<Output<Boolean>> ramHotPlug() {
+        return Optional.ofNullable(this.ramHotPlug);
+    }
+
+    /**
      * (Computed)[boolean] Indicates if the image requires the legacy BIOS for compatibility or specific needs. During creation, if an image is used, the value will be inherited from the image, regardless of the value set in the plan. Later on, the value can be updated.
      * 
      * &gt; **⚠ WARNING**
@@ -210,18 +300,18 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * [string] The ID of a server.
+     * [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
      * 
      */
-    @Import(name="serverId", required=true)
-    private Output<String> serverId;
+    @Import(name="serverId")
+    private @Nullable Output<String> serverId;
 
     /**
-     * @return [string] The ID of a server.
+     * @return [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
      * 
      */
-    public Output<String> serverId() {
-        return this.serverId;
+    public Optional<Output<String>> serverId() {
+        return Optional.ofNullable(this.serverId);
     }
 
     /**
@@ -290,7 +380,10 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
         this.availabilityZone = $.availabilityZone;
         this.backupUnitId = $.backupUnitId;
         this.bus = $.bus;
+        this.cpuHotPlug = $.cpuHotPlug;
         this.datacenterId = $.datacenterId;
+        this.discVirtioHotPlug = $.discVirtioHotPlug;
+        this.discVirtioHotUnplug = $.discVirtioHotUnplug;
         this.diskType = $.diskType;
         this.exposeSerial = $.exposeSerial;
         this.imageName = $.imageName;
@@ -298,6 +391,9 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
         this.licenceType = $.licenceType;
         this.location = $.location;
         this.name = $.name;
+        this.nicHotPlug = $.nicHotPlug;
+        this.nicHotUnplug = $.nicHotUnplug;
+        this.ramHotPlug = $.ramHotPlug;
         this.requireLegacyBios = $.requireLegacyBios;
         this.serverId = $.serverId;
         this.size = $.size;
@@ -388,6 +484,27 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param cpuHotPlug (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cpuHotPlug(@Nullable Output<Boolean> cpuHotPlug) {
+            $.cpuHotPlug = cpuHotPlug;
+            return this;
+        }
+
+        /**
+         * @param cpuHotPlug (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder cpuHotPlug(Boolean cpuHotPlug) {
+            return cpuHotPlug(Output.of(cpuHotPlug));
+        }
+
+        /**
          * @param datacenterId [string] The ID of a Virtual Data Center.
          * 
          * @return builder
@@ -406,6 +523,48 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder datacenterId(String datacenterId) {
             return datacenterId(Output.of(datacenterId));
+        }
+
+        /**
+         * @param discVirtioHotPlug (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder discVirtioHotPlug(@Nullable Output<Boolean> discVirtioHotPlug) {
+            $.discVirtioHotPlug = discVirtioHotPlug;
+            return this;
+        }
+
+        /**
+         * @param discVirtioHotPlug (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder discVirtioHotPlug(Boolean discVirtioHotPlug) {
+            return discVirtioHotPlug(Output.of(discVirtioHotPlug));
+        }
+
+        /**
+         * @param discVirtioHotUnplug (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder discVirtioHotUnplug(@Nullable Output<Boolean> discVirtioHotUnplug) {
+            $.discVirtioHotUnplug = discVirtioHotUnplug;
+            return this;
+        }
+
+        /**
+         * @param discVirtioHotUnplug (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder discVirtioHotUnplug(Boolean discVirtioHotUnplug) {
+            return discVirtioHotUnplug(Output.of(discVirtioHotUnplug));
         }
 
         /**
@@ -556,6 +715,69 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param nicHotPlug (Computed)[boolean] Is capable of nic hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nicHotPlug(@Nullable Output<Boolean> nicHotPlug) {
+            $.nicHotPlug = nicHotPlug;
+            return this;
+        }
+
+        /**
+         * @param nicHotPlug (Computed)[boolean] Is capable of nic hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nicHotPlug(Boolean nicHotPlug) {
+            return nicHotPlug(Output.of(nicHotPlug));
+        }
+
+        /**
+         * @param nicHotUnplug (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nicHotUnplug(@Nullable Output<Boolean> nicHotUnplug) {
+            $.nicHotUnplug = nicHotUnplug;
+            return this;
+        }
+
+        /**
+         * @param nicHotUnplug (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nicHotUnplug(Boolean nicHotUnplug) {
+            return nicHotUnplug(Output.of(nicHotUnplug));
+        }
+
+        /**
+         * @param ramHotPlug (Computed)[boolean] Is capable of memory hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ramHotPlug(@Nullable Output<Boolean> ramHotPlug) {
+            $.ramHotPlug = ramHotPlug;
+            return this;
+        }
+
+        /**
+         * @param ramHotPlug (Computed)[boolean] Is capable of memory hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ramHotPlug(Boolean ramHotPlug) {
+            return ramHotPlug(Output.of(ramHotPlug));
+        }
+
+        /**
          * @param requireLegacyBios (Computed)[boolean] Indicates if the image requires the legacy BIOS for compatibility or specific needs. During creation, if an image is used, the value will be inherited from the image, regardless of the value set in the plan. Later on, the value can be updated.
          * 
          * &gt; **⚠ WARNING**
@@ -587,18 +809,18 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverId [string] The ID of a server.
+         * @param serverId [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
          * 
          * @return builder
          * 
          */
-        public Builder serverId(Output<String> serverId) {
+        public Builder serverId(@Nullable Output<String> serverId) {
             $.serverId = serverId;
             return this;
         }
 
         /**
-         * @param serverId [string] The ID of a server.
+         * @param serverId [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
          * 
          * @return builder
          * 
@@ -717,9 +939,6 @@ public final class VolumeArgs extends com.pulumi.resources.ResourceArgs {
             }
             if ($.diskType == null) {
                 throw new MissingRequiredPropertyException("VolumeArgs", "diskType");
-            }
-            if ($.serverId == null) {
-                throw new MissingRequiredPropertyException("VolumeArgs", "serverId");
             }
             if ($.size == null) {
                 throw new MissingRequiredPropertyException("VolumeArgs", "size");

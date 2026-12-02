@@ -92,6 +92,10 @@ export interface GetPipelineResult {
      */
     readonly name: string;
     /**
+     * Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+     */
+    readonly statusMessage: string;
+    /**
      * The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
      */
     readonly tcpAddress: string;

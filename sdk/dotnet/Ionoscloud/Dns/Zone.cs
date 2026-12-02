@@ -55,8 +55,14 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Dns
     /// The resource can be imported using the `ZoneId`, for example:
     /// 
     /// ```sh
-    /// terraform import ionoscloud_dns_zone.examplezone_id
+    /// $ pulumi import ionoscloud:dns/zone:Zone example zone_id
     /// ```
+    /// 
+    /// ### Identity Schema
+    /// 
+    /// #### Required
+    /// 
+    /// * `Id` (String) The UUID of the DNS Zone.
     /// </summary>
     [IonoscloudResourceType("ionoscloud:dns/zone:Zone")]
     public partial class Zone : global::Pulumi.CustomResource

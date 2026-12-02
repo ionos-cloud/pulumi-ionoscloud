@@ -34,15 +34,24 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute.Inputs
         [Input("bus")]
         public Input<string>? Bus { get; set; }
 
+        /// <summary>
+        /// Is capable of CPU hot plug (no reboot required)
+        /// </summary>
         [Input("cpuHotPlug")]
         public Input<bool>? CpuHotPlug { get; set; }
 
         [Input("deviceNumber")]
         public Input<int>? DeviceNumber { get; set; }
 
+        /// <summary>
+        /// Is capable of Virt-IO drive hot plug (no reboot required)
+        /// </summary>
         [Input("discVirtioHotPlug")]
         public Input<bool>? DiscVirtioHotPlug { get; set; }
 
+        /// <summary>
+        /// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+        /// </summary>
         [Input("discVirtioHotUnplug")]
         public Input<bool>? DiscVirtioHotUnplug { get; set; }
 
@@ -67,15 +76,24 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute.Inputs
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// Is capable of nic hot plug (no reboot required)
+        /// </summary>
         [Input("nicHotPlug")]
         public Input<bool>? NicHotPlug { get; set; }
 
+        /// <summary>
+        /// Is capable of nic hot unplug (no reboot required)
+        /// </summary>
         [Input("nicHotUnplug")]
         public Input<bool>? NicHotUnplug { get; set; }
 
         [Input("pciSlot")]
         public Input<int>? PciSlot { get; set; }
 
+        /// <summary>
+        /// Is capable of memory hot plug (no reboot required)
+        /// </summary>
         [Input("ramHotPlug")]
         public Input<bool>? RamHotPlug { get; set; }
 

@@ -43,7 +43,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Kafka
     ///     {
     ///         Name = "example-kafka-cluster",
     ///         Location = "de/fra",
-    ///         Version = "3.9.0",
+    ///         Version = "4.0.0",
     ///         Size = "S",
     ///         Connections = new Ionoscloud.Kafka.Inputs.ClusterConnectionsArgs
     ///         {
@@ -105,7 +105,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Kafka
         public Output<string> Size { get; private set; } = null!;
 
         /// <summary>
-        /// [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+        /// [string] Version of the Kafka Cluster. Possible values: `4.0.0`
         /// </summary>
         [Output("version")]
         public Output<string> Version { get; private set; } = null!;
@@ -182,7 +182,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Kafka
         public Input<string> Size { get; set; } = null!;
 
         /// <summary>
-        /// [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+        /// [string] Version of the Kafka Cluster. Possible values: `4.0.0`
         /// </summary>
         [Input("version", required: true)]
         public Input<string> Version { get; set; } = null!;
@@ -234,7 +234,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Kafka
         public Input<string>? Size { get; set; }
 
         /// <summary>
-        /// [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+        /// [string] Version of the Kafka Cluster. Possible values: `4.0.0`
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }

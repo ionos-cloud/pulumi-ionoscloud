@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Record{}
 	case "ionoscloud:dns/zone:Zone":
 		r = &Zone{}
+	case "ionoscloud:dns/zoneDnssec:ZoneDnssec":
+		r = &ZoneDnssec{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -46,6 +48,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"ionoscloud",
 		"dns/zone",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"ionoscloud",
+		"dns/zoneDnssec",
 		&module{version},
 	)
 }

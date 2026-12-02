@@ -71,9 +71,17 @@ public final class ServerVolumeArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.bus);
     }
 
+    /**
+     * Is capable of CPU hot plug (no reboot required)
+     * 
+     */
     @Import(name="cpuHotPlug")
     private @Nullable Output<Boolean> cpuHotPlug;
 
+    /**
+     * @return Is capable of CPU hot plug (no reboot required)
+     * 
+     */
     public Optional<Output<Boolean>> cpuHotPlug() {
         return Optional.ofNullable(this.cpuHotPlug);
     }
@@ -85,16 +93,32 @@ public final class ServerVolumeArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.deviceNumber);
     }
 
+    /**
+     * Is capable of Virt-IO drive hot plug (no reboot required)
+     * 
+     */
     @Import(name="discVirtioHotPlug")
     private @Nullable Output<Boolean> discVirtioHotPlug;
 
+    /**
+     * @return Is capable of Virt-IO drive hot plug (no reboot required)
+     * 
+     */
     public Optional<Output<Boolean>> discVirtioHotPlug() {
         return Optional.ofNullable(this.discVirtioHotPlug);
     }
 
+    /**
+     * Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * 
+     */
     @Import(name="discVirtioHotUnplug")
     private @Nullable Output<Boolean> discVirtioHotUnplug;
 
+    /**
+     * @return Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * 
+     */
     public Optional<Output<Boolean>> discVirtioHotUnplug() {
         return Optional.ofNullable(this.discVirtioHotUnplug);
     }
@@ -174,16 +198,32 @@ public final class ServerVolumeArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * Is capable of nic hot plug (no reboot required)
+     * 
+     */
     @Import(name="nicHotPlug")
     private @Nullable Output<Boolean> nicHotPlug;
 
+    /**
+     * @return Is capable of nic hot plug (no reboot required)
+     * 
+     */
     public Optional<Output<Boolean>> nicHotPlug() {
         return Optional.ofNullable(this.nicHotPlug);
     }
 
+    /**
+     * Is capable of nic hot unplug (no reboot required)
+     * 
+     */
     @Import(name="nicHotUnplug")
     private @Nullable Output<Boolean> nicHotUnplug;
 
+    /**
+     * @return Is capable of nic hot unplug (no reboot required)
+     * 
+     */
     public Optional<Output<Boolean>> nicHotUnplug() {
         return Optional.ofNullable(this.nicHotUnplug);
     }
@@ -195,9 +235,17 @@ public final class ServerVolumeArgs extends com.pulumi.resources.ResourceArgs {
         return Optional.ofNullable(this.pciSlot);
     }
 
+    /**
+     * Is capable of memory hot plug (no reboot required)
+     * 
+     */
     @Import(name="ramHotPlug")
     private @Nullable Output<Boolean> ramHotPlug;
 
+    /**
+     * @return Is capable of memory hot plug (no reboot required)
+     * 
+     */
     public Optional<Output<Boolean>> ramHotPlug() {
         return Optional.ofNullable(this.ramHotPlug);
     }
@@ -410,11 +458,23 @@ public final class ServerVolumeArgs extends com.pulumi.resources.ResourceArgs {
             return bus(Output.of(bus));
         }
 
+        /**
+         * @param cpuHotPlug Is capable of CPU hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
         public Builder cpuHotPlug(@Nullable Output<Boolean> cpuHotPlug) {
             $.cpuHotPlug = cpuHotPlug;
             return this;
         }
 
+        /**
+         * @param cpuHotPlug Is capable of CPU hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
         public Builder cpuHotPlug(Boolean cpuHotPlug) {
             return cpuHotPlug(Output.of(cpuHotPlug));
         }
@@ -428,20 +488,44 @@ public final class ServerVolumeArgs extends com.pulumi.resources.ResourceArgs {
             return deviceNumber(Output.of(deviceNumber));
         }
 
+        /**
+         * @param discVirtioHotPlug Is capable of Virt-IO drive hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
         public Builder discVirtioHotPlug(@Nullable Output<Boolean> discVirtioHotPlug) {
             $.discVirtioHotPlug = discVirtioHotPlug;
             return this;
         }
 
+        /**
+         * @param discVirtioHotPlug Is capable of Virt-IO drive hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
         public Builder discVirtioHotPlug(Boolean discVirtioHotPlug) {
             return discVirtioHotPlug(Output.of(discVirtioHotPlug));
         }
 
+        /**
+         * @param discVirtioHotUnplug Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+         * 
+         * @return builder
+         * 
+         */
         public Builder discVirtioHotUnplug(@Nullable Output<Boolean> discVirtioHotUnplug) {
             $.discVirtioHotUnplug = discVirtioHotUnplug;
             return this;
         }
 
+        /**
+         * @param discVirtioHotUnplug Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+         * 
+         * @return builder
+         * 
+         */
         public Builder discVirtioHotUnplug(Boolean discVirtioHotUnplug) {
             return discVirtioHotUnplug(Output.of(discVirtioHotUnplug));
         }
@@ -547,20 +631,44 @@ public final class ServerVolumeArgs extends com.pulumi.resources.ResourceArgs {
             return name(Output.of(name));
         }
 
+        /**
+         * @param nicHotPlug Is capable of nic hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
         public Builder nicHotPlug(@Nullable Output<Boolean> nicHotPlug) {
             $.nicHotPlug = nicHotPlug;
             return this;
         }
 
+        /**
+         * @param nicHotPlug Is capable of nic hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
         public Builder nicHotPlug(Boolean nicHotPlug) {
             return nicHotPlug(Output.of(nicHotPlug));
         }
 
+        /**
+         * @param nicHotUnplug Is capable of nic hot unplug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
         public Builder nicHotUnplug(@Nullable Output<Boolean> nicHotUnplug) {
             $.nicHotUnplug = nicHotUnplug;
             return this;
         }
 
+        /**
+         * @param nicHotUnplug Is capable of nic hot unplug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
         public Builder nicHotUnplug(Boolean nicHotUnplug) {
             return nicHotUnplug(Output.of(nicHotUnplug));
         }
@@ -574,11 +682,23 @@ public final class ServerVolumeArgs extends com.pulumi.resources.ResourceArgs {
             return pciSlot(Output.of(pciSlot));
         }
 
+        /**
+         * @param ramHotPlug Is capable of memory hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
         public Builder ramHotPlug(@Nullable Output<Boolean> ramHotPlug) {
             $.ramHotPlug = ramHotPlug;
             return this;
         }
 
+        /**
+         * @param ramHotPlug Is capable of memory hot plug (no reboot required)
+         * 
+         * @return builder
+         * 
+         */
         public Builder ramHotPlug(Boolean ramHotPlug) {
             return ramHotPlug(Output.of(ramHotPlug));
         }

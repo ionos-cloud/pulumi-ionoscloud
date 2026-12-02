@@ -677,11 +677,14 @@ type GpuServerVolume struct {
 	// The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
 	BackupUnitId *string `pulumi:"backupUnitId"`
 	// The UUID of the attached server.
-	BootServer          *string `pulumi:"bootServer"`
-	Bus                 *string `pulumi:"bus"`
-	CpuHotPlug          *bool   `pulumi:"cpuHotPlug"`
-	DeviceNumber        *int    `pulumi:"deviceNumber"`
-	DiscVirtioHotPlug   *bool   `pulumi:"discVirtioHotPlug"`
+	BootServer *string `pulumi:"bootServer"`
+	Bus        *string `pulumi:"bus"`
+	// Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug   *bool `pulumi:"cpuHotPlug"`
+	DeviceNumber *int  `pulumi:"deviceNumber"`
+	// Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug *bool `pulumi:"discVirtioHotPlug"`
+	// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 	DiscVirtioHotUnplug *bool   `pulumi:"discVirtioHotUnplug"`
 	DiskType            *string `pulumi:"diskType"`
 	// If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
@@ -689,11 +692,14 @@ type GpuServerVolume struct {
 	// [string] Sets the OS type of the server.
 	LicenceType *string `pulumi:"licenceType"`
 	// [string] The name of the server.
-	Name         *string `pulumi:"name"`
-	NicHotPlug   *bool   `pulumi:"nicHotPlug"`
-	NicHotUnplug *bool   `pulumi:"nicHotUnplug"`
-	PciSlot      *int    `pulumi:"pciSlot"`
-	RamHotPlug   *bool   `pulumi:"ramHotPlug"`
+	Name *string `pulumi:"name"`
+	// Is capable of nic hot plug (no reboot required)
+	NicHotPlug *bool `pulumi:"nicHotPlug"`
+	// Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug *bool `pulumi:"nicHotUnplug"`
+	PciSlot      *int  `pulumi:"pciSlot"`
+	// Is capable of memory hot plug (no reboot required)
+	RamHotPlug *bool `pulumi:"ramHotPlug"`
 	// Indicates if the image requires the legacy BIOS for compatibility or specific needs.
 	RequireLegacyBios *bool `pulumi:"requireLegacyBios"`
 	// The cloud-init configuration for the volume as base64 encoded string. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' that has cloud-init compatibility in conjunction with this property.
@@ -717,11 +723,14 @@ type GpuServerVolumeArgs struct {
 	// The uuid of the Backup Unit that user has access to. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' in conjunction with this property.
 	BackupUnitId pulumi.StringPtrInput `pulumi:"backupUnitId"`
 	// The UUID of the attached server.
-	BootServer          pulumi.StringPtrInput `pulumi:"bootServer"`
-	Bus                 pulumi.StringPtrInput `pulumi:"bus"`
-	CpuHotPlug          pulumi.BoolPtrInput   `pulumi:"cpuHotPlug"`
-	DeviceNumber        pulumi.IntPtrInput    `pulumi:"deviceNumber"`
-	DiscVirtioHotPlug   pulumi.BoolPtrInput   `pulumi:"discVirtioHotPlug"`
+	BootServer pulumi.StringPtrInput `pulumi:"bootServer"`
+	Bus        pulumi.StringPtrInput `pulumi:"bus"`
+	// Is capable of CPU hot plug (no reboot required)
+	CpuHotPlug   pulumi.BoolPtrInput `pulumi:"cpuHotPlug"`
+	DeviceNumber pulumi.IntPtrInput  `pulumi:"deviceNumber"`
+	// Is capable of Virt-IO drive hot plug (no reboot required)
+	DiscVirtioHotPlug pulumi.BoolPtrInput `pulumi:"discVirtioHotPlug"`
+	// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 	DiscVirtioHotUnplug pulumi.BoolPtrInput   `pulumi:"discVirtioHotUnplug"`
 	DiskType            pulumi.StringPtrInput `pulumi:"diskType"`
 	// If set to `true` will expose the serial id of the disk attached to the server. If set to `false` will not expose the serial id. Some operating systems or software solutions require the serial id to be exposed to work properly. Exposing the serial can influence licensed software (e.g. Windows) behavior
@@ -729,11 +738,14 @@ type GpuServerVolumeArgs struct {
 	// [string] Sets the OS type of the server.
 	LicenceType pulumi.StringPtrInput `pulumi:"licenceType"`
 	// [string] The name of the server.
-	Name         pulumi.StringPtrInput `pulumi:"name"`
-	NicHotPlug   pulumi.BoolPtrInput   `pulumi:"nicHotPlug"`
-	NicHotUnplug pulumi.BoolPtrInput   `pulumi:"nicHotUnplug"`
-	PciSlot      pulumi.IntPtrInput    `pulumi:"pciSlot"`
-	RamHotPlug   pulumi.BoolPtrInput   `pulumi:"ramHotPlug"`
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Is capable of nic hot plug (no reboot required)
+	NicHotPlug pulumi.BoolPtrInput `pulumi:"nicHotPlug"`
+	// Is capable of nic hot unplug (no reboot required)
+	NicHotUnplug pulumi.BoolPtrInput `pulumi:"nicHotUnplug"`
+	PciSlot      pulumi.IntPtrInput  `pulumi:"pciSlot"`
+	// Is capable of memory hot plug (no reboot required)
+	RamHotPlug pulumi.BoolPtrInput `pulumi:"ramHotPlug"`
 	// Indicates if the image requires the legacy BIOS for compatibility or specific needs.
 	RequireLegacyBios pulumi.BoolPtrInput `pulumi:"requireLegacyBios"`
 	// The cloud-init configuration for the volume as base64 encoded string. The property is immutable and is only allowed to be set on a new volume creation. It is mandatory to provide either 'public image' or 'imageAlias' that has cloud-init compatibility in conjunction with this property.
@@ -836,6 +848,7 @@ func (o GpuServerVolumeOutput) Bus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GpuServerVolume) *string { return v.Bus }).(pulumi.StringPtrOutput)
 }
 
+// Is capable of CPU hot plug (no reboot required)
 func (o GpuServerVolumeOutput) CpuHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GpuServerVolume) *bool { return v.CpuHotPlug }).(pulumi.BoolPtrOutput)
 }
@@ -844,10 +857,12 @@ func (o GpuServerVolumeOutput) DeviceNumber() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GpuServerVolume) *int { return v.DeviceNumber }).(pulumi.IntPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot plug (no reboot required)
 func (o GpuServerVolumeOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GpuServerVolume) *bool { return v.DiscVirtioHotPlug }).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o GpuServerVolumeOutput) DiscVirtioHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GpuServerVolume) *bool { return v.DiscVirtioHotUnplug }).(pulumi.BoolPtrOutput)
 }
@@ -871,10 +886,12 @@ func (o GpuServerVolumeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GpuServerVolume) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// Is capable of nic hot plug (no reboot required)
 func (o GpuServerVolumeOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GpuServerVolume) *bool { return v.NicHotPlug }).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of nic hot unplug (no reboot required)
 func (o GpuServerVolumeOutput) NicHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GpuServerVolume) *bool { return v.NicHotUnplug }).(pulumi.BoolPtrOutput)
 }
@@ -883,6 +900,7 @@ func (o GpuServerVolumeOutput) PciSlot() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GpuServerVolume) *int { return v.PciSlot }).(pulumi.IntPtrOutput)
 }
 
+// Is capable of memory hot plug (no reboot required)
 func (o GpuServerVolumeOutput) RamHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GpuServerVolume) *bool { return v.RamHotPlug }).(pulumi.BoolPtrOutput)
 }
@@ -960,6 +978,7 @@ func (o GpuServerVolumePtrOutput) Bus() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Is capable of CPU hot plug (no reboot required)
 func (o GpuServerVolumePtrOutput) CpuHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GpuServerVolume) *bool {
 		if v == nil {
@@ -978,6 +997,7 @@ func (o GpuServerVolumePtrOutput) DeviceNumber() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot plug (no reboot required)
 func (o GpuServerVolumePtrOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GpuServerVolume) *bool {
 		if v == nil {
@@ -987,6 +1007,7 @@ func (o GpuServerVolumePtrOutput) DiscVirtioHotPlug() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
 func (o GpuServerVolumePtrOutput) DiscVirtioHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GpuServerVolume) *bool {
 		if v == nil {
@@ -1035,6 +1056,7 @@ func (o GpuServerVolumePtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Is capable of nic hot plug (no reboot required)
 func (o GpuServerVolumePtrOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GpuServerVolume) *bool {
 		if v == nil {
@@ -1044,6 +1066,7 @@ func (o GpuServerVolumePtrOutput) NicHotPlug() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Is capable of nic hot unplug (no reboot required)
 func (o GpuServerVolumePtrOutput) NicHotUnplug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GpuServerVolume) *bool {
 		if v == nil {
@@ -1062,6 +1085,7 @@ func (o GpuServerVolumePtrOutput) PciSlot() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Is capable of memory hot plug (no reboot required)
 func (o GpuServerVolumePtrOutput) RamHotPlug() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GpuServerVolume) *bool {
 		if v == nil {

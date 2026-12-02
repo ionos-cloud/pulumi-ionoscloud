@@ -25,6 +25,10 @@ import * as utilities from "../utilities";
  *             source: "kubernetes",
  *             tag: "tagexample",
  *             protocol: "http",
+ *             labels: [
+ *                 "app",
+ *                 "namespace",
+ *             ],
  *             destinations: [{
  *                 type: "loki",
  *                 retentionInDays: 7,
@@ -118,6 +122,10 @@ export class Pipeline extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+     */
+    declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
+    /**
      * [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
      */
     declare public /*out*/ readonly tcpAddress: pulumi.Output<string>;
@@ -141,6 +149,7 @@ export class Pipeline extends pulumi.CustomResource {
             resourceInputs["location"] = state?.location;
             resourceInputs["logs"] = state?.logs;
             resourceInputs["name"] = state?.name;
+            resourceInputs["statusMessage"] = state?.statusMessage;
             resourceInputs["tcpAddress"] = state?.tcpAddress;
         } else {
             const args = argsOrState as PipelineArgs | undefined;
@@ -153,6 +162,7 @@ export class Pipeline extends pulumi.CustomResource {
             resourceInputs["grafanaAddress"] = undefined /*out*/;
             resourceInputs["httpAddress"] = undefined /*out*/;
             resourceInputs["key"] = undefined /*out*/;
+            resourceInputs["statusMessage"] = undefined /*out*/;
             resourceInputs["tcpAddress"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -190,6 +200,10 @@ export interface PipelineState {
      * [string] The name of the Logging pipeline.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+     */
+    statusMessage?: pulumi.Input<string | undefined>;
     /**
      * [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
      */

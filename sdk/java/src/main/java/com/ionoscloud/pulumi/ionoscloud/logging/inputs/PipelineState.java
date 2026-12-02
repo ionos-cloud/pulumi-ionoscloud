@@ -108,6 +108,21 @@ public final class PipelineState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+     * 
+     */
+    @Import(name="statusMessage")
+    private @Nullable Output<String> statusMessage;
+
+    /**
+     * @return [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+     * 
+     */
+    public Optional<Output<String>> statusMessage() {
+        return Optional.ofNullable(this.statusMessage);
+    }
+
+    /**
      * [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
      * 
      */
@@ -131,6 +146,7 @@ public final class PipelineState extends com.pulumi.resources.ResourceArgs {
         this.location = $.location;
         this.logs = $.logs;
         this.name = $.name;
+        this.statusMessage = $.statusMessage;
         this.tcpAddress = $.tcpAddress;
     }
 
@@ -286,6 +302,27 @@ public final class PipelineState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param statusMessage [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder statusMessage(@Nullable Output<String> statusMessage) {
+            $.statusMessage = statusMessage;
+            return this;
+        }
+
+        /**
+         * @param statusMessage [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder statusMessage(String statusMessage) {
+            return statusMessage(Output.of(statusMessage));
         }
 
         /**

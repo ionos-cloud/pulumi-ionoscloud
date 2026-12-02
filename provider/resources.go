@@ -371,6 +371,24 @@ func Provider() tfbridge.ProviderInfo {
 				Tok:  tfbridge.MakeDataSource(mainPkg, dbaasModule, "getMongoTemplate"),
 				Docs: &tfbridge.DocInfo{Source: "dbaas_mongo_template.md"},
 			},
+			"ionoscloud_mongo_cluster_v2": {
+				Tok: tfbridge.MakeDataSource(mainPkg, dbaasModule, "getMongoClusterV2"),
+			},
+			"ionoscloud_mongo_clusters_v2": {
+				Tok: tfbridge.MakeDataSource(mainPkg, dbaasModule, "getMongoClustersV2"),
+			},
+			"ionoscloud_mongo_snapshots_v2": {
+				Tok: tfbridge.MakeDataSource(mainPkg, dbaasModule, "getMongoSnapshotsV2"),
+			},
+			"ionoscloud_mongo_snapshot_locations_v2": {
+				Tok: tfbridge.MakeDataSource(mainPkg, dbaasModule, "getMongoSnapshotLocationsV2"),
+			},
+			"ionoscloud_mongo_templates_v2": {
+				Tok: tfbridge.MakeDataSource(mainPkg, dbaasModule, "getMongoTemplatesV2"),
+			},
+			"ionoscloud_mongo_versions_v2": {
+				Tok: tfbridge.MakeDataSource(mainPkg, dbaasModule, "getMongoVersionsV2"),
+			},
 			"ionoscloud_mariadb_cluster": {
 				Tok:  tfbridge.MakeDataSource(mainPkg, dbaasModule, "getMariaDBCluster"),
 				Docs: &tfbridge.DocInfo{Source: "dbaas_mariadb_cluster.md"},
@@ -479,6 +497,9 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"ionoscloud_dns_record": {
 				Tok: tfbridge.MakeDataSource(mainPkg, dnsModule, "getRecord"),
+			},
+			"ionoscloud_dns_zone_dnssec": {
+				Tok: tfbridge.MakeDataSource(mainPkg, dnsModule, "getZoneDnssec"),
 			},
 			"ionoscloud_container_registry": {
 				Tok: tfbridge.MakeDataSource(mainPkg, cregModule, "getRegistry"),
@@ -629,6 +650,10 @@ func Provider() tfbridge.ProviderInfo {
 				Tok:  tfbridge.MakeResource(mainPkg, dbaasModule, "MongoUser"),
 				Docs: &tfbridge.DocInfo{Source: "dbaas_mongo_user.md"},
 			},
+			"ionoscloud_mongo_cluster_v2": {
+				Tok:  tfbridge.MakeResource(mainPkg, dbaasModule, "MongoClusterV2"),
+				Docs: &tfbridge.DocInfo{Source: "mongo_cluster_v2.md"},
+			},
 			"ionoscloud_mariadb_cluster": {
 				Tok:  tfbridge.MakeResource(mainPkg, dbaasModule, "MariaDBCluster"),
 				Docs: &tfbridge.DocInfo{Source: "dbaas_mariadb_cluster.md"},
@@ -690,6 +715,9 @@ func Provider() tfbridge.ProviderInfo {
 			},
 			"ionoscloud_dns_record": {
 				Tok: tfbridge.MakeResource(mainPkg, dnsModule, "Record"),
+			},
+			"ionoscloud_dns_zone_dnssec": {
+				Tok: tfbridge.MakeResource(mainPkg, dnsModule, "ZoneDnssec"),
 			},
 			"ionoscloud_container_registry": {
 				Tok: tfbridge.MakeResource(mainPkg, cregModule, "Registry"),

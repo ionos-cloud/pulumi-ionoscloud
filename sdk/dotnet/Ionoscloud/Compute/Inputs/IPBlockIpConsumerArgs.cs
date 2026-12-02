@@ -22,6 +22,9 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Compute.Inputs
         [Input("ip")]
         public Input<string>? Ip { get; set; }
 
+        /// <summary>
+        /// &gt; **Note:** `pulumi preview -generate-config-out` writes one empty `IpConsumers {}` block per entry of this computed attribute. The blocks plan as a no-op and can be removed from the generated configuration.
+        /// </summary>
         [Input("k8sClusterUuid")]
         public Input<string>? K8sClusterUuid { get; set; }
 

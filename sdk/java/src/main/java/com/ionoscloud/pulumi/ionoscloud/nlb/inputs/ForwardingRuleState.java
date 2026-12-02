@@ -124,9 +124,17 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * [string] Network Load Balancer&#39;s UUID.
+     * 
+     */
     @Import(name="networkloadbalancerId")
     private @Nullable Output<String> networkloadbalancerId;
 
+    /**
+     * @return [string] Network Load Balancer&#39;s UUID.
+     * 
+     */
     public Optional<Output<String>> networkloadbalancerId() {
         return Optional.ofNullable(this.networkloadbalancerId);
     }
@@ -341,11 +349,23 @@ public final class ForwardingRuleState extends com.pulumi.resources.ResourceArgs
             return name(Output.of(name));
         }
 
+        /**
+         * @param networkloadbalancerId [string] Network Load Balancer&#39;s UUID.
+         * 
+         * @return builder
+         * 
+         */
         public Builder networkloadbalancerId(@Nullable Output<String> networkloadbalancerId) {
             $.networkloadbalancerId = networkloadbalancerId;
             return this;
         }
 
+        /**
+         * @param networkloadbalancerId [string] Network Load Balancer&#39;s UUID.
+         * 
+         * @return builder
+         * 
+         */
         public Builder networkloadbalancerId(String networkloadbalancerId) {
             return networkloadbalancerId(Output.of(networkloadbalancerId));
         }

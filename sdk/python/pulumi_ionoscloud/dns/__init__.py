@@ -8,5 +8,9 @@ import typing
 # Export this package's modules as members:
 from .get_record import *
 from .get_zone import *
+from .get_zone_dnssec import *
 from .record import *
 from .zone import *
+from .zone_dnssec import *
+from ._inputs import *
+from . import outputs

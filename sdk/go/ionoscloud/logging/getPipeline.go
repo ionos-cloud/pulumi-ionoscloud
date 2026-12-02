@@ -104,6 +104,8 @@ type LookupPipelineResult struct {
 	Logs []GetPipelineLog `pulumi:"logs"`
 	// The name of the Logging pipeline.
 	Name string `pulumi:"name"`
+	// Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+	StatusMessage string `pulumi:"statusMessage"`
 	// The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
 	TcpAddress string `pulumi:"tcpAddress"`
 }
@@ -171,6 +173,11 @@ func (o LookupPipelineResultOutput) Logs() GetPipelineLogArrayOutput {
 // The name of the Logging pipeline.
 func (o LookupPipelineResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupPipelineResult) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+func (o LookupPipelineResultOutput) StatusMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupPipelineResult) string { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
 // The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.

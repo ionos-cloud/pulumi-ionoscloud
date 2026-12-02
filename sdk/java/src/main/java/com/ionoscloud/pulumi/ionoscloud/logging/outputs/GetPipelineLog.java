@@ -19,7 +19,12 @@ public final class GetPipelineLog {
      */
     private List<GetPipelineLogDestination> destinations;
     /**
-     * @return [string] &#34;Protocol to use as intake. Possible values are: http, tcp.&#34;
+     * @return [set] Custom labels to filter and report logs.
+     * 
+     */
+    private List<String> labels;
+    /**
+     * @return [string] &#34;Protocol to use as intake. Possible values are: http, tcp, otlp.&#34;
      * 
      */
     private String protocol;
@@ -48,7 +53,14 @@ public final class GetPipelineLog {
         return this.destinations;
     }
     /**
-     * @return [string] &#34;Protocol to use as intake. Possible values are: http, tcp.&#34;
+     * @return [set] Custom labels to filter and report logs.
+     * 
+     */
+    public List<String> labels() {
+        return this.labels;
+    }
+    /**
+     * @return [string] &#34;Protocol to use as intake. Possible values are: http, tcp, otlp.&#34;
      * 
      */
     public String protocol() {
@@ -86,6 +98,7 @@ public final class GetPipelineLog {
     @CustomType.Builder
     public static final class Builder {
         private List<GetPipelineLogDestination> destinations;
+        private List<String> labels;
         private String protocol;
         private Boolean public_;
         private String source;
@@ -94,6 +107,7 @@ public final class GetPipelineLog {
         public Builder(GetPipelineLog defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.destinations = defaults.destinations;
+    	      this.labels = defaults.labels;
     	      this.protocol = defaults.protocol;
     	      this.public_ = defaults.public_;
     	      this.source = defaults.source;
@@ -110,6 +124,17 @@ public final class GetPipelineLog {
         }
         public Builder destinations(GetPipelineLogDestination... destinations) {
             return destinations(List.of(destinations));
+        }
+        @CustomType.Setter
+        public Builder labels(List<String> labels) {
+            if (labels == null) {
+              throw new MissingRequiredPropertyException("GetPipelineLog", "labels");
+            }
+            this.labels = labels;
+            return this;
+        }
+        public Builder labels(String... labels) {
+            return labels(List.of(labels));
         }
         @CustomType.Setter
         public Builder protocol(String protocol) {
@@ -146,6 +171,7 @@ public final class GetPipelineLog {
         public GetPipelineLog build() {
             final var _resultValue = new GetPipelineLog();
             _resultValue.destinations = destinations;
+            _resultValue.labels = labels;
             _resultValue.protocol = protocol;
             _resultValue.public_ = public_;
             _resultValue.source = source;

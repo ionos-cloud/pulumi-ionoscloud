@@ -83,6 +83,7 @@ class _PipelineState:
                  location: pulumi.Input[Optional[_builtins.str]] = None,
                  logs: pulumi.Input[Optional[Sequence[pulumi.Input['PipelineLogArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 status_message: pulumi.Input[Optional[_builtins.str]] = None,
                  tcp_address: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Pipeline resources.
@@ -93,6 +94,7 @@ class _PipelineState:
         :param pulumi.Input[_builtins.str] location: [string] The location of the Logging pipeline. Default: `de/txl`. Available locations: `de/fra`, `de/fra/1`, `de/fra/2`, `de/txl`, `es/vit`, `gb/lhr`, `fr/par`. If this is not set and if no value is provided for the `IONOS_API_URL_LOGGING` env var, the default `location` will be: `de/txl`.
         :param pulumi.Input[Sequence[pulumi.Input['PipelineLogArgs']]] logs: [list] Pipeline logs, a list that contains elements with the following structure:
         :param pulumi.Input[_builtins.str] name: [string] The name of the Logging pipeline.
+        :param pulumi.Input[_builtins.str] status_message: [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
         :param pulumi.Input[_builtins.str] tcp_address: [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
         """
         if grafana_address is not None:
@@ -107,6 +109,8 @@ class _PipelineState:
             pulumi.set(__self__, "logs", logs)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if status_message is not None:
+            pulumi.set(__self__, "status_message", status_message)
         if tcp_address is not None:
             pulumi.set(__self__, "tcp_address", tcp_address)
 
@@ -183,6 +187,18 @@ class _PipelineState:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+        """
+        return pulumi.get(self, "status_message")
+
+    @status_message.setter
+    def status_message(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status_message", value)
+
+    @_builtins.property
     @pulumi.getter(name="tcpAddress")
     def tcp_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -224,6 +240,10 @@ class Pipeline(pulumi.CustomResource):
                     "source": "kubernetes",
                     "tag": "tagexample",
                     "protocol": "http",
+                    "labels": [
+                        "app",
+                        "namespace",
+                    ],
                     "destinations": [{
                         "type": "loki",
                         "retention_in_days": 7,
@@ -295,6 +315,10 @@ class Pipeline(pulumi.CustomResource):
                     "source": "kubernetes",
                     "tag": "tagexample",
                     "protocol": "http",
+                    "labels": [
+                        "app",
+                        "namespace",
+                    ],
                     "destinations": [{
                         "type": "loki",
                         "retention_in_days": 7,
@@ -370,6 +394,7 @@ class Pipeline(pulumi.CustomResource):
             __props__.__dict__["grafana_address"] = None
             __props__.__dict__["http_address"] = None
             __props__.__dict__["key"] = None
+            __props__.__dict__["status_message"] = None
             __props__.__dict__["tcp_address"] = None
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["key"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
@@ -389,6 +414,7 @@ class Pipeline(pulumi.CustomResource):
             location: pulumi.Input[Optional[_builtins.str]] = None,
             logs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PipelineLogArgs', 'PipelineLogArgsDict', 'outputs.PipelineLog']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            status_message: pulumi.Input[Optional[_builtins.str]] = None,
             tcp_address: pulumi.Input[Optional[_builtins.str]] = None) -> 'Pipeline':
         """
         Get an existing Pipeline resource's state with the given name, id, and optional extra
@@ -403,6 +429,7 @@ class Pipeline(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] location: [string] The location of the Logging pipeline. Default: `de/txl`. Available locations: `de/fra`, `de/fra/1`, `de/fra/2`, `de/txl`, `es/vit`, `gb/lhr`, `fr/par`. If this is not set and if no value is provided for the `IONOS_API_URL_LOGGING` env var, the default `location` will be: `de/txl`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['PipelineLogArgs', 'PipelineLogArgsDict', 'outputs.PipelineLog']]]] logs: [list] Pipeline logs, a list that contains elements with the following structure:
         :param pulumi.Input[_builtins.str] name: [string] The name of the Logging pipeline.
+        :param pulumi.Input[_builtins.str] status_message: [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
         :param pulumi.Input[_builtins.str] tcp_address: [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -415,6 +442,7 @@ class Pipeline(pulumi.CustomResource):
         __props__.__dict__["location"] = location
         __props__.__dict__["logs"] = logs
         __props__.__dict__["name"] = name
+        __props__.__dict__["status_message"] = status_message
         __props__.__dict__["tcp_address"] = tcp_address
         return Pipeline(resource_name, opts=opts, __props__=__props__)
 
@@ -465,6 +493,14 @@ class Pipeline(pulumi.CustomResource):
         [string] The name of the Logging pipeline.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> pulumi.Output[_builtins.str]:
+        """
+        [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+        """
+        return pulumi.get(self, "status_message")
 
     @_builtins.property
     @pulumi.getter(name="tcpAddress")

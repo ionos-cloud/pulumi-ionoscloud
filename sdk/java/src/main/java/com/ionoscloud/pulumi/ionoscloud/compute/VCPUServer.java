@@ -161,7 +161,7 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * Resource VCPU Server can be imported using the `resource id` and the `datacenter id`, for example, passing only resource id and datacenter id means that the first nic found linked to the server will be attached to it.
+ * Resource VCPU Server can be imported using the `resource id` and the `datacenter id`. Passing only the datacenter id and the resource id imports the server without an inline &lt;span pulumi-lang-nodejs=&#34;`nic`&#34; pulumi-lang-dotnet=&#34;`Nic`&#34; pulumi-lang-go=&#34;`nic`&#34; pulumi-lang-python=&#34;`nic`&#34; pulumi-lang-yaml=&#34;`nic`&#34; pulumi-lang-java=&#34;`nic`&#34; pulumi-lang-hcl=&#34;`nic`&#34;&gt;`nic`&lt;/span&gt; block: its NICs are left to separate &lt;span pulumi-lang-nodejs=&#34;`ionoscloud.compute.Nic`&#34; pulumi-lang-dotnet=&#34;`ionoscloud.compute.Nic`&#34; pulumi-lang-go=&#34;`compute.Nic`&#34; pulumi-lang-python=&#34;`compute.Nic`&#34; pulumi-lang-yaml=&#34;`ionoscloud.compute.Nic`&#34; pulumi-lang-java=&#34;`ionoscloud.compute.Nic`&#34; pulumi-lang-hcl=&#34;`ionoscloud_nic`&#34;&gt;`ionoscloud.compute.Nic`&lt;/span&gt; resources, which can be imported on their own.
  * 
  * ```sh
  * terraform import ionoscloud_vcpu_server.myserver datacenter uuid/server uuid

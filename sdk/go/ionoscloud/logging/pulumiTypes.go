@@ -16,7 +16,9 @@ var _ = internal.GetEnvOrDefault
 type PipelineLog struct {
 	// [list] The configuration of the logs datastore, a list that contains elements with the following structure:
 	Destinations []PipelineLogDestination `pulumi:"destinations"`
-	// [string] "Protocol to use as intake. Possible values are: http, tcp."
+	// [set] Custom labels to filter and report logs.
+	Labels []string `pulumi:"labels"`
+	// [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
 	Protocol string `pulumi:"protocol"`
 	Public   *bool  `pulumi:"public"`
 	// [string] The source parser to be used.
@@ -39,7 +41,9 @@ type PipelineLogInput interface {
 type PipelineLogArgs struct {
 	// [list] The configuration of the logs datastore, a list that contains elements with the following structure:
 	Destinations PipelineLogDestinationArrayInput `pulumi:"destinations"`
-	// [string] "Protocol to use as intake. Possible values are: http, tcp."
+	// [set] Custom labels to filter and report logs.
+	Labels pulumi.StringArrayInput `pulumi:"labels"`
+	// [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
 	Protocol pulumi.StringInput  `pulumi:"protocol"`
 	Public   pulumi.BoolPtrInput `pulumi:"public"`
 	// [string] The source parser to be used.
@@ -104,7 +108,12 @@ func (o PipelineLogOutput) Destinations() PipelineLogDestinationArrayOutput {
 	return o.ApplyT(func(v PipelineLog) []PipelineLogDestination { return v.Destinations }).(PipelineLogDestinationArrayOutput)
 }
 
-// [string] "Protocol to use as intake. Possible values are: http, tcp."
+// [set] Custom labels to filter and report logs.
+func (o PipelineLogOutput) Labels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PipelineLog) []string { return v.Labels }).(pulumi.StringArrayOutput)
+}
+
+// [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
 func (o PipelineLogOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v PipelineLog) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -252,7 +261,9 @@ func (o PipelineLogDestinationArrayOutput) Index(i pulumi.IntInput) PipelineLogD
 type GetPipelineLog struct {
 	// [list] The configuration of the logs datastore, a list that contains elements with the following structure:
 	Destinations []GetPipelineLogDestination `pulumi:"destinations"`
-	// [string] "Protocol to use as intake. Possible values are: http, tcp."
+	// [set] Custom labels to filter and report logs.
+	Labels []string `pulumi:"labels"`
+	// [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
 	Protocol string `pulumi:"protocol"`
 	// [bool]
 	Public bool `pulumi:"public"`
@@ -276,7 +287,9 @@ type GetPipelineLogInput interface {
 type GetPipelineLogArgs struct {
 	// [list] The configuration of the logs datastore, a list that contains elements with the following structure:
 	Destinations GetPipelineLogDestinationArrayInput `pulumi:"destinations"`
-	// [string] "Protocol to use as intake. Possible values are: http, tcp."
+	// [set] Custom labels to filter and report logs.
+	Labels pulumi.StringArrayInput `pulumi:"labels"`
+	// [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 	// [bool]
 	Public pulumi.BoolInput `pulumi:"public"`
@@ -342,7 +355,12 @@ func (o GetPipelineLogOutput) Destinations() GetPipelineLogDestinationArrayOutpu
 	return o.ApplyT(func(v GetPipelineLog) []GetPipelineLogDestination { return v.Destinations }).(GetPipelineLogDestinationArrayOutput)
 }
 
-// [string] "Protocol to use as intake. Possible values are: http, tcp."
+// [set] Custom labels to filter and report logs.
+func (o GetPipelineLogOutput) Labels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPipelineLog) []string { return v.Labels }).(pulumi.StringArrayOutput)
+}
+
+// [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
 func (o GetPipelineLogOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPipelineLog) string { return v.Protocol }).(pulumi.StringOutput)
 }

@@ -56,6 +56,9 @@ import javax.annotation.Nullable;
  *                     .source("kubernetes")
  *                     .tag("tagexample")
  *                     .protocol("http")
+ *                     .labels(                    
+ *                         "app",
+ *                         "namespace")
  *                     .destinations(PipelineLogDestinationArgs.builder()
  *                         .type("loki")
  *                         .retentionInDays(7)
@@ -209,6 +212,20 @@ public class Pipeline extends com.pulumi.resources.CustomResource {
      */
     public Output<String> name() {
         return this.name;
+    }
+    /**
+     * [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+     * 
+     */
+    @Export(name="statusMessage", refs={String.class}, tree="[0]")
+    private Output<String> statusMessage;
+
+    /**
+     * @return [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+     * 
+     */
+    public Output<String> statusMessage() {
+        return this.statusMessage;
     }
     /**
      * [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.

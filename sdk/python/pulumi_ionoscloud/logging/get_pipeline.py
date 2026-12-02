@@ -27,7 +27,7 @@ class GetPipelineResult:
     """
     A collection of values returned by getPipeline.
     """
-    def __init__(__self__, grafana_address=None, http_address=None, id=None, location=None, logs=None, name=None, tcp_address=None):
+    def __init__(__self__, grafana_address=None, http_address=None, id=None, location=None, logs=None, name=None, status_message=None, tcp_address=None):
         if grafana_address and not isinstance(grafana_address, str):
             raise TypeError("Expected argument 'grafana_address' to be a str")
         pulumi.set(__self__, "grafana_address", grafana_address)
@@ -46,6 +46,9 @@ class GetPipelineResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if status_message and not isinstance(status_message, str):
+            raise TypeError("Expected argument 'status_message' to be a str")
+        pulumi.set(__self__, "status_message", status_message)
         if tcp_address and not isinstance(tcp_address, str):
             raise TypeError("Expected argument 'tcp_address' to be a str")
         pulumi.set(__self__, "tcp_address", tcp_address)
@@ -96,6 +99,14 @@ class GetPipelineResult:
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> _builtins.str:
+        """
+        Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+        """
+        return pulumi.get(self, "status_message")
+
+    @_builtins.property
     @pulumi.getter(name="tcpAddress")
     def tcp_address(self) -> _builtins.str:
         """
@@ -116,6 +127,7 @@ class AwaitableGetPipelineResult(GetPipelineResult):
             location=self.location,
             logs=self.logs,
             name=self.name,
+            status_message=self.status_message,
             tcp_address=self.tcp_address)
 
 
@@ -170,6 +182,7 @@ def get_pipeline(id: Optional[_builtins.str] = None,
         location=pulumi.get(__ret__, 'location'),
         logs=pulumi.get(__ret__, 'logs'),
         name=pulumi.get(__ret__, 'name'),
+        status_message=pulumi.get(__ret__, 'status_message'),
         tcp_address=pulumi.get(__ret__, 'tcp_address'))
 def get_pipeline_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         location: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
@@ -221,4 +234,5 @@ def get_pipeline_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = No
         location=pulumi.get(__response__, 'location'),
         logs=pulumi.get(__response__, 'logs'),
         name=pulumi.get(__response__, 'name'),
+        status_message=pulumi.get(__response__, 'status_message'),
         tcp_address=pulumi.get(__response__, 'tcp_address')))

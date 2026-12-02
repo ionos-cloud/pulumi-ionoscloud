@@ -79,14 +79,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * [string] Is capable of CPU hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
      * 
      */
     @Import(name="cpuHotPlug")
     private @Nullable Output<Boolean> cpuHotPlug;
 
     /**
-     * @return [string] Is capable of CPU hot plug (no reboot required)
+     * @return (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
      * 
      */
     public Optional<Output<Boolean>> cpuHotPlug() {
@@ -124,14 +124,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * [string] Is capable of Virt-IO drive hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
      * 
      */
     @Import(name="discVirtioHotPlug")
     private @Nullable Output<Boolean> discVirtioHotPlug;
 
     /**
-     * @return [string] Is capable of Virt-IO drive hot plug (no reboot required)
+     * @return (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
      * 
      */
     public Optional<Output<Boolean>> discVirtioHotPlug() {
@@ -139,14 +139,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
      * 
      */
     @Import(name="discVirtioHotUnplug")
     private @Nullable Output<Boolean> discVirtioHotUnplug;
 
     /**
-     * @return [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+     * @return (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
      * 
      */
     public Optional<Output<Boolean>> discVirtioHotUnplug() {
@@ -281,14 +281,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * [string] Is capable of nic hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of nic hot plug (no reboot required)
      * 
      */
     @Import(name="nicHotPlug")
     private @Nullable Output<Boolean> nicHotPlug;
 
     /**
-     * @return [string] Is capable of nic hot plug (no reboot required)
+     * @return (Computed)[boolean] Is capable of nic hot plug (no reboot required)
      * 
      */
     public Optional<Output<Boolean>> nicHotPlug() {
@@ -296,14 +296,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * [string] Is capable of nic hot unplug (no reboot required)
+     * (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
      * 
      */
     @Import(name="nicHotUnplug")
     private @Nullable Output<Boolean> nicHotUnplug;
 
     /**
-     * @return [string] Is capable of nic hot unplug (no reboot required)
+     * @return (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
      * 
      */
     public Optional<Output<Boolean>> nicHotUnplug() {
@@ -326,14 +326,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * [string] Is capable of memory hot plug (no reboot required)
+     * (Computed)[boolean] Is capable of memory hot plug (no reboot required)
      * 
      */
     @Import(name="ramHotPlug")
     private @Nullable Output<Boolean> ramHotPlug;
 
     /**
-     * @return [string] Is capable of memory hot plug (no reboot required)
+     * @return (Computed)[boolean] Is capable of memory hot plug (no reboot required)
      * 
      */
     public Optional<Output<Boolean>> ramHotPlug() {
@@ -366,14 +366,14 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * [string] The ID of a server.
+     * [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
      * 
      */
     @Import(name="serverId")
     private @Nullable Output<String> serverId;
 
     /**
-     * @return [string] The ID of a server.
+     * @return [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
      * 
      */
     public Optional<Output<String>> serverId() {
@@ -592,7 +592,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpuHotPlug [string] Is capable of CPU hot plug (no reboot required)
+         * @param cpuHotPlug (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
          * 
          * @return builder
          * 
@@ -603,7 +603,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpuHotPlug [string] Is capable of CPU hot plug (no reboot required)
+         * @param cpuHotPlug (Computed)[boolean] Is capable of CPU hot plug (no reboot required)
          * 
          * @return builder
          * 
@@ -655,7 +655,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param discVirtioHotPlug [string] Is capable of Virt-IO drive hot plug (no reboot required)
+         * @param discVirtioHotPlug (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
          * 
          * @return builder
          * 
@@ -666,7 +666,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param discVirtioHotPlug [string] Is capable of Virt-IO drive hot plug (no reboot required)
+         * @param discVirtioHotPlug (Computed)[boolean] Is capable of Virt-IO drive hot plug (no reboot required)
          * 
          * @return builder
          * 
@@ -676,7 +676,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param discVirtioHotUnplug [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+         * @param discVirtioHotUnplug (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
          * 
          * @return builder
          * 
@@ -687,7 +687,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param discVirtioHotUnplug [string] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
+         * @param discVirtioHotUnplug (Computed)[boolean] Is capable of Virt-IO drive hot unplug (no reboot required). This works only for non-Windows virtual Machines.
          * 
          * @return builder
          * 
@@ -874,7 +874,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nicHotPlug [string] Is capable of nic hot plug (no reboot required)
+         * @param nicHotPlug (Computed)[boolean] Is capable of nic hot plug (no reboot required)
          * 
          * @return builder
          * 
@@ -885,7 +885,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nicHotPlug [string] Is capable of nic hot plug (no reboot required)
+         * @param nicHotPlug (Computed)[boolean] Is capable of nic hot plug (no reboot required)
          * 
          * @return builder
          * 
@@ -895,7 +895,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nicHotUnplug [string] Is capable of nic hot unplug (no reboot required)
+         * @param nicHotUnplug (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
          * 
          * @return builder
          * 
@@ -906,7 +906,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nicHotUnplug [string] Is capable of nic hot unplug (no reboot required)
+         * @param nicHotUnplug (Computed)[boolean] Is capable of nic hot unplug (no reboot required)
          * 
          * @return builder
          * 
@@ -937,7 +937,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ramHotPlug [string] Is capable of memory hot plug (no reboot required)
+         * @param ramHotPlug (Computed)[boolean] Is capable of memory hot plug (no reboot required)
          * 
          * @return builder
          * 
@@ -948,7 +948,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ramHotPlug [string] Is capable of memory hot plug (no reboot required)
+         * @param ramHotPlug (Computed)[boolean] Is capable of memory hot plug (no reboot required)
          * 
          * @return builder
          * 
@@ -989,7 +989,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverId [string] The ID of a server.
+         * @param serverId [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
          * 
          * @return builder
          * 
@@ -1000,7 +1000,7 @@ public final class VolumeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serverId [string] The ID of a server.
+         * @param serverId [string] The ID of the server the volume is attached to. Leave it unset for a volume that is not attached to any server. Changing it attaches the volume to the new server, detaching it from the previous one first.
          * 
          * @return builder
          * 

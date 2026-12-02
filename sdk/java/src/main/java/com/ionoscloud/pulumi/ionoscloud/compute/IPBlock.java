@@ -61,8 +61,18 @@ import javax.annotation.Nullable;
  * Resource Ipblock can be imported using the `resource id`, e.g.
  * 
  * ```sh
- * terraform import ionoscloud_ipblock.myipblock ipblock uuid
+ * $ pulumi import ionoscloud:compute/iPBlock:IPBlock myipblock ipblock_uuid
  * ```
+ * 
+ * ### Identity Schema
+ * 
+ * #### Required
+ * 
+ * * &lt;span pulumi-lang-nodejs=&#34;`id`&#34; pulumi-lang-dotnet=&#34;`Id`&#34; pulumi-lang-go=&#34;`id`&#34; pulumi-lang-python=&#34;`id`&#34; pulumi-lang-yaml=&#34;`id`&#34; pulumi-lang-java=&#34;`id`&#34; pulumi-lang-hcl=&#34;`id`&#34;&gt;`id`&lt;/span&gt; (String) The UUID of the IP Block.
+ * 
+ * #### Optional
+ * 
+ * * &lt;span pulumi-lang-nodejs=&#34;`location`&#34; pulumi-lang-dotnet=&#34;`Location`&#34; pulumi-lang-go=&#34;`location`&#34; pulumi-lang-python=&#34;`location`&#34; pulumi-lang-yaml=&#34;`location`&#34; pulumi-lang-java=&#34;`location`&#34; pulumi-lang-hcl=&#34;`location`&#34;&gt;`location`&lt;/span&gt; (String) The regional location of the IP Block (e.g. `de/fra`). Only needed when the Cloud API endpoint is overridden per location.
  * 
  */
 @ResourceType(type="ionoscloud:compute/iPBlock:IPBlock")

@@ -38,6 +38,10 @@ import (
 //						Source:   pulumi.String("kubernetes"),
 //						Tag:      pulumi.String("tagexample"),
 //						Protocol: pulumi.String("http"),
+//						Labels: pulumi.StringArray{
+//							pulumi.String("app"),
+//							pulumi.String("namespace"),
+//						},
 //						Destinations: logging.PipelineLogDestinationArray{
 //							&logging.PipelineLogDestinationArgs{
 //								Type:            pulumi.String("loki"),
@@ -118,6 +122,8 @@ type Pipeline struct {
 	Logs PipelineLogArrayOutput `pulumi:"logs"`
 	// [string] The name of the Logging pipeline.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
 	// [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
 	TcpAddress pulumi.StringOutput `pulumi:"tcpAddress"`
 }
@@ -171,6 +177,8 @@ type pipelineState struct {
 	Logs []PipelineLog `pulumi:"logs"`
 	// [string] The name of the Logging pipeline.
 	Name *string `pulumi:"name"`
+	// [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+	StatusMessage *string `pulumi:"statusMessage"`
 	// [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
 	TcpAddress *string `pulumi:"tcpAddress"`
 }
@@ -188,6 +196,8 @@ type PipelineState struct {
 	Logs PipelineLogArrayInput
 	// [string] The name of the Logging pipeline.
 	Name pulumi.StringPtrInput
+	// [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+	StatusMessage pulumi.StringPtrInput
 	// [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.
 	TcpAddress pulumi.StringPtrInput
 }
@@ -330,6 +340,11 @@ func (o PipelineOutput) Logs() PipelineLogArrayOutput {
 // [string] The name of the Logging pipeline.
 func (o PipelineOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Pipeline) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// [string] Details about the state of the pipeline, e.g. the reason of the failure if the pipeline is in `FAILED` state.
+func (o PipelineOutput) StatusMessage() pulumi.StringOutput {
+	return o.ApplyT(func(v *Pipeline) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
 // [string] The TCP address of the pipeline. This is the address to which logs are sent using the TCP protocol.

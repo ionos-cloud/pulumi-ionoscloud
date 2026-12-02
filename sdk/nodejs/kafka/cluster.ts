@@ -30,7 +30,7 @@ import * as utilities from "../utilities";
  * const exampleCluster = new ionoscloud.kafka.Cluster("example", {
  *     name: "example-kafka-cluster",
  *     location: "de/fra",
- *     version: "3.9.0",
+ *     version: "4.0.0",
  *     size: "S",
  *     connections: {
  *         datacenterId: example.id,
@@ -103,7 +103,7 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly size: pulumi.Output<string>;
     /**
-     * [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+     * [string] Version of the Kafka Cluster. Possible values: `4.0.0`
      */
     declare public readonly version: pulumi.Output<string>;
 
@@ -176,7 +176,7 @@ export interface ClusterState {
      */
     size?: pulumi.Input<string | undefined>;
     /**
-     * [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+     * [string] Version of the Kafka Cluster. Possible values: `4.0.0`
      */
     version?: pulumi.Input<string | undefined>;
 }
@@ -202,7 +202,7 @@ export interface ClusterArgs {
      */
     size: pulumi.Input<string>;
     /**
-     * [string] Version of the Kafka Cluster. Possible values: `3.9.0`
+     * [string] Version of the Kafka Cluster. Possible values: `4.0.0`
      */
     version: pulumi.Input<string>;
 }

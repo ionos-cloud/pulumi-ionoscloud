@@ -19,7 +19,11 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Logging.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.PipelineLogDestination> Destinations;
         /// <summary>
-        /// [string] "Protocol to use as intake. Possible values are: http, tcp."
+        /// [set] Custom labels to filter and report logs.
+        /// </summary>
+        public readonly ImmutableArray<string> Labels;
+        /// <summary>
+        /// [string] "Protocol to use as intake. Possible values are: http, tcp, otlp."
         /// </summary>
         public readonly string Protocol;
         public readonly bool? Public;
@@ -36,6 +40,8 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Logging.Outputs
         private PipelineLog(
             ImmutableArray<Outputs.PipelineLogDestination> destinations,
 
+            ImmutableArray<string> labels,
+
             string protocol,
 
             bool? @public,
@@ -45,6 +51,7 @@ namespace Ionoscloud.Pulumi.Ionoscloud.Logging.Outputs
             string tag)
         {
             Destinations = destinations;
+            Labels = labels;
             Protocol = protocol;
             Public = @public;
             Source = source;
